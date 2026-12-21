@@ -1,0 +1,314 @@
+{
+  "Fun": {
+    "Easy": {
+      "together": {
+        "truth": [
+          "What snack would you hide from this room?",
+          "What did you almost wear here today?",
+          "Which object here would you take to a desert island?",
+          "What silly habit would your flatmate notice first?",
+          "What game do you secretly think you could win tonight?"
+        ],
+        "dare": [
+          "Give a nearby object a royal introduction.",
+          "Walk across the room like a penguin.",
+          "Mime making chai and let the group guess the drink.",
+          "Balance a napkin on your head for ten seconds.",
+          "Give the nearest chair a five-star review."
+        ]
+      },
+      "call": {
+        "truth": [
+          "What’s your go-to excuse for being late to a call?",
+          "Have you ever joined a call from bed and acted busy?",
+          "What’s the strangest sound you’ve heard on a call?",
+          "What’s the funniest name you’ve used online?",
+          "What do you usually snack on during long calls?"
+        ],
+        "dare": [
+          "Announce the next speaker like a sports commentator.",
+          "Make a notification sound and have the call guess the app.",
+          "Welcome everyone to the call in a robot voice.",
+          "Hum a ringtone until someone recognises it.",
+          "Read the room code like a dramatic weather warning."
+        ]
+      }
+    },
+    "Medium": {
+      "together": {
+        "truth": [
+          "Which person here would you trust least with your haircut, and why?",
+          "What’s the funniest excuse you’ve used to leave a party?",
+          "What’s a food combination you’d be embarrassed to order here?",
+          "What dance move do you think you can pull off but probably can’t?",
+          "Which rule did you invent as a kid to win a game?"
+        ],
+        "dare": [
+          "Act out a movie title without speaking until the room guesses or 30 seconds pass.",
+          "Run a 20-second auction for something in reach.",
+          "Use a spoon or imaginary microphone to interview your shoe.",
+          "Mime a slow-motion chase around your chair.",
+          "Lead the room through three ridiculous seated dance moves."
+        ]
+      },
+      "call": {
+        "truth": [
+          "What’s the funniest thing you’ve done while you thought you were muted?",
+          "Which emoji do you use when you have no idea what the chat means?",
+          "What’s your most embarrassing autocorrect story, without naming names?",
+          "What’s the wildest background noise you’ve had to explain?",
+          "When have you pretended your connection was breaking up?"
+        ],
+        "dare": [
+          "Give a 20-second tech support call for a broken sandwich.",
+          "Sing a short voicemail greeting for the group.",
+          "Explain the last movie you saw using only sound effects.",
+          "Read out the room code as a villain losing their powers.",
+          "Perform a fake debate between your mic and your headphones."
+        ]
+      }
+    },
+    "Hard": {
+      "together": {
+        "truth": [
+          "What’s a spectacular first impression you got completely wrong at a gathering?",
+          "What’s your most embarrassing public mix-up? Recreate your reaction.",
+          "What family nickname would get the biggest laugh here, and why?",
+          "When did you bluff your way through a game and get caught?",
+          "What’s a ridiculous lie you told as a kid that you kept up for weeks?"
+        ],
+        "dare": [
+          "Perform a silent 30-second soap opera with two household props.",
+          "Make up a four-line song using three objects the room picks.",
+          "Give a dramatic award speech interrupted by three animal impressions.",
+          "Invent a sport using two nearby objects and demonstrate the rules seated.",
+          "Teach a 30-second imaginary cooking class while the room picks the ingredients."
+        ]
+      },
+      "call": {
+        "truth": [
+          "Tell the call about a message you sent to the wrong person, without quoting it.",
+          "What online trend did you try hard to copy and fail at?",
+          "What’s the most awkward thing you’ve said on an unmuted mic?",
+          "What’s the longest you’ve pretended to understand a conversation online?",
+          "Which of your old usernames needs the most explaining?"
+        ],
+        "dare": [
+          "Do a 30-second radio play with three characters and your own sound effects.",
+          "Invent a rap using the first names of three people on this call, or repeat names in a small group.",
+          "Narrate an imaginary cricket final as a sleepy commentator and an excited fan.",
+          "Advertise an app nobody needs and sing its jingle live.",
+          "Tell a 30-second ghost story while the call supplies three random words."
+        ]
+      }
+    }
+  },
+  "Spicy": {
+    "Easy": {
+      "together": {
+        "truth": [
+          "What’s the first thing you notice when someone walks into a party?",
+          "What’s a small gesture across a table you find charming?",
+          "Which song would get you onto the dance floor with a crush?",
+          "What’s your ideal first-date snack to share?",
+          "What outfit makes you feel most confident at a party?"
+        ],
+        "dare": [
+          "Flirt with a cushion using your cheesiest opening line.",
+          "Pose like the lead on a romance poster for five seconds.",
+          "Give an imaginary date a flower made of thin air.",
+          "Act out spotting a crush across this room, without naming anyone.",
+          "Give a nearby object a ridiculously romantic nickname."
+        ]
+      },
+      "call": {
+        "truth": [
+          "What makes someone’s voice attractive on a call?",
+          "Which emoji would give away that you like someone?",
+          "What’s the sweetest goodnight message you can imagine?",
+          "Would you rather get a surprise call or a long text from a crush?",
+          "What song would you send to hint you like someone?"
+        ],
+        "dare": [
+          "Read the room code like a secret love note.",
+          "Leave a pretend five-second voicemail for a fictional crush.",
+          "Try a cheesy pickup line in a GPS voice.",
+          "Hum a song you would put on a date playlist.",
+          "Introduce yourself as the star of a dating podcast."
+        ]
+      }
+    },
+    "Medium": {
+      "together": {
+        "truth": [
+          "Have you ever changed seats just to sit nearer a crush?",
+          "What’s the most awkward thing you’ve done to impress someone in person?",
+          "What tiny detail do you overthink before a date?",
+          "What’s an unexpected green flag you noticed over dinner?",
+          "When have you mistaken friendliness for flirting at a party?"
+        ],
+        "dare": [
+          "Deliver a romantic monologue to a snack for 15 seconds.",
+          "Act out a first date where both characters are too shy to speak.",
+          "Perform a slow-motion entrance as if your crush just arrived.",
+          "Sell the room on a date plan that costs less than ₹100.",
+          "Make a toast to your imaginary wedding with your favourite food."
+        ]
+      },
+      "call": {
+        "truth": [
+          "Have you ever typed a flirty reply and deleted it? What stopped you?",
+          "What makes you replay someone’s voice note?",
+          "Have you ever stayed on a call way past bedtime because of a crush?",
+          "What’s an online flirting habit that gives you the ick?",
+          "Which dating profile cliché could honestly describe you?"
+        ],
+        "dare": [
+          "Record nothing, but perform a flirty voice note to your favourite dessert.",
+          "Give a mock dating-app bio in the voice of a nature narrator.",
+          "Pitch a virtual date using only five words, then sing them.",
+          "Act out an awkward call where both people keep saying goodbye.",
+          "Read a fictional crush’s “hey” in five different emotional tones."
+        ]
+      }
+    },
+    "Hard": {
+      "together": {
+        "truth": [
+          "What romantic signal did you completely miss in person, and when did you realise?",
+          "What’s a dating deal-breaker you once ignored because of chemistry?",
+          "Have you changed plans hoping to run into someone? Tell the story without names.",
+          "What’s the boldest first move you’ve made face to face?",
+          "What would you finally admit to a past crush if you met tonight?"
+        ],
+        "dare": [
+          "Improvise a dramatic proposal to a chair and perform its unexpected reply.",
+          "Recreate a fictional rom-com breakup using two objects in the room.",
+          "Deliver a 30-second dating-show audition with two honest quirks and a bad pun.",
+          "Perform three different ways to ask out a fictional crush, ending with a musical version.",
+          "Turn a grocery list supplied by the group into a passionate love poem."
+        ]
+      },
+      "call": {
+        "truth": [
+          "What’s the most vulnerable text you almost sent someone you liked? Paraphrase it.",
+          "Have you kept a chat going after losing interest? What would you do now?",
+          "What’s a mixed signal you’ve sent over text that you regret?",
+          "Which online dating red flag have you been guilty of yourself?",
+          "Have you ever caught feelings for someone through calls alone? What did it feel like?"
+        ],
+        "dare": [
+          "Improvise both sides of a 30-second first-date call interrupted by terrible Wi-Fi.",
+          "Perform a dating-show finale choosing between sleep and your favourite snack.",
+          "Deliver a fictional love confession in three styles chosen by the call.",
+          "Make up a dramatic song about being left on read using three words from the call.",
+          "Pitch yourself as a fictional romantic lead, then voice the brutally honest narrator."
+        ]
+      }
+    }
+  },
+  "Deep": {
+    "Easy": {
+      "together": {
+        "truth": [
+          "What in this room reminds you of home?",
+          "What kind of gathering makes you feel most like yourself?",
+          "What’s a small kindness you noticed today?",
+          "Which meal brings back your favourite childhood memory?",
+          "What’s a simple way someone can make you feel welcome?"
+        ],
+        "dare": [
+          "Pick an object nearby and tell the group why you like it.",
+          "Say one thing about being together that you appreciate.",
+          "Sketch your perfect quiet place in the air.",
+          "Mime a small ritual that makes your day better.",
+          "Describe the room in three words you would put in a diary."
+        ]
+      },
+      "call": {
+        "truth": [
+          "What kind of message makes your day better?",
+          "Who do you love catching up with over the phone?",
+          "What’s a sound that reminds you of home?",
+          "What makes a long-distance friendship work for you?",
+          "Which part of your day would you tell an old friend about first?"
+        ],
+        "dare": [
+          "Give the call a one-sentence wish for tomorrow.",
+          "Describe a favourite place using only sounds and smells.",
+          "Tell the call about one small win from this week.",
+          "Describe an object within reach that helps you relax.",
+          "Make up a friendly sign-off for this group’s future calls."
+        ]
+      }
+    },
+    "Medium": {
+      "together": {
+        "truth": [
+          "When did you last feel proud of yourself in front of others?",
+          "What would you like friends to notice when you walk into a room?",
+          "What’s a hobby you wish you had the courage to try with someone here?",
+          "Which part of growing up surprised you the most?",
+          "How do you show a friend you care without saying it?"
+        ],
+        "dare": [
+          "Give the room a toast for a small success nobody else noticed.",
+          "Choose a nearby object and use it to explain your current mood.",
+          "Describe one shared memory as if you were framing a photograph.",
+          "Give a 20-second pep talk to an imaginary younger you sitting opposite.",
+          "Tell a story about a place you would like to bring this group to."
+        ]
+      },
+      "call": {
+        "truth": [
+          "What makes it difficult for you to reach out after a long silence?",
+          "What would you like people to understand about your texting habits?",
+          "What’s a conversation you still think about after hanging up?",
+          "When did a message arrive at exactly the right time?",
+          "What’s something you find easier to say on a call than face to face?"
+        ],
+        "dare": [
+          "Perform a short voice note thanking someone who encouraged you. Keep it on this call.",
+          "Tell the call a story about a time you surprised yourself.",
+          "Explain a goal without using the words success, money or career.",
+          "Say a line you wish someone had told you a year ago.",
+          "Make a one-minute plan for keeping this group connected next month."
+        ]
+      }
+    },
+    "Hard": {
+      "together": {
+        "truth": [
+          "What is one boundary you wish you had spoken up about sooner?",
+          "Which assumption do people make about you when you first meet?",
+          "What part of yourself are you learning to stop apologising for?",
+          "When did you last change your mind about something important?",
+          "What do you wish an old friend could understand about you now?"
+        ],
+        "dare": [
+          "Speak to an empty seat as if your future self were listening for 30 seconds.",
+          "Use two objects to tell the story of a change you’re proud of.",
+          "Give the room a 30-second speech about a belief you’ve outgrown.",
+          "Turn an insecurity into a kind piece of advice for an imaginary friend.",
+          "Make a toast to a risk you want to take, including one small first step."
+        ]
+      },
+      "call": {
+        "truth": [
+          "What’s a difficult conversation you’ve put off by staying busy online?",
+          "What’s something you wish friends would ask during check-in calls?",
+          "When have you felt disconnected even while talking to friends?",
+          "What online version of yourself have you outgrown?",
+          "What’s an apology you wish you had made sooner? Leave out names."
+        ],
+        "dare": [
+          "Compose a 30-second voice message to yourself five years from now, spoken live.",
+          "Tell the call a story of a setback, ending with what you learnt.",
+          "Say a hard thing you want to practise asking for, then try it in a gentler tone.",
+          "Give a 30-second farewell speech to an old habit.",
+          "Imagine this is a reunion call in ten years. Describe what you hope has changed."
+        ]
+      }
+    }
+  }
+}

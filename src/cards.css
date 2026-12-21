@@ -1,0 +1,195 @@
+.cardHelp {
+  border-top: 2px dashed #e0d7cf;
+  padding-top: 12px;
+  margin-top: 15px;
+  color: #655e70;
+  font-size: 15px;
+}
+.cardsGame {
+  --tint: #ffaacb;
+}
+.cardsGame.hot {
+  --tint: #ffb961;
+}
+.cardBanner {
+  padding: 18px 26px 22px;
+  background: color-mix(in srgb, var(--tint) 75%, white);
+  border-bottom: var(--edge);
+}
+.cardBanner .tag {
+  background: var(--paper);
+}
+.cardBanner .label,
+.cardHeading,
+.cardWait,
+.compose .row,
+.reading .row,
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.cardHeading {
+  margin-top: 4px;
+}
+.cardHeading img {
+  width: 86px;
+  flex-shrink: 0;
+}
+.hot .cardHeading img {
+  width: 67px;
+}
+.cardHeading h1 {
+  font-size: clamp(30px, 3.1vw, 46px);
+  margin: 0;
+  max-width: 80%;
+}
+.cardWait,
+.reading,
+.compose {
+  max-width: 690px;
+  margin: auto;
+  padding: 26px 28px;
+}
+.cardWait {
+  flex-direction: column;
+  min-height: 220px;
+  gap: 16px;
+}
+.cardWait p {
+  max-width: 440px;
+}
+.compose {
+  text-align: left;
+}
+.compose label {
+  margin: 0;
+}
+.compose textarea {
+  margin-top: 9px;
+  padding: 15px;
+  width: 100%;
+  display: block;
+  resize: vertical;
+  min-height: 110px;
+  max-height: 260px;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: #fffbf1;
+  border: var(--edge);
+  border-radius: 16px;
+}
+.compose textarea:focus {
+  border-color: var(--violet);
+}
+.compose textarea::placeholder {
+  color: #73687c;
+  font-weight: 650;
+}
+.compose .muted {
+  margin: 12px 0 6px;
+}
+.compose .newIdea {
+  float: right;
+  min-height: 34px;
+  font-size: 14px;
+  color: #5b37be;
+  padding: 4px 0;
+}
+.compose .newIdea:disabled {
+  display: none;
+}
+.retention summary {
+  font-size: 14px;
+  font-weight: 900;
+  color: #5b37be;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.compose .row {
+  clear: both;
+}
+.retention p {
+  font-size: 14px;
+  margin-top: 6px;
+}
+.compose .row,
+.reading .row {
+  margin-top: 18px;
+  gap: 16px;
+}
+.reading blockquote {
+  margin: 18px 0 22px;
+  background: var(--paper);
+  font:
+    400 clamp(24px, 2.3vw, 33px)/1.24 'Lilita One',
+    sans-serif;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  padding: 30px 20px;
+  border: var(--edge);
+  box-shadow: var(--shadow);
+  border-radius: 18px;
+  animation: unfold 0.26s ease-out;
+}
+.reading .muted {
+  margin-top: 14px;
+}
+.cardFooter {
+  margin: 14px auto;
+}
+@keyframes unfold {
+  from {
+    transform: translateY(6px) rotate(-1.8deg);
+    opacity: 0;
+  }
+}
+@media (max-width: 560px) {
+  .cardBanner {
+    padding: 13px 12px 16px;
+  }
+  .cardHeading {
+    margin-top: 10px;
+  }
+  .cardBanner .tag,
+  .cardBanner .label {
+    font-size: 10px;
+    letter-spacing: 0.4px;
+  }
+  .cardHeading img,
+  .hot .cardHeading img {
+    width: 50px;
+  }
+  .cardHeading h1 {
+    font-size: 26px;
+  }
+  .cardWait,
+  .reading,
+  .compose {
+    padding: 20px 14px;
+  }
+  .compose textarea {
+    font-size: 16px;
+  }
+  .compose .row,
+  .reading .row {
+    gap: 8px;
+  }
+  .reading blockquote {
+    padding: 18px 12px;
+  }
+  .cardFooter button,
+  .compose button,
+  .reading button {
+    font-size: 15px;
+    padding: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading blockquote {
+    animation: none;
+  }
+}

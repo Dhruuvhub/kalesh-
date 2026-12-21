@@ -1,0 +1,88 @@
+# Kalesh
+
+A laptop-first private lobby for 2–12 friends. Six games are playable. Parallel Minds is still a preview.
+
+## Anonymous Confessions and The Hot Seat
+
+Invite at least two friends. The host selects a genre, difficulty and 3, 5 or 10 rounds. Genre and difficulty change the writing suggestions. Press **Another idea** for a new suggestion or write your own. Each eligible player has 60 seconds to send one card of up to 140 characters or pass. Neither game has a named mode.
+
+- **Anonymous Confessions** requires three submitted confessions. Cards are shuffled and shown one at a time. The host advances to the next card. **Hide for me** hides the current card locally.
+- **The Hot Seat** rotates through connected players. Everyone except the seated player can send one question. With at least two questions, the seated player privately previews each one, then chooses **Skip privately** or **Share with group**. Answer out loud, then press **Done answering**. The host can dismiss a shared question. The host or seated player can end the turn without revealing the remaining cards.
+
+The round closes when everyone responds or time runs out. Too few entries means nothing is shown. People joining late wait until the next round. If a participant leaves permanently, the remaining cards are cleared. A refresh within the reconnect window restores the current view. An unsent draft stays only in the current page.
+
+### Privacy of cards
+
+The server processes the session and text together on submission. It keeps card text separate from participation records and sends the acknowledgement only to its author. No author or timestamp is attached to revealed cards. During private review, the host sees the question only if they are the seated player. Friends may recognise wording or save a screenshot. Do not include sensitive or identifying details.
+
+Skipped cards disappear from the live queue. Ending a game or abandoning review or reveal for five minutes clears any remaining cards. Replays start with an empty queue. On hosted Cloudflare deployments, [SQLite storage recovery](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) can retain earlier data for up to 30 days.
+
+## Choose the questions
+
+The host picks **Fun**, **Spicy** or **Deep**, then **Easy**, **Medium** or **Hard**. Each combination has its own prompt pool. Difficulty changes the prompts, not the time limit. Everyone sees the settings in the lobby. They stay fixed during play and replay. End the game to choose different settings.
+
+The three voting games have a **Show names at reveal** switch. Most Likely To and Never Have I Ever start in Anonymous mode. Would You Rather starts in Named mode. Named mode groups names and avatars under each choice when the round ends. Anonymous mode displays totals only. People can still infer answers in small groups, especially with two players.
+
+## Truth or Dare
+
+1. Choose **Sitting together** for in-room challenges or **On a call** for voice-friendly prompts. Use your own call service. Each setting has 45 truths and 45 dares across nine genre and difficulty combinations.
+2. Pick a genre, level and 3, 5 or 10 total turns. At least two players must be connected. Start the game and spin the wheel.
+3. The server picks randomly among online players who have not yet been selected in this rotation. After a full rotation, the previous player cannot go first again. Players joining late can enter on the next spin.
+4. The selected player chooses **Truth**, **Dare** or **Pass**. The group sees the player and prompt. Answer out loud or perform the dare, then press **Done** or **Pass**. No recording or timed performance is required. The host spins again.
+
+## Add your own prompts
+
+Open [worker/custom.ts](worker/custom.ts). Copy a commented example into the array, remove the leading double slash and replace the text. Choose the matching game, genre, level and, for Truth or Dare, setting and type. For Would You Rather, supply two options. Run `npm run build` to check the format. After restarting the app, open a fresh room to pick up the new pool immediately.
+
+These additions are part of the server build and can appear in any room with matching settings. Keep private details out of the shared packs. The built-in questions live in [worker/truth-prompts.json](worker/truth-prompts.json) and [worker/choices.ts](worker/choices.ts).
+
+## Never Have I Ever and Would You Rather
+
+Invite at least one friend. The host picks a game for the room, chooses 3, 5 or 10 rounds, then starts. Each voting game has 100 built-in prompts. Pick an answer and press **Lock answer** or pass. Nobody loses a life, earns points or gets eliminated.
+
+- **Never Have I Ever** offers “I have” and “I haven’t”.
+- **Would You Rather** reveals animated percentages and counts on each side. Only submitted choices count toward the percentages. If everyone passes or times out, there is no split.
+
+Both use a 30-second timer and reveal early when everyone responds. The recap shows totals for the rounds each player joined. Live choices stay hidden from other players until the reveal. Anonymous mode keeps response status separate from counts and does not create named groups.
+
+## Play Most Likely To
+
+1. Invite at least two friends. For a local test use three separate browser profiles with independent cookies.
+2. As host, open Most Likely To, choose **Pick for the room**, then choose 3, 5 or 10 rounds and press **Start game**. Ready indicators are optional.
+3. Pick a friend and press **Lock vote**, or pass. Each player gets one response per prompt and cannot vote for themselves. The 30-second countdown ends early when everyone responds.
+4. Look at the totals together. Tied leaders share the reveal. Passes and timeouts add no votes. The host advances, opens the recap after the final round and can play again or return everyone to the lobby.
+
+Mid-round arrivals join the next round. With fewer than three connected participants, voting pauses for reconnection. If a departure or an expired seat leaves fewer than three participants, the unfinished game closes and everyone returns to the lobby.
+
+Each browser receives the response count and its own locked status during voting. In Named mode the reveal shows who picked each friend. Anonymous mode keeps participation separate from totals.
+
+## Run on this computer
+
+Use Node 22.18 or newer and npm. From the project directory run
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [Kalesh locally](http://127.0.0.1:8787). Create a room, open Invite and copy the link. Paste it into a separate browser profile or a private window to join as another player. A second tab in the same profile takes over your existing seat. Keep the same hostname for both windows.
+
+The local server listens on this computer only. For remote friends, a public HTTPS deployment is needed. The invite dialog includes a QR code on non-loopback hosts. Keep Wrangler's local development and inspection endpoints private.
+
+## Project guide
+
+- `src/main.tsx` renders the React screens and manages the live connection. `src/style.css` and `public/` provide the typography, layout and original artwork.
+- `src/shared.ts` describes the seven games, player capacity and the public lobby snapshot.
+- `worker/cards.ts` handles collection, private review, sharing, expiry and turn rotation. `src/AnonymousGame.tsx` contains the writing suggestions and card screens.
+- `worker/rounds.ts` owns per-game question bags, eligibility, response handling and per-player views. `worker/choices.ts` holds the two-choice prompt packs. `src/Game.tsx` and `src/Choices.tsx` display the synchronized timer, answer forms, reveals and recap. The room schedules its earliest pending deadline, including the response cutoff.
+- `worker/index.ts` serves room requests and real-time updates. Each room has one Durable Object with a small SQLite-backed record. Validated HTTP commands change the room. WebSockets distribute player-specific snapshots.
+- `wrangler.jsonc` configures the Worker, static assets, room binding, entry rate limit and SQLite migration. `dist/` is the production frontend. The earlier plan and simulated walkthrough are outside that directory.
+- `npm run build` checks browser and Worker types separately and builds the frontend. Restart the dev command after editing the frontend to rebuild it.
+- `npm test` runs the Playwright suite and starts a local server if needed. Windows uses installed Edge. On other systems install Chromium with `npx playwright install chromium`.
+- `npm run deploy` publishes to the configured Cloudflare account. Only run it when ready to publish and after confirming the target Worker name. No hosted service or account credentials are needed for local testing.
+
+## Session rules
+
+A six-character room code allows a new player to join while the room is unlocked and has space. Joining sets an HTTP-only room-scoped cookie. The server stores its digest separately from the public player information. Removing a guest revokes their seat. Lock the room to prevent new joins while retaining existing players.
+
+An explicit host departure passes control immediately. On a dropped connection the server reserves the seat for 60 seconds and transfers hosting after 30 seconds if another player is online. A game change clears readiness. Empty rooms close and inactive rooms expire after two hours. Local development state stays under `.wrangler/`.

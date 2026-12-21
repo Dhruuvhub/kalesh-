@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalesh · Interactive design walkthrough</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#221b32;--paper:#fff9ea;--sun:#ffda4c;--violet:#6845d9;--edge:2.5px solid var(--ink);--shadow:4px 5px 0 var(--ink);color:var(--ink);font:16px 'Trebuchet MS',Arial,sans-serif}
+body,h1,h2,h3,p{margin:0}h1,p{overflow-wrap:anywhere}
+body{background:#e3dff2}
+button,input{font:inherit;color:inherit;border:var(--edge);border-radius:14px;min-height:46px;padding:10px 16px;background:white;font-weight:800;max-width:100%}
+button{cursor:pointer;box-shadow:2px 3px var(--ink);transition:transform .14s,box-shadow .14s}
+button:hover{transform:translateY(-2px);box-shadow:3px 5px var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:none}
+:focus-visible{outline:4px solid #1076c7;outline-offset:4px}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--violet);color:white}.yellow{background:var(--sun)}
+.flat,.flat:hover{box-shadow:none;background:none;border:none;padding:6px}
+nav,.row,.brand,.group,.person,.split{display:flex;align-items:center;gap:12px}
+nav,.split{justify-content:space-between}
+nav{background:var(--ink);color:white;min-height:48px;padding:6px 3vw;flex-wrap:wrap;font-size:13px}
+nav button{font-size:13px;background:#41384f;border:none;box-shadow:none;min-height:34px;padding:7px 12px;border-radius:9px}
+nav button:hover{box-shadow:none;background:#514467}
+nav [aria-pressed=true]{background:#ffdc63;color:var(--ink)}
+nav .group{gap:6px;flex-wrap:wrap}
+#frame{min-height:calc(100vh - 48px);background-color:var(--paper);background-image:radial-gradient(#ded5be 1px,transparent 1.2px);background-size:20px 20px;container-type:inline-size}
+#frame.phone{max-width:390px;margin:14px auto;box-shadow:0 0 0 5px var(--ink);border-radius:29px;overflow:hidden;min-height:810px}
+header{background:var(--paper);border-bottom:var(--edge)}
+.wrap{width:min(92%,1220px);margin:auto}
+header .wrap{min-height:80px}
+.brand{gap:1px;font:1000 35px/1 'Arial Black',Arial,sans-serif;letter-spacing:-2.7px;transform:rotate(-4deg);text-shadow:2px 2px #ffbf3e}
+.brand svg{width:49px;height:49px;transform:rotate(6deg)}
+.tag,.label{font:900 12px/1.3 'Trebuchet MS',Arial,sans-serif;letter-spacing:1.3px;text-transform:uppercase}
+.tag{display:inline-block;padding:5px 10px;background:var(--sun);border:2px solid;border-radius:9px;transform:rotate(-3deg)}
+.code{font:900 21px/1 monospace;letter-spacing:2px}
+main{padding:34px 0 44px}
+h1,h2,h3,.title{font-family:'Arial Black','Trebuchet MS',sans-serif;letter-spacing:-.045em;font-weight:1000;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(32px,3.6cqw,54px)}
+h2{font-size:28px}h3,.title{font-size:21px}
+p{line-height:1.5;font-weight:600;text-wrap:pretty}
+.muted{color:#655e70;font-size:15px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:32px;align-items:start}
+.intro{margin-bottom:24px}.intro p{margin-top:7px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.tile{background:var(--color);text-align:left;display:flex;flex-direction:column;padding:13px 14px 16px;border-radius:22px;box-shadow:var(--shadow);position:relative;min-width:0}
+.tile:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:5px 8px var(--ink)}
+.tile svg{width:100%;height:clamp(100px,9.3cqw,144px);margin:0 auto 9px;overflow:visible}
+.tile .title{font-size:clamp(18px,1.58cqw,24px);margin:auto 0 0}
+.tile .label{font-size:11px;letter-spacing:.6px}
+.tile .split{width:100%}
+.arr{font-size:21px;line-height:1}
+.panel{background:#fffefa;border:var(--edge);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+aside{align-self:start}
+aside .split{background:#c5b1ff;border-bottom:var(--edge);padding:16px 18px}
+.person{padding:9px 16px;gap:10px}
+.person svg,.opt svg,.tiny{width:42px;height:42px;flex:none}
+.person b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.person .label{margin-left:auto;font-size:10px;letter-spacing:.7px}
+.person+.person{border-top:1px dashed #dad5df}
+.count{border:2px solid;border-radius:9px;padding:4px 8px;background:#fff;font-weight:900;font-size:13px}
+.asidefoot{padding:14px;border-top:var(--edge);background:#f5efff}
+.asidefoot button{width:100%}
+.stage{padding:clamp(22px,3cqw,48px);text-align:center;position:relative}
+.stage>svg{width:150px;height:128px;margin:auto;display:block}
+.stage h1{font-size:clamp(32px,3.4cqw,49px);max-width:760px;margin:14px auto}
+.stage p,.form p{margin:10px auto 20px;max-width:560px}
+.stage .row,.form .row{justify-content:center;flex-wrap:wrap;margin:18px 0 0}
+.actions{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin:24px auto 18px;max-width:590px}
+.opt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:70px;font-size:19px;overflow-wrap:anywhere}
+.big{padding:15px 28px;font-size:18px}
+.top{margin-bottom:19px}
+.meter{background:#fff;border:2px solid;border-radius:12px;overflow:hidden;height:14px;max-width:440px;margin:18px auto}
+.meter div{height:100%;background:#24ce9a}
+.form{max-width:550px;padding:30px;margin:16px auto;text-align:center}
+.form h1{margin:10px auto}
+input{width:100%;margin:6px 0}
+label{display:block;text-align:left;margin:12px 0;font-weight:800}
+.avatars{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.avatars button{padding:3px;border-radius:50%}
+.avatars svg{width:48px;height:48px;display:block}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;min-height:62vh;gap:48px;padding:32px 3%}
+.hero h1{font-size:clamp(48px,6.3cqw,92px);line-height:1;letter-spacing:-.075em;margin:20px 0}
+.hero p{max-width:480px;font-size:19px;margin:22px 0}
+.hero .row{flex-wrap:wrap}
+.poster{background:#b5a1ff;transform:rotate(3deg);padding:10% 3%;position:relative}
+.poster svg{width:100%;display:block}
+.result{border:var(--edge);border-radius:18px;background:#ffe9a8;padding:18px;font-weight:900;font-size:22px;max-width:560px;margin:20px auto;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:900;padding:12px 0}
+.mobileOnly{display:none}
+@container(max-width:1070px){
+.board{gap:22px;grid-template-columns:minmax(0,1fr) 240px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container(max-width:830px){
+.board,.hero{grid-template-columns:1fr}.board aside{display:none}.mobileOnly{display:block}.desktopOnly{display:none}
+.hero{padding:18px 0;gap:32px}.poster{width:88%;margin:auto}
+header .wrap{min-height:70px}.brand{font-size:27px}.brand svg{width:38px;height:38px}
+.code{font-size:16px;letter-spacing:1px}
+main{padding-top:20px}.intro{margin-bottom:18px}.intro h1{font-size:34px}
+}
+@container(max-width:560px){
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tile{padding:10px 10px 14px;border-radius:17px}.tile svg{height:92px}
+.form,.stage{padding:20px 14px}.hero h1{font-size:14cqw}
+.group,.row,.split{gap:7px}
+header button{padding:8px 10px;font-size:14px}
+.stage h1{font-size:29px}.stage>svg{height:105px}.actions{gap:10px}.opt{padding:8px;font-size:16px;flex-direction:column}
+.top h3{font-size:17px}.top .label{font-size:10px;letter-spacing:.6px}
+.big{padding:14px 18px;font-size:17px}.brand{font-size:24px}.brand svg{width:32px;height:32px}
+}
+@media(max-width:600px){nav{padding:7px 10px;gap:6px}nav b{display:none}nav button{min-height:40px}#frame.phone{margin:0;box-shadow:none;border-radius:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<nav aria-label="Prototype controls"><b>KALESH &nbsp; / &nbsp; UI walkthrough · simulated players</b>
+<div class="group"><button data-a="home">Home</button><button data-a="reset">Lobby</button><button data-a="role" id="role">View as guest</button></div>
+<div class="group"><button data-a="wide" id="wide" aria-pressed="true">Laptop</button><button data-a="mobile" id="mobile" aria-pressed="false">Phone</button></div></nav>
+<div id="frame"></div>
+<script>
+const $=id=>document.getElementById(id)
+const ink='#221b32', colors=['#ff9c82','#84dcca','#ffda56','#bba1ff','#ffaacb','#ffb961','#8ecfff','#e1d8fa']
+const names=['Truth or Dare','Never Have I Ever','Most Likely To','Would You Rather','Anonymous Confessions','The Hot Seat','Parallel Minds','Surprise me']
+const minimum=[2,2,3,2,3,3,2,2]
+const desc=[
+'Spin for a player. They pick truth or dare, then answer out loud or do the challenge.',
+'Answer privately. Only the group totals appear when everyone is done.',
+'Vote for one friend. The group sees the tally, but nobody sees your pick.',
+'Pick one of two options. See how the room splits.',
+'Write something without your name. Read the shuffled cards together. Leave out identifying details.',
+'Send a question to the player in the chair. They can answer out loud or skip it.',
+'Write a short answer. Score one point for each friend who writes the same thing.'
+]
+const art=(body,box='0 0 180 144')=>'<svg aria-hidden="true" viewBox="'+box+'" xmlns="http://www.w3.org/2000/svg"><g stroke="'+ink+'" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">'+body+'</g></svg>'
+const face=(x,y,mode=0)=>`<g transform="translate(${x} ${y})"><g fill="${ink}" stroke="none"><ellipse cx="-14" cy="-5" rx="4" ry="7"/><ellipse cx="14" cy="-5" rx="4" ry="7"/></g><path d="${['M-9 5Q0 18 9 5','M-11 8Q0 -2 11 8','M-10 4H10Q9 23 -10 4Z','M-9 6H9'][mode%4]}" fill="${mode%4===2?'#ff7168':'none'}"/></g>`
+const sparks='<path fill="#fff" d="M24 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM148 89l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path d="M140 27l10-11m0 20 13-3M20 101l-8 7" fill="none"/>'
+const chilli='<g transform="rotate(12 90 70)"><path fill="#66cd77" d="M105 36Q92 15 115 5L126 14Q107 21 119 35Z"/><path fill="#ff524b" d="M15 110C89 105 42 22 108 26C173 29 140 140 51 128Q22 126 15 110Z"/><path d="M66 80Q70 55 80 51" stroke="white" stroke-width="7" fill="none"/>'+face(104,68,2)+'</g>'
+const drawings=[
+chilli,
+'<g transform="rotate(-12 90 75)"><path fill="#ffefc6" d="M48 100L28 70Q24 54 40 58L55 73V26Q61 11 73 24V54 14Q84 2 92 15V53 22Q104 10 111 25V58 37Q125 24 130 43L129 91Q121 135 84 132Q60 130 48 100Z"/>'+face(89,89,3)+'</g>',
+'<g transform="rotate(7 90 75)"><path fill="#fff" d="M46 46H134L147 122H33Z"/><path d="M60 53h59"/><path fill="#ba9afa" d="M64 53L53 21L107 5L120 53Z"/><path fill="none" d="M73 33l10 7 12-17"/>'+face(90,87)+'</g>',
+'<g transform="rotate(-17 65 78)"><rect x="24" y="18" width="69" height="106" rx="15" fill="#ff815f"/>'+face(57,66,2)+'</g><g transform="rotate(13 118 75)"><rect x="86" y="19" width="70" height="109" rx="15" fill="#ffe26b"/>'+face(121,69,1)+'</g>',
+'<g transform="rotate(-8 90 75)"><path fill="#fff" d="M24 57L89 10L155 57V119H24Z"/><rect x="44" y="26" width="90" height="71" rx="8" fill="#c8b4ff"/>'+face(89,54,3)+'<path fill="#ffda51" d="M24 57L90 94L155 57V119H24Z"/><path fill="#fff2bc" d="M24 119L90 80L155 119Z"/></g>',
+'<path fill="#ff584a" d="M46 113Q13 78 58 36L58 63Q96 42 85 6Q127 37 118 60L142 41Q168 104 113 114Z"/><rect fill="#ffdf55" x="55" y="44" width="74" height="66" rx="20"/>'+face(92,73,2)+'<path d="M59 109l-4 24m65-24 5 24"/><rect fill="#a097ff" x="40" y="94" width="102" height="23" rx="9"/>',
+'<path fill="#ffb9d1" d="M88 29Q63 7 47 38Q17 41 25 70Q5 96 40 110Q64 136 89 114Q118 135 136 109Q170 92 151 64Q159 39 131 36Q117 8 88 29Z"/><path d="M88 29v18m1 68V99M47 38l9 12m75-14-9 13" fill="none"/>'+face(88,76,0),
+'<g transform="rotate(12 90 72)"><rect x="39" y="18" width="102" height="108" rx="23" fill="#fff"/><path d="M71 55C71 25 123 29 111 58Q108 66 90 73V82" fill="none" stroke-width="12"/><circle cx="90" cy="100" r="5" fill="'+ink+'"/></g>'
+]
+function pic(i){return art(sparks+drawings[i])}
+function avatar(i){return art('<circle cx="36" cy="36" r="32" fill="'+colors[i%7]+'"/>'+face(36,39,i), '0 0 72 72')}
+let state='lobby',host=true,phone=false,game=2,round=1,rounds=5,index=0,seat=0,nick='Dhruv',draft='',choice='',joining=false
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(a,t,c='')=>'<button class="'+c+'" data-a="'+a+'">'+t+'</button>'
+const players=()=>[esc(nick),'Mira','Kabir','Zoya','Neel','Tara']
+const av=i=>avatar(i||index)
+const people=()=>players().map((n,i)=>'<div class="person">'+av(i)+'<b>'+n+(i?'':' (you)')+'</b>'+(i===(host?0:1)?'<span class="label">Host</span>':'')+'</div>').join('')
+const tag=t=>'<span class="tag">'+t+'</span>'
+const row=s=>'<div class="row">'+s+'</div>'
+const p=s=>'<p>'+s+'</p>'
+const heading=t=>'<h1>'+t+'</h1>'
+const textInput=(label,placeholder,max=140)=>'<label>'+label+'<input id="answer" autocomplete="off" maxlength="'+max+'" placeholder="'+placeholder+'" value="'+esc(draft)+'"></label>'
+function header(){
+ const room=!['home','profile'].includes(state)
+ return '<header><div class="wrap split">'+btn('home',art(chilli)+'Kalesh','flat brand')+(room?'<div class="group"><span class="label desktopOnly">Room</span><b class="code">M4NG7S</b>'+btn('invite','Invite +','yellow')+'</div>':'<b class="muted">Private game nights</b>')+'</div></header>'
+}
+function board(s){
+ const list=people()
+ return '<div class="board"><section><details class="mobileOnly"><summary>6 players · '+(host?'You’re hosting':'Mira is hosting')+'</summary><div class="panel">'+list+'</div></details>'+s+'</section><aside class="panel"><div class="split"><h3>The gang</h3><span class="count">6 / 12</span></div>'+list+'<div class="asidefoot">'+btn("leave","Leave room")+'</div></aside></div><div class="mobileOnly">'+row(btn("leave","Leave room","flat"))+'</div>'
+}
+function lobby(){
+ return board('<div class="intro">'+heading(host?'Pick a game!':'What should we play?')+'<p class="muted">'+(host?'You’re hosting. Pick a card to set up the first round.':'Mira picks the game. Open any card to see the rules.')+'</p></div><div class="tiles">'+names.map((n,i)=>'<button class="tile" data-a="g'+i+'" style="--color:'+colors[i]+'"><span class="split"><span class="label">'+(i===7?'Random':minimum[i]+'+ players')+'</span><span class="arr">↗</span></span>'+pic(i)+'<span class="title">'+n+'</span></button>').join('')+'</div>')
+}
+function setup(){
+ return board('<div class="top">'+btn('lobby','← All games','flat')+'</div><div class="panel stage" style="background:'+colors[game]+'">'+pic(game)+heading(names[game])+p(desc[game])+(host?row('<b>Rounds</b>'+[3,5,10].map(n=>btn('n'+n,n,n===rounds?'primary':'')).join(''))+row(btn('start','Start game →','primary big')):p('Waiting for Mira to start…')+row(btn('start','Preview host starting →')) )+'</div>')
+}
+const prompts=['Whose turn is it?','Never have I ever pretended my Wi-Fi died to get out of a call.','Who would start a group trip, then forget to book it?','Would you rather…','Got something to confess?','In the hot seat','Name a midnight snack.']
+const second=['Whose turn is it?','Never have I ever waved at someone who was waving at the person behind me.','Who would befriend a stranger in a queue?','Which would you choose?','One more secret?','In the hot seat','Name a yellow fruit.']
+function action(){
+ const ask=heading((round%2?prompts:second)[game])
+ const opts=a=>'<div class="actions">'+a.map((t,i)=>btn('v'+i,t,'opt')).join('')+'</div>'
+ const send=(l,h,m)=>textInput(l,h,m)+row(btn('submit','Lock in →','primary big'))
+ switch(game){
+ case 0:return ask+pic(0)+row(btn('spin',host?'Spin the wheel':'Preview host spinning','yellow big'))
+ case 1:return ask+p('Your name stays off the results.')+opts(['I have','I haven’t'])
+ case 2:return ask+p('Pick one friend. Your vote is private.')+opts(players().slice(1).map((n,i)=>av(i+1)+n))
+ case 3:return ask+opts(round%2?['Fly for 10 minutes a day','Teleport once a week']:['Speak every language','Talk to animals'])
+ case 4:return ask+p('Shown without your name. Friends may still guess who wrote it.')+send('Your confession','Keep it kind. No names.')
+ case 5:return ask+av(seat)+heading(players()[seat])+(seat===0?p('Your friends are writing questions. You can pass on any of them.')+row(btn('reveal','Preview first question →','primary')):send('Ask a question without your name','What’s your most irrational fear?'))
+ case 6:return ask+p('Try to match your friends. One point per match.')+send('Short answer','One word or phrase',40)
+ }
+}
+const passes=()=>row(btn('pass','Pass','flat'))
+function results(){
+ const next=round===rounds?'See recap':'Next round →'
+ let content=''
+ if(game===0)content=heading(choice==='pass'?'Turn passed':'Turn complete!')+p('Ready for the next spin?')
+ if(game===1||game===3){
+ const a=3+(choice==='v0'?1:0),b=2+(choice==='v1'?1:0)
+ const labels=game===1?['I have','I haven’t']:round%2?['Fly','Teleport']:['Every language','Animals']
+ content=heading('The split')+'<div class="result">'+labels[0]+' · '+a+'<div class="meter"><div style="width:'+a/(a+b)*100+'%"></div></div>'+labels[1]+' · '+b+'</div>'
+ }
+ if(game===2){
+ let votes=[1,3,0,1,0,0]
+ if(choice.startsWith('v'))votes[Number(choice[1])+1]++
+ const best=Math.max(...votes)
+ content=av(1)+heading('Mira takes it!')+p(best+' of '+votes.reduce((a,b)=>a+b,0)+' votes')+votes.map((n,i)=>n?'<div class="split"><b>'+players()[i]+'</b><div class="meter" style="width:50%;margin:10px"><div style="width:'+n/6*100+'%"></div></div><b>'+n+'</b></div>':'').join('')
+ }
+ if(game===4||game===5){
+ const cards=game===4?['I still use the calculator for 8 + 7.','I mute the group chat every Sunday.','I practise my dance moves in the lift.']:['What would you do if you were invisible for a day?','Which song do you secretly love?','What’s the silliest thing you’ve bought?']
+ if(draft&&choice!=='pass')cards.splice(1,0,esc(draft))
+ content=heading(game===4?'Anonymous confession':'A question for '+players()[seat])+'<div class="result">“'+cards[card%cards.length]+'”</div>'+row(btn('card',game===4?'Show another':'Pass question'))+p('Sample reveal · '+(card%cards.length+1)+' of '+cards.length)
+ }
+ if(game===6){
+ const sample=round%2?'maggi':'banana', match=draft.trim().toLowerCase()===sample&&choice!=='pass'
+ content=heading(match?'Great minds!':'The room’s top match')+'<div class="result">'+sample+' · '+(match?3:2)+' players</div>'+p(match?'You matched Mira and Zoya. +2 points.':choice==='pass'?'You passed this round.':'No match for “'+esc(draft)+'” this time.')
+ }
+ return content+row(btn('next',host?next:'Preview host advancing →','primary big'))
+}
+let card=0
+function gameScreen(){
+ let inner=''
+ if(state==='play')inner=action()+(game!==0&&!(game===5&&seat===0)?passes():'')
+ if(state==='spin')inner=av(0)+heading('Your turn, '+esc(nick)+'!')+row(btn('truth','Truth','yellow big')+btn('dare','Dare','primary big'))+passes()
+ if(state==='truth'||state==='dare')inner=heading(state==='truth'?'What’s the funniest lie you told as a kid?':'Give a weather report for the room in a dramatic voice.')+p('Play out loud. No recording.')+row(btn('done','Done','primary big'))+passes()
+ if(state==='waiting')inner=pic(game)+heading(choice==='pass'?'You passed':'Locked in!')+p('Waiting for the rest of the gang…')+(game===4||game===5?'':'<div class="meter"><div style="width:66%"></div></div><b>4 of 6 ready</b>')+row(btn('reveal','Preview reveal →'))
+ if(state==='reveal')inner=results()
+ if(state==='recap')inner=pic(game)+heading('That’s a wrap!')+p(rounds+' rounds of '+names[game])+row(btn('start',host?'Play again':'Preview replay','primary big')+btn('lobby','All games'))
+ return board('<div class="top split"><h3>'+names[game]+'</h3><span class="label">Round '+round+' / '+rounds+'</span></div><div class="panel stage">'+tag(state==='reveal'?'Reveal':state==='waiting'?'Waiting':state==='recap'?'Recap':game===0?'Take turns':game===5&&seat===0?'Your turn':game===4||game===5?'Private input · 60s':'Private input · 30s')+inner+'</div>'+row(btn('lobby','Back to lobby','flat')))
+}
+function view(){
+ if(state==='home')return '<div class="hero"><div>'+tag('7 games · 2–12 friends')+heading('A little<br>kalesh?')+p('Get your friends together. Pick a game and see who spills first.')+row(btn('create','Create a room','primary big')+btn('join','Join a room','big'))+'</div><div class="panel poster">'+pic(0)+'</div></div>'
+ if(state==='profile')return '<div class="panel form">'+heading(joining?'Join the gang':'Who’s hosting?')+(joining?'<label>Room code<input value="M4NG7S" readonly></label>':'')+'<label>Nickname<input id="nick" value="'+esc(nick)+'" maxlength="16"></label><p>Pick your face</p><div class="avatars">'+colors.slice(0,7).map((_,i)=>'<button aria-label="Avatar '+(i+1)+'" class="'+(i===index?'yellow':'')+'" data-a="a'+i+'">'+avatar(i)+'</button>').join('')+'</div>'+row(btn('enter',joining?'Join room':'Create room','primary big'))+'</div>'
+ if(state==='lobby')return lobby()
+ if(state==='setup')return setup()
+ return gameScreen()
+}
+function render(){
+ $('frame').className=phone?'phone':''
+ $('wide').setAttribute('aria-pressed',!phone)
+ $('mobile').setAttribute('aria-pressed',phone)
+ $('role').textContent=host?'View as guest':'View as host'
+ $('frame').innerHTML=header()+'<main class="wrap">'+view()+'</main><dialog class="panel form" id="modal"></dialog>'
+}
+function modal(title,body,extra=''){
+ $('modal').innerHTML='<h2>'+title+'</h2>'+p(body)+row(extra+btn('close','Close'))
+ $('modal').showModal()
+}
+function startRound(){state='play';seat=game===5?round%6:0;choice='';draft='';card=0}
+function act(a){
+ if(a==='invite')return modal('Invite friends','Share the room code <b class="code">M4NG7S</b>. The live version will also have a link and QR code. This sample room is offline.')
+ if(a==='leave')return modal('Leave this room?','Your friends can keep playing.',btn('home','Leave','primary'))
+ if(a==='close')return $('modal').close()
+ if(a==='home'||a==='lobby'||a==='spin'||a==='truth'||a==='dare'||a==='reveal')state=a
+ if(a==='reset'){host=true;state='lobby'}
+ if(a==='create'||a==='join'){joining=a==='join';host=!joining;state='profile'}
+ if(/^a\d$/.test(a))index=+a[1]
+ if(a==='enter'){nick=nick.trim()||'Player';state='lobby'}
+ if(a==='role'){host=!host;if(state==='profile')joining=!host}
+ if(a==='mobile'||a==='wide')phone=a==='mobile'
+ if(/^g\d$/.test(a)){game=a==='g7'?Math.floor(Math.random()*7):+a[1];state='setup'}
+ if(/^n\d+$/.test(a))rounds=+a.slice(1)
+ if(a==='start'){round=1;startRound()}
+ if(a==='pass'||a==='done'||a==='submit'||/^v\d$/.test(a)){
+ if(a==='submit'&&!draft.trim())return modal('Nothing written yet','Write an answer or pass this round.')
+ choice=a;state=game===0?'reveal':'waiting'
+ }
+ if(a==='next'){if(round===rounds)state='recap';else{round++;startRound()}}
+ if(a==='card')card++
+ render()
+}
+document.addEventListener('input',e=>{if(e.target.id==='answer')draft=e.target.value;if(e.target.id==='nick')nick=e.target.value})
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)})
+render()
+</script>
+</html>

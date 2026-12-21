@@ -1,0 +1,368 @@
+.pack {
+  width: 100%;
+  padding: clamp(18px, 2vw, 30px);
+}
+.pack h3 {
+  font-size: 17px;
+  font-weight: 900;
+}
+.packOptions,
+.packOptions > div,
+.where {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.packOptions {
+  flex-direction: column;
+  align-items: stretch;
+}
+.where,
+.packOptions > div {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.where {
+  margin-bottom: 18px;
+}
+.pack [role='group'] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 342px);
+  background: #f3f0f7;
+  padding: 4px;
+  border-radius: 15px;
+  gap: 3px;
+}
+.pack [role='group'] button {
+  min-height: 42px;
+  box-shadow: none;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: #615970;
+  min-width: 0;
+  padding: 8px 6px;
+}
+.pack .where [role='group'] {
+  grid-template-columns: 1.35fr 1fr;
+}
+.pack .where svg {
+  flex-shrink: 0;
+}
+.pack [role='group'] button:hover:enabled {
+  transform: none;
+  background: #fff;
+}
+.pack [role='group'] button[aria-pressed='true'] {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 2px var(--ink);
+}
+.pack .where [role='group'] button[aria-pressed='true'] {
+  background: #ffe58b;
+}
+.packOptions > div:first-child [role='group'] button[aria-pressed='true'] {
+  background: #ffbdab;
+}
+.packOptions > div:nth-child(2) [role='group'] button[aria-pressed='true'] {
+  background: #dcd0ff;
+}
+.pack .modePicker {
+  border: 0;
+  border-top: 1px solid #e7e0d9;
+  border-radius: 0;
+  padding: 16px 0 0;
+  margin-top: 20px;
+}
+.pack .modePicker p {
+  color: #655e70;
+  font-size: 14px;
+}
+@media (max-width: 560px) {
+  .pack {
+    padding: 14px;
+  }
+  .pack .modePicker {
+    padding-top: 12px;
+    margin-top: 12px;
+    gap: 8px;
+  }
+  .pack [role='group'] {
+    width: 100%;
+  }
+  .pack [role='group'] button {
+    min-width: 0;
+    padding: 6px 2px;
+    font-size: 14px;
+    gap: 4px;
+  }
+  .pack [role='group'] svg {
+    flex: none;
+  }
+
+  .packOptions,
+  .where {
+    gap: 10px;
+  }
+  .where,
+  .packOptions > div {
+    gap: 4px;
+  }
+}
+@media (max-width: 385px) {
+  .pack [role='group'] svg {
+    display: none;
+  }
+}
+.pack button:disabled {
+  opacity: 0.85;
+}
+.pack .privacySwitch {
+  isolation: isolate;
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1.23fr 1fr;
+  gap: 0;
+  padding: 3px;
+  background: #f2effa;
+  font-size: 15px;
+  max-width: 100%;
+}
+.privacySwitch span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 9px;
+}
+.privacySwitch::before {
+  content: '';
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: calc(55% - 4px);
+  background: #84dcca;
+  border: 2px solid;
+  border-radius: 10px;
+  z-index: -1;
+  transition:
+    left 0.2s,
+    width 0.2s;
+}
+.privacySwitch[aria-checked='true']::before {
+  left: calc(55% - 2px);
+  width: calc(45% - 4px);
+  background: #ffdb50;
+}
+@media (max-width: 390px) {
+  .pack .privacySwitch {
+    font-size: 14px;
+  }
+  .privacySwitch span {
+    padding: 7px 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .privacySwitch::before {
+    transition: none;
+  }
+}
+.voters {
+  margin: -3px 0 16px 25%;
+  text-align: left;
+}
+.turnStage {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 450px;
+}
+.wheelSide {
+  display: grid;
+  place-items: center;
+  background: #c0aaff radial-gradient(#a28de0 1.2px, transparent 1.5px) 0 0 / 17px 17px;
+  padding: 30px 24px;
+  border-right: var(--edge);
+}
+.wheelSide > img {
+  max-width: 70%;
+}
+.wheel {
+  width: 100%;
+  max-width: 392px;
+  position: relative;
+  filter: drop-shadow(3px 6px 0 #221b32);
+}
+.wheel svg {
+  display: block;
+  width: 100%;
+}
+.wheel .pin {
+  position: absolute;
+  width: 13%;
+  top: -5%;
+  left: 43.5%;
+  filter: drop-shadow(1px 2px 0 #221b32);
+}
+.rotor {
+  transform-origin: 200px 200px;
+  transform: rotate(var(--angle));
+}
+.spinning {
+  animation: spinTo cubic-bezier(0.12, 0.64, 0.1, 1) both;
+}
+@keyframes spinTo {
+  from {
+    transform: rotate(var(--from));
+  }
+  to {
+    transform: rotate(var(--angle));
+  }
+}
+.turnInfo {
+  text-align: center;
+  padding: 34px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-width: 0;
+}
+.turnInfo .muted {
+  margin-top: -11px;
+  font-size: 14px;
+}
+.turnInfo h1 {
+  font-size: clamp(32px, 3vw, 46px);
+  margin: 0 auto 12px;
+}
+.turnInfo p {
+  max-width: 310px;
+}
+.turnInfo .tag {
+  background: var(--sun);
+}
+.turnActions {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+}
+.turnActions .row {
+  justify-content: center;
+}
+.picked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-weight: 1000;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+.turnPrompt {
+  font-size: clamp(22px, 2.15vw, 31px);
+  margin: 6px 0 12px;
+  line-height: 1.15;
+}
+@media (max-width: 1200px) {
+  .pack button {
+    font-size: 15px;
+    padding: 9px 11px;
+    gap: 5px;
+  }
+  .pack [role='group'] {
+    gap: 7px;
+  }
+  .turnInfo .big {
+    font-size: 17px;
+    padding: 13px;
+  }
+}
+@media (max-width: 1000px) {
+  .packOptions,
+  .pack .where {
+    justify-content: start;
+  }
+  .turnStage {
+    grid-template-columns: 1fr;
+  }
+  .wheelSide {
+    padding: 22px 12px 18px;
+    border-right: none;
+    border-bottom: var(--edge);
+  }
+  .wheel {
+    max-width: 245px;
+  }
+  .turnInfo {
+    gap: 12px;
+    padding: 19px;
+  }
+  .turnInfo .muted {
+    margin-top: -6px;
+  }
+  .turnInfo .picked {
+    margin-bottom: 6px;
+  }
+  .turnInfo h1 {
+    margin: 0 0 5px;
+    font-size: 30px;
+  }
+}
+@media (max-width: 560px) {
+  .pack {
+    padding: 16px 12px;
+  }
+  .pack [role='group'] {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pack .where [role='group'],
+  .packOptions > div,
+  .packOptions [role='group'] {
+    width: 100%;
+  }
+  .pack button {
+    flex: 1;
+    padding: 8px 6px;
+    font-size: 14px;
+  }
+  .pack .where button {
+    flex: auto;
+  }
+  .pack .modePicker {
+    align-items: start;
+    text-align: left;
+  }
+  .wheel {
+    max-width: 202px;
+  }
+  .turnInfo {
+    padding: 16px 12px 12px;
+  }
+  .turnInfo .tag {
+    font-size: 11px;
+  }
+  .turnInfo .picked {
+    font-size: 18px;
+  }
+  .turnInfo .face {
+    width: 34px;
+    height: 34px;
+  }
+  .turn .roundHead {
+    margin-bottom: 11px;
+  }
+  .voters {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinning {
+    animation: none;
+  }
+}

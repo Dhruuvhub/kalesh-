@@ -1,0 +1,302 @@
+/* Shared round layout */
+.setup,
+.clock,
+.roundHead,
+.scoreRow,
+.champions,
+.advance {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.setup {
+  gap: 20px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.lengths {
+  gap: 10px;
+  font-weight: 900;
+}
+.options [aria-pressed='true'] {
+  background: var(--sun);
+  box-shadow: 3px 4px var(--ink);
+}
+.roundHead {
+  margin: 0 0 16px;
+}
+.roundHead .label {
+  color: #655e70;
+  flex-shrink: 0;
+}
+.stage {
+  text-align: center;
+}
+.question {
+  padding: 20px 28px 0;
+  background: #ffe488;
+  border-bottom: var(--edge);
+}
+.question .tag {
+  background: #fffefa;
+}
+.clock {
+  font-weight: 1000;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  background: #fffefa;
+  padding: 6px 12px;
+  border: 2px solid;
+  border-radius: 30px;
+}
+.urgent {
+  background: #ff9c82;
+}
+.stage h1 {
+  font-size: clamp(30px, 3.1vw, 47px);
+  max-width: 740px;
+  margin: 18px auto 28px;
+  line-height: 1.1;
+}
+.timebar {
+  margin: 0 -28px;
+  height: 8px;
+  background: #efbc42;
+}
+.timebar div {
+  height: 100%;
+  background: var(--violet);
+  transition: width 0.15s linear;
+}
+.ballot {
+  padding: 22px 30px 18px;
+}
+.ballot p {
+  font-weight: 800;
+}
+.stage .row,
+.advance,
+.champions {
+  justify-content: center;
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  gap: 13px;
+  margin: 20px auto 24px;
+  max-width: 780px;
+}
+.options button {
+  padding: 10px 11px;
+  min-height: 70px;
+  gap: 7px;
+  font-size: 18px;
+}
+.options span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.options svg {
+  flex: none;
+}
+.ballot .primary {
+  min-width: 168px;
+}
+.progressText {
+  font-size: 15px;
+  color: #655e70;
+  margin: 18px auto 0;
+}
+.waiting {
+  padding: 24px;
+}
+.waiting img,
+.summary img {
+  width: 110px;
+}
+.waiting p {
+  margin-top: 8px;
+}
+.reveal,
+.summary {
+  padding: 30px 30px 0;
+}
+.reveal > p {
+  font-size: 20px;
+}
+.reveal h1,
+.summary h1 {
+  margin: 8px auto 14px;
+}
+.reveal h2,
+.summary b {
+  color: #5c39be;
+  overflow-wrap: anywhere;
+}
+.champions {
+  margin: 18px auto 0;
+  flex-wrap: wrap;
+}
+.champions > div {
+  animation: celebrate 0.48s ease-out;
+}
+.champions svg {
+  display: block;
+  margin: auto;
+  transform: rotate(-10deg);
+}
+.champions .face {
+  width: 74px;
+  height: 74px;
+}
+.champions:has(> div:nth-child(4)) .face {
+  width: 46px;
+  height: 46px;
+}
+@keyframes celebrate {
+  from {
+    transform: rotate(-20deg) scale(0.6);
+  }
+  70% {
+    transform: rotate(8deg) scale(1.1);
+  }
+}
+.results {
+  margin: 24px auto 0;
+  max-width: 620px;
+}
+.scoreRow {
+  margin: 10px 0;
+  text-align: left;
+}
+.scoreRow strong {
+  width: 24%;
+  overflow-wrap: anywhere;
+}
+.scoreRow b {
+  width: 80px;
+  text-align: right;
+}
+.bar {
+  flex: 1;
+  height: 16px;
+  border-radius: 10px;
+  background: #eee7fa;
+  overflow: hidden;
+}
+.bar div {
+  border-radius: 10px;
+  height: 100%;
+  transform-origin: left;
+  animation: fill 0.65s ease-out;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+.summary > div {
+  padding: 12px;
+  border-top: 1px dashed #d3cbe2;
+  text-align: left;
+}
+.advance {
+  padding: 24px;
+  flex-wrap: wrap;
+}
+.endgame {
+  margin: 18px auto 0;
+}
+@media (max-width: 830px) {
+  .rosterFoot:has(> .split:only-child) {
+    padding: 0 12px;
+  }
+  .rosterFoot > .split:only-child {
+    width: 100%;
+  }
+  .setup {
+    justify-content: center;
+  }
+}
+@media (max-width: 560px) {
+  .roundHead h2 {
+    font-size: 23px;
+  }
+  .roundHead .label {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    padding: 6px;
+  }
+  .stage h1 {
+    font-size: 28px;
+    margin: 14px auto 22px;
+  }
+  .question {
+    padding: 14px 16px 0;
+  }
+  .timebar {
+    margin: 0 -16px;
+  }
+  .clock {
+    font-size: 16px;
+  }
+  .ballot,
+  .reveal,
+  .summary {
+    padding: 17px 13px;
+  }
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .options button {
+    font-size: 16px;
+    min-height: 58px;
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+  .options .face {
+    width: 34px;
+    height: 34px;
+  }
+  .options svg {
+    display: none;
+  }
+  .options [aria-pressed='true'] {
+    outline: 3px solid var(--violet);
+    outline-offset: 1px;
+  }
+  .advance {
+    padding-top: 0;
+  }
+  .reveal > p {
+    font-size: 17px;
+  }
+  .scoreRow {
+    gap: 7px;
+    font-size: 15px;
+  }
+  .scoreRow strong {
+    width: 32%;
+  }
+  .scoreRow b {
+    width: 64px;
+  }
+  .setup {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .setup > button {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .champions > div,
+  .bar div {
+    animation: none;
+  }
+  .timebar div {
+    transition: none;
+  }
+}
