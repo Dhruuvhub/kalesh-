@@ -6,7 +6,9 @@ A laptop-first private lobby for 2–12 friends with seven playable games.
 
 Choose an 8×8, 12×12 or 16×16 board. The host starts with at least two connected players. A random player goes first, then play follows the displayed order. Place one A–Z letter in any empty square and confirm. Each move is permanent, even when it scores zero.
 
-The room checks the entire uninterrupted line through the new letter, left to right and top to bottom. Each new dictionary word earns its length in points. The same spelling scores only once anywhere on the board, even if it appears twice in one turn. For example, completing CAT and CAR together earns six points. Extending CAT to CATS earns four more. The highest score when the board fills wins, and ties are shared.
+The room finds the longest dictionary word of at least two letters through the new tile in each direction, left to right and top to bottom. Words cannot cross empty squares. Adding L to TAPEDA scores five for PEDAL. Completing CAT and CAR together earns six points. Extending CAT to CATS earns four more.
+
+Each spelling scores once per board. A repeated longest word never gives points for a shorter word inside it. For equally long words on one line, the game prefers an unscored word, then the leftmost or topmost match. The highest score when the board fills wins, and ties are shared.
 
 Late arrivals watch until the next game. A disconnected player keeps their turn during the room’s reconnect window. A player who leaves permanently drops out of rotation and cannot win, but their letters remain. Play stops if fewer than two participants remain.
 

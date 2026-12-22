@@ -39,6 +39,60 @@ test('Level 80 words, crossing, extending, bridging and board-wide repeats', () 
   expect(bridge.words.map((w) => w.word)).not.toContain('CAT')
 })
 
+test('J6 completes PEDAL inside TAPEDAL and cannot score it or DAL again elsewhere', () => {
+  for (const size of [12, 16]) {
+    const g = beginGrid(seats.slice(0, 2), size)
+    for (const row of [5, 9]) {
+      const start = row * size + 3
+      for (const [i, letter] of [...'TAPEDA'].entries()) place(g, start + i, letter)
+      const player = g.players[g.current]
+      const before = player.score
+      place(g, start + 6, 'L')
+      expect(player.score - before).toBe(row === 5 ? 5 : 0)
+      expect(g.last?.scored).toEqual(row === 5 ? ['PEDAL'] : [])
+      expect(g.last?.repeats).toEqual(row === 5 ? [] : ['PEDAL'])
+    }
+    expect(g.words.filter((w) => w.word === 'PEDAL')).toHaveLength(1)
+    expect(g.words.some((w) => w.word === 'DAL')).toBe(false)
+  }
+})
+
+test('embedded words can cross through a new middle tile, with extra letters on both ends', () => {
+  const g = beginGrid(seats, 8)
+  // XCATQ across and XCARZ down, sharing the new A.
+  for (const [i, letter] of [...'XC TQ'].entries()) if (letter !== ' ') place(g, 16 + i, letter)
+  for (const [i, letter] of [...'XC RZ'].entries()) if (letter !== ' ') place(g, 2 + i * 8, letter)
+  const player = g.players[g.current]
+  place(g, 18, 'A')
+  expect(g.last?.scored).toEqual(['CAT', 'CAR'])
+  expect(player.score).toBe(6)
+})
+
+test('a leading tile can complete a word, but unrelated tiles and gaps cannot score it', () => {
+  const g = beginGrid(seats, 8)
+  for (const [i, letter] of [...'PPLEQ'].entries()) place(g, i + 2, letter)
+  place(g, 0, 'X')
+  place(g, 1, 'A')
+  expect(g.last?.scored).toEqual(['APPLE'])
+  place(g, 16, 'C')
+  place(g, 17, 'A')
+  place(g, 20, 'T')
+  expect(g.last?.scored).toEqual([])
+  place(g, 18, 'T')
+  expect(g.last?.scored).toContain('CAT')
+  place(g, 19, 'Q')
+  expect(g.last).toEqual({ index: 19, scored: [], repeats: [] })
+})
+
+test('equal-length matches score only one word and prefer a new spelling', () => {
+  const g = beginGrid(seats, 8)
+  for (const start of [0, 16]) {
+    for (const [i, letter] of [...'CA AX'].entries()) if (letter !== ' ') place(g, start + i, letter)
+    place(g, start + 2, 'T')
+    expect(g.last?.scored).toEqual([start === 0 ? 'CAT' : 'TAX'])
+  }
+})
+
 test('same word in both directions counts once, no row wrapping, reverse or diagonal scoring', () => {
   const g = beginGrid(seats, 8)
   place(g, 7, 'A')

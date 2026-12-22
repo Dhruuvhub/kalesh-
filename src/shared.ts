@@ -76,9 +76,9 @@ export const games = [
     min: 2,
     color: '#93dfba',
     rules: [
-      'Take turns placing one letter in any empty square. Once placed, it stays.',
-      'Complete a word across or down. Only whole words of two or more letters count.',
-      'Score one point per letter. Each word scores once per game. Highest score wins when the board fills.',
+      'Take turns placing one letter in any empty square. Letters stay put.',
+      'Score the longest word of 2+ letters through your tile in each direction, across and down.',
+      'Each word scores once, one point per letter. Highest score wins when the board fills.',
     ],
   },
 ] as const

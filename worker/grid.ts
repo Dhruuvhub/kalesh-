@@ -31,16 +31,31 @@ export function reconcileGrid(grid: GridState, seats: { id: string }[]) {
   return true
 }
 
-function fullWord({ size, cells }: GridState, index: number, vertical: boolean) {
+function longestWord({ size, cells }: GridState, index: number, vertical: boolean, used: Set<string>) {
   const step = vertical ? size : 1
   const offset = vertical ? Math.floor(index / size) : index % size
   const first = index - offset * step
   const last = first + (size - 1) * step
   let start = index
   while (start > first && cells[start - step]) start -= step
-  let word = ''
-  for (let i = start; i <= last && cells[i]; i += step) word += cells[i]!.letter
-  return word
+  let line = ''
+  for (let i = start; i <= last && cells[i]; i += step) line += cells[i]!.letter
+
+  // Only windows containing the new tile can score. Stop at the first valid length,
+  // even when every word of that length has already scored.
+  const pivot = (index - start) / step
+  for (let length = line.length; length >= 2; length--) {
+    const left = Math.max(0, pivot - length + 1)
+    const right = Math.min(pivot, line.length - length)
+    let repeat: string | undefined
+    for (let from = left; from <= right; from++) {
+      const word = line.slice(from, from + length)
+      if (!isWord(word)) continue
+      if (!used.has(word)) return word
+      repeat ??= word
+    }
+    if (repeat) return repeat
+  }
 }
 
 export function placeLetter(
@@ -60,13 +75,15 @@ export function placeLetter(
   grid.cells[index] = { letter: letter.toUpperCase(), by }
   const scored: string[] = []
   const repeats: string[] = []
-  const found = new Set([fullWord(grid, index, false), fullWord(grid, index, true)])
-  for (const word of found) {
-    if (!isWord(word)) continue
-    if (grid.words.some((entry) => entry.word === word)) {
+  const used = new Set(grid.words.map((entry) => entry.word))
+  for (const vertical of [false, true]) {
+    const word = longestWord(grid, index, vertical, used)
+    if (!word || scored.includes(word) || repeats.includes(word)) continue
+    if (used.has(word)) {
       repeats.push(word)
       continue
     }
+    used.add(word)
     grid.words.push({ word, by })
     scored.push(word)
     grid.players[by].score += word.length
