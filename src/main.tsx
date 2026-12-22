@@ -17,7 +17,6 @@ import {
   Ticket,
   Unlock,
   Users,
-  X,
 } from 'lucide-react'
 import {
   capacity,
@@ -25,12 +24,17 @@ import {
   games,
   playable,
   cardGame,
-  truth,
+  cardSeconds,
+  liveGame,
+  wordGrid,
+  voteSeconds,
   type Lobby,
   type Action,
 } from './shared'
 import { Game, Setup } from './Game'
 import { AnonymousGame } from './AnonymousGame'
+import { Modal } from './Modal'
+import { GridSetup, WordGrid, gridColors } from './WordGrid'
 import { TruthGame } from './TruthGame'
 import '@fontsource/lilita-one'
 import '@fontsource-variable/nunito'
@@ -64,34 +68,6 @@ async function post(path: string, data: unknown) {
   return result
 }
 
-function Modal({ title, close, children }: { title: string; close: () => void; children: ReactNode }) {
-  const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const el = ref.current!
-    el.showModal()
-    return () => el.close()
-  }, [])
-  return (
-    <dialog
-      className="panel"
-      ref={ref}
-      aria-label={title}
-      onCancel={close}
-      onClick={(e) => {
-        if (e.target === ref.current) close()
-      }}
-    >
-      <div className="dialog-body">
-        <button className="flat close" aria-label="Close" onClick={close}>
-          <X />
-        </button>
-        <h2>{title}</h2>
-        {children}
-      </div>
-    </dialog>
-  )
-}
-
 function Header({ children }: { children?: ReactNode }) {
   const [help, setHelp] = useState(false)
   const logo = (
@@ -121,7 +97,7 @@ function Header({ children }: { children?: ReactNode }) {
             <ol>
               <li>Create a room with a nickname and a face.</li>
               <li>Send friends your link or six-character code. Everyone joins on their own device.</li>
-              <li>Pick a game together and mark yourself ready.</li>
+              <li>Tap a game to read the rules. Once the host picks a game, mark yourself ready.</li>
             </ol>
             <p className="muted">
               Truth or Dare, Never Have I Ever and Would You Rather start with two players. Most Likely
@@ -148,7 +124,7 @@ function Home() {
             <br />
             <span>kalesh?</span>
           </h1>
-          <p>Six party games. One private room.</p>
+          <p>Seven party games. One private room.</p>
           <div className="row">
             <a className="button primary big" href="/create">
               <Plus />
@@ -325,7 +301,12 @@ function Board({
   busy: boolean
 }) {
   const [modal, setModal] = useState<'invite' | 'leave' | 'manage' | 'game' | 'end' | null>(null)
-  const active = room.turn ?? room.round ?? room.cards
+  const grid = room.grid
+  const active = room.turn ?? room.round ?? room.cards ?? grid
+  const scores = new Map(grid?.players.map((p) => [p.id, p]))
+  const roster = grid
+    ? [...room.players].sort((a, b) => (scores.get(b.id)?.score ?? -1) - (scores.get(a.id)?.score ?? -1))
+    : room.players
   useEffect(() => {
     if (active?.id) {
       setModal(null)
@@ -355,9 +336,7 @@ function Board({
     if (i === 7) {
       const eligible = games
         .map((_, n) => n)
-        .filter(
-          (n) => (n === truth || playable(n) || cardGame(n)) && games[n].min <= Math.max(2, online),
-        )
+        .filter((n) => liveGame(n) && games[n].min <= Math.max(2, online))
       i = eligible[Math.floor(Math.random() * eligible.length)]
     }
     setPreview(i)
@@ -365,7 +344,7 @@ function Board({
   }
   const game = games[preview]
   const selected = room.game
-  const inSetup = selected === truth || playable(selected) || cardGame(selected)
+  const inSetup = liveGame(selected)
   useEffect(() => {
     setModal((current) => (current === 'game' ? null : current))
     window.scrollTo(0, 0)
@@ -374,6 +353,11 @@ function Board({
     <>
       <Header>
         <div className="row">
+          {active && selected !== null && (
+            <button className="flat liveRules" onClick={() => inspect(selected)}>
+              <CircleHelp size={17} /> Rules
+            </button>
+          )}
           <span className="label desktop">Room</span>
           <b className="code">{room.code}</b>
           <button className="yellow" onClick={() => setModal('invite')}>
@@ -397,7 +381,7 @@ function Board({
         <div className="board">
           <aside className="panel roster">
             <div className="split rosterHead">
-              <h2>The gang</h2>
+              <h2>{grid ? 'Scores' : 'The gang'}</h2>
               <span className="count" aria-live="polite">
                 {room.players.length} / {capacity}
               </span>
@@ -411,9 +395,15 @@ function Board({
               </button>
             </div>
             <div className={expanded ? 'members' : 'members collapsed'}>
-              {room.players.map((s) => (
+              {roster.map((s) => (
                 <div key={s.id} className="person">
-                  <Face i={s.avatar} />
+                  {scores.has(s.id) ? (
+                    <strong className="gridScore" style={{ color: gridColors[scores.get(s.id)!.color] }}>
+                      {scores.get(s.id)!.score}
+                    </strong>
+                  ) : (
+                    <Face i={s.avatar} />
+                  )}
                   <div className="personText">
                     <b>
                       {s.name}
@@ -422,25 +412,33 @@ function Board({
                     <small>
                       {!s.online
                         ? 'Reconnecting'
-                        : room.turn
-                          ? room.turn.phase === 'spinning' || room.turn.phase === 'done'
-                            ? 'In game'
-                            : room.turn.selected === s.id
-                              ? 'Player'
-                              : room.turn.asker === s.id
-                                ? 'Asker'
+                        : grid
+                          ? !scores.has(s.id)
+                            ? 'Watching'
+                            : grid.players[grid.current]?.id === s.id
+                              ? 'Playing now'
+                              : grid.current === -1
+                                ? 'Final score'
                                 : 'In game'
-                          : room.cards
-                            ? room.cards.chair?.id === s.id
-                              ? 'In the hot seat'
-                              : 'In game'
-                            : room.round
-                              ? room.round.nominees.some((p) => p.id === s.id)
-                                ? 'Playing'
-                                : 'Waiting'
-                              : s.ready
-                                ? 'Ready'
-                                : 'In lobby'}
+                          : room.turn
+                            ? room.turn.phase === 'spinning' || room.turn.phase === 'done'
+                              ? 'In game'
+                              : room.turn.selected === s.id
+                                ? 'Player'
+                                : room.turn.asker === s.id
+                                  ? 'Asker'
+                                  : 'In game'
+                            : room.cards
+                              ? room.cards.chair?.id === s.id
+                                ? 'In the hot seat'
+                                : 'In game'
+                              : room.round
+                                ? room.round.nominees.some((p) => p.id === s.id)
+                                  ? 'Playing'
+                                  : 'Waiting'
+                                : s.ready
+                                  ? 'Ready'
+                                  : 'In lobby'}
                     </small>
                   </div>
                   {room.host === s.id && (
@@ -510,7 +508,16 @@ function Board({
               </div>
             </div>
           </aside>
-          {room.cards ? (
+          {grid ? (
+            <WordGrid
+              key={grid.id}
+              room={room}
+              grid={grid}
+              disabled={disabled}
+              send={send}
+              confirmEnd={() => setModal('end')}
+            />
+          ) : room.cards ? (
             <AnonymousGame
               key={room.cards.id}
               room={room}
@@ -553,14 +560,20 @@ function Board({
                       </div>
                     </div>
                   </div>
-                  <Setup key={selected} room={room} send={send} disabled={disabled} />
+                  {selected === wordGrid ? (
+                    <GridSetup room={room} send={send} disabled={disabled} />
+                  ) : (
+                    <Setup key={selected} room={room} send={send} disabled={disabled} />
+                  )}
                 </>
               ) : (
                 <>
                   <div className="intro split">
                     <div>
                       <h1>{host ? 'Pick a game' : 'Game room'}</h1>
-                      {!host && <p className="muted">{owner.name} is choosing. Tap a game for rules.</p>}
+                      <p className="muted">
+                        {!host && owner.name + ' is choosing. '}Tap a game for rules.
+                      </p>
                     </div>
                     {host && (
                       <button className="tile shuffle" onClick={() => inspect(7)}>
@@ -571,7 +584,7 @@ function Board({
                   <div className="tiles">
                     {games.map(
                       (g, i) =>
-                        (i === truth || playable(i) || cardGame(i)) && (
+                        liveGame(i) && (
                           <button
                             key={i}
                             className="tile gameCard"
@@ -600,9 +613,7 @@ function Board({
       </main>
       {modal === 'end' && (
         <Modal title="End this game?" close={close}>
-          <p>
-            Everyone will return to the lobby. Current cards, turns, votes and results will be cleared.
-          </p>
+          <p>Everyone will return to the lobby. The current game and results will be cleared.</p>
           <div className="row">
             <button onClick={close}>Keep playing</button>
             <button className="coral" disabled={disabled} onClick={() => run('end')}>
@@ -650,31 +661,36 @@ function Board({
           )}
         </Modal>
       )}
-      {modal === 'game' && (
+      {modal === 'game' && 'rules' in game && (
         <Modal title={game.name} close={close}>
-          <div className="art" style={{ background: game.color }}>
+          <div className="rulesHeader" style={{ background: game.color }}>
             <Picture i={preview} />
+            <div>
+              <strong>How to play</strong>
+              <div>
+                {game.min}–{capacity} players
+                {cardGame(preview) && ` · ${cardSeconds}s to write`}
+                {playable(preview) && ` · ${voteSeconds}s to vote`}
+              </div>
+            </div>
           </div>
-          <p>{game.description}</p>
-          <p className="muted">
-            {game.min}+ players ·{' '}
-            {online < game.min ? 'Waiting for ' + (game.min - online) + ' more. ' : ''}
-            {preview === truth
-              ? 'Choose sitting together or on a call. Pass anytime.'
-              : cardGame(preview)
-                ? '60 seconds to write. No names on cards. Pass anytime.'
-                : playable(preview)
-                  ? '30 seconds per round. Pass anytime.'
-                  : 'Live rounds coming next.'}
-          </p>
-          {host &&
-          room.game !== preview &&
-          (preview === truth || playable(preview) || cardGame(preview)) ? (
+          <ol className="rules">
+            {game.rules.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          {playable(preview) && (
+            <p className="muted">Anonymous shows totals only. Named shows who picked what.</p>
+          )}
+          {!active && online < game.min && (
+            <p className="muted">Waiting for {game.min - online} more.</p>
+          )}
+          {host && room.game !== preview ? (
             <button className="primary" disabled={disabled} onClick={() => run('select', preview)}>
               Pick for the room
             </button>
           ) : (
-            <button onClick={close}>Back to lobby</button>
+            <button onClick={close}>{active ? 'Back to game' : 'Back to lobby'}</button>
           )}
         </Modal>
       )}
@@ -767,7 +783,7 @@ function Live({ code }: { code: string }) {
       await post(api(code) + '/action', {
         action,
         value,
-        roundId: room?.round?.id ?? room?.turn?.id ?? room?.cards?.id,
+        roundId: room?.round?.id ?? room?.turn?.id ?? room?.cards?.id ?? room?.grid?.id,
       })
       if (leaving.current) location.replace('/')
     } catch (err) {

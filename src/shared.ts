@@ -3,41 +3,61 @@ export const games = [
     name: 'Truth or Dare',
     min: 2,
     color: '#ff9c82',
-    description:
-      'The bottle picks an asker and a player. The player chooses Truth or Dare. The asker writes a prompt or picks a suggestion.',
+    rules: [
+      'The host spins. The cap points to the player, the base to the asker.',
+      'The player picks Truth or Dare. The asker writes one or sends a suggestion.',
+      'Answer out loud or do the dare, then tap Done. You can also pass.',
+    ],
   },
   {
     name: 'Never Have I Ever',
     min: 2,
     color: '#84dcca',
-    description:
-      'Answer “I have” or “I haven’t”. Named shows who picked each answer. Anonymous shows only totals. You can always pass.',
+    rules: [
+      'Read the statement. Have you ever done it?',
+      'Pick “I have” or “I haven’t”. Tap Lock answer or pass.',
+      'See how many friends have done it too.',
+    ],
   },
   {
     name: 'Most Likely To',
     min: 3,
     color: '#ffda56',
-    description: 'Vote for one friend. Reveal the totals alone or show who voted for whom.',
+    rules: [
+      'Read the prompt and pick the friend who fits it best.',
+      'You can’t pick yourself. Tap Lock vote or pass.',
+      'See who got the most votes. Ties count too!',
+    ],
   },
   {
     name: 'Would You Rather',
     min: 2,
     color: '#bba1ff',
-    description: 'Choose between two scenarios. Reveal the split with names or just the percentages.',
+    rules: [
+      'Read both options and pick the one you’d rather do.',
+      'Tap Lock answer or pass.',
+      'See how the group split between the two choices.',
+    ],
   },
   {
     name: 'Anonymous Confessions',
     min: 3,
     color: '#ffaacb',
-    description:
-      'Send one confession or pass. At least three entries are shuffled and revealed one at a time, without names.',
+    rules: [
+      'Write one confession without names, or pass.',
+      'The group needs at least three confessions to play.',
+      'Kalesh shuffles them. The host reveals them one at a time without names.',
+    ],
   },
   {
     name: 'The Hot Seat',
     min: 3,
     color: '#ffb961',
-    description:
-      'Take turns in the chair. Send anonymous questions. Only the seated player can preview a question, skip it or share it to answer out loud.',
+    rules: [
+      'Take turns in the hot seat. Everyone else sends one anonymous question or passes.',
+      'With at least two questions, the seated player reads each one privately.',
+      'In the hot seat? Skip it or share it and answer out loud.',
+    ],
   },
   {
     name: 'Parallel Minds',
@@ -51,7 +71,41 @@ export const games = [
     color: '#e1d8fa',
     description: 'Pick a random game that fits your group.',
   },
+  {
+    name: 'Word Grid',
+    min: 2,
+    color: '#93dfba',
+    rules: [
+      'Take turns placing one letter in any empty square. Once placed, it stays.',
+      'Complete a word across or down. Only whole words of two or more letters count.',
+      'Score one point per letter. Each word scores once per game. Highest score wins when the board fills.',
+    ],
+  },
 ] as const
+
+export const wordGrid = 8
+export function liveGame(i: number | null) {
+  return i === truth || playable(i) || cardGame(i) || i === wordGrid
+}
+export const gridSizes = [8, 12, 16]
+export const defaultGridSize = 16
+export interface GridPlayer {
+  id: string
+  name: string
+  score: number
+  color: number
+}
+export interface GridState {
+  id: string
+  size: number
+  players: GridPlayer[]
+  cells: ({ letter: string; by: number } | null)[]
+  current: number
+  winners?: number[]
+  moves: number
+  words: { word: string; by: number }[]
+  last?: { index: number; scored: string[]; repeats: string[] }
+}
 
 export const capacity = 12
 export const codePattern = /^[A-HJ-NP-Z2-9]{6}$/
@@ -72,6 +126,8 @@ export interface Lobby {
   mode?: Mode
   settings?: Settings
   cards?: CardView
+  gridSize?: number
+  grid?: GridState
   turn?: TurnView
   round?: RoundView
   interrupted?: boolean
@@ -164,6 +220,8 @@ export interface RoundView {
   highlights?: Highlight[]
 }
 export type Action =
+  | 'gridSize'
+  | 'place'
   | 'submitCard'
   | 'shareCard'
   | 'discardCard'

@@ -415,6 +415,25 @@ fieldset {
   overflow-wrap: anywhere;
   margin-top: 4px;
 }
+/* A single remaining game spans the last row in both two and three columns. */
+.gameCard:last-child:nth-child(6n + 1) {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  gap: clamp(9px, 2.5vw, 14px);
+  padding: 6px 10px;
+  min-height: 76px;
+}
+.gameCard:last-child:nth-child(6n + 1) .picture {
+  height: 60px;
+  width: 74px;
+  margin: 0;
+}
+.gameCard:last-child:nth-child(6n + 1) .title {
+  margin: 0;
+}
+.gameCard:last-child:nth-child(6n + 1):enabled:hover {
+  transform: translateY(-3px);
+}
 .minimum {
   font-size: 14px;
   font-weight: 800;
@@ -596,13 +615,29 @@ dialog::backdrop {
   margin: 0;
   font-size: 15px;
 }
-.art {
+.rulesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
   border: var(--edge);
   border-radius: 16px;
   padding: 10px;
+  text-align: left;
+  font-size: 14px;
 }
-.art img {
-  height: 125px;
+.rulesHeader strong {
+  font-size: 20px;
+}
+.rulesHeader img {
+  width: 60px;
+}
+.rules li {
+  padding-left: 4px;
+}
+.rules li::marker {
+  color: var(--violet);
+  font-weight: 900;
 }
 @media (max-width: 1100px) {
   .board {
@@ -812,6 +847,13 @@ dialog::backdrop {
     padding: 8px 10px;
     font-size: 14px;
   }
+  .liveRules svg,
+  .liveRules ~ .yellow svg {
+    display: none;
+  }
+  .dialog-body:has(.rules) {
+    padding: 28px 16px 18px;
+  }
   .form {
     padding: 20px 18px 26px;
   }
@@ -881,6 +923,9 @@ dialog::backdrop {
   }
 }
 @media (max-width: 370px) {
+  header:has(.liveRules) .brand img {
+    display: none;
+  }
   .hero .big {
     width: 100%;
   }

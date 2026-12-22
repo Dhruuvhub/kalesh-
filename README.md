@@ -1,6 +1,20 @@
 # Kalesh
 
-A laptop-first private lobby for 2–12 friends with six playable games.
+A laptop-first private lobby for 2–12 friends with seven playable games.
+
+## Word Grid
+
+Choose an 8×8, 12×12 or 16×16 board. The host starts with at least two connected players. A random player goes first, then play follows the displayed order. Place one A–Z letter in any empty square and confirm. Each move is permanent, even when it scores zero.
+
+The room checks the entire uninterrupted line through the new letter, left to right and top to bottom. Each new dictionary word earns its length in points. The same spelling scores only once anywhere on the board, even if it appears twice in one turn. For example, completing CAT and CAR together earns six points. Extending CAT to CATS earns four more. The highest score when the board fills wins, and ties are shared.
+
+Late arrivals watch until the next game. A disconnected player keeps their turn during the room’s reconnect window. A player who leaves permanently drops out of rotation and cannot win, but their letters remain. Play stops if fewer than two participants remain.
+
+### Dictionary
+
+The worker uses a bundled [English Speller Database release](https://github.com/en-wl/wordlist/tree/rel-2026.02.25) at level 80, with British and American spelling, including standard inflections. It accepts lowercase source entries of 2–16 ASCII letters, filters out tagged abbreviations, some measurement units and nonwords, then converts to uppercase. The list can include unfamiliar words and omit genuine ones. No external lookups are required. See the [SCOWL copyright and license notices](public/SCOWL-Copyright.txt).
+
+To regenerate the checked-in dictionary, run `python -X utf8 combine.py create-db scowl.db` in a fresh checkout of the linked release. From the Kalesh root, run `python scripts/word-grid.py <path-to-checkout>`. Normal builds use the generated file directly.
 
 ## Anonymous Confessions and The Hot Seat
 

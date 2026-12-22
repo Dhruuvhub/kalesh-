@@ -235,7 +235,7 @@ test('bottle assigns opposite roles, keeps suggestions private and spins again',
   await expect(button(host, 'Spin the bottle')).toBeVisible()
   await click(host, 'End game')
   await click(host, 'Return to lobby')
-  await expect(pages[1].locator('.gameCard')).toHaveCount(6)
+  await expect(pages[1].locator('.gameCard')).toHaveCount(7)
   await Promise.all(pages.slice(1).map((p) => p.close()))
 })
 

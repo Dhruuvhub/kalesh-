@@ -117,7 +117,7 @@ test('private voting, early reveal, ties, all passes, recap and replay', async (
   await expect(b.getByText('Round 1 / 3')).toBeVisible()
   await click(host, 'End game')
   await click(host, 'Return to lobby')
-  await expect(a.locator('.gameCard')).toHaveCount(6)
+  await expect(a.locator('.gameCard')).toHaveCount(7)
   await Promise.all([a.close(), b.close()])
 })
 
