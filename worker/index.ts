@@ -18,7 +18,16 @@ import {
 } from '../src/shared'
 import { begin, vote, reconcile, roundView, type Match } from './rounds'
 
-import { type Turn, createTurn, spin, choose, reconcileTurn, turnView } from './turns'
+import {
+  type Turn,
+  createTurn,
+  spin,
+  playerAction,
+  suggest,
+  sendPrompt,
+  reconcileTurn,
+  turnView,
+} from './turns'
 
 import { beginCards, cardCommand, cardView, settleCards, type CardRound, type Queue } from './cards'
 interface Env {
@@ -140,7 +149,7 @@ export class Room extends DurableObject<Env> {
         ? (room.mode ?? (room.game === rather ? 'classic' : 'anonymous'))
         : undefined,
       settings: room.settings ?? defaults,
-      turn: room.turn && turnView(room.turn),
+      turn: room.turn && turnView(room.turn, me),
       round: room.match && roundView(room.match, me),
       interrupted: room.interrupted,
       players: room.seats.map(({ id, name, avatar, ready, connection }) => ({
@@ -179,6 +188,7 @@ export class Room extends DurableObject<Env> {
     if (room.cards) settleCards(room.cards, this.queue, room.seats, Date.now())
     let due = room.match?.phase === 'voting' ? Math.min(room.expires, room.match.deadline) : room.expires
     if (room.cards?.deadline) due = Math.min(due, room.cards.deadline)
+    if (room.turn?.nextSpinAt) due = Math.min(due, room.turn.nextSpinAt)
     if (room.turn?.phase === 'spinning') due = Math.min(due, room.turn.stopsAt)
     for (const seat of room.seats) {
       if (seat.away)
@@ -208,6 +218,7 @@ export class Room extends DurableObject<Env> {
       alarm ||
       (room.cards?.deadline && room.cards.deadline <= now) ||
       (room.turn?.phase === 'spinning' && room.turn.stopsAt <= now) ||
+      (room.turn?.nextSpinAt && room.turn.nextSpinAt <= now) ||
       (room.match?.phase === 'voting' && room.match.deadline <= now) ||
       room.expires <= now ||
       before !== room.seats.length ||
@@ -310,6 +321,8 @@ export class Room extends DurableObject<Env> {
       action === 'end' ||
       action === 'replay' ||
       action === 'spin' ||
+      action === 'suggest' ||
+      action === 'sendPrompt' ||
       action === 'choose' ||
       action === 'finish' ||
       action === 'pass'
@@ -323,17 +336,15 @@ export class Room extends DurableObject<Env> {
       if (problem) return fail(problem, 409)
     } else if (turn && (action === 'choose' || action === 'finish' || action === 'pass')) {
       if (me.id !== turn.selected) return fail('Only the selected player can do that.', 403)
-      if (action === 'choose') {
-        if (value !== 'truth' && value !== 'dare') return fail('Pick truth or dare.')
-        const error = choose(turn, value, room.settings ?? defaults, (room.bags ??= {}))
-        if (error) return fail(error, 409)
-      } else {
-        if (turn.phase !== 'prompt' && !(action === 'pass' && turn.phase === 'choose'))
-          return fail('That action is unavailable.', 409)
-        turn.phase = 'done'
-        turn.skipped = action === 'pass'
-        if (!turn.skipped) turn.completed++
-      }
+      const problem = playerAction(turn, action, value, now)
+      if (problem) return fail(problem, 409)
+    } else if (turn && (action === 'suggest' || action === 'sendPrompt')) {
+      if (me.id !== turn.asker) return fail('Only the asker can do that.', 403)
+      const problem =
+        action === 'suggest'
+          ? suggest(turn, room.settings ?? defaults, (room.bags ??= {}))
+          : sendPrompt(turn, value)
+      if (problem) return fail(problem, 409)
     } else if (action === 'leave') {
       room.seats = room.seats.filter((s) => s !== me)
     } else if (action === 'vote' && match) {
@@ -399,10 +410,11 @@ export class Room extends DurableObject<Env> {
         if (typeof rounds !== 'number' || !roundOptions.includes(rounds))
           return fail('Choose 3, 5 or 10 turns.')
         if (room.seats.filter((s) => s.connection).length < 2) return fail('Two players are needed.')
-        room.turn = createTurn(room.seats, rounds)
+        room.turn = createTurn(room.seats, rounds, turn)
         room.interrupted = false
         room.seats.forEach((s) => (s.ready = false))
       } else if (turn && action === 'spin') {
+        if (turn.phase !== 'ready') return fail('The bottle spins automatically after each turn.', 409)
         const error = spin(turn, room.seats, now)
         if (error) return fail(error, 409)
       } else if (

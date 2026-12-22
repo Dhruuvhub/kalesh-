@@ -423,9 +423,13 @@ function Board({
                       {!s.online
                         ? 'Reconnecting'
                         : room.turn
-                          ? room.turn.phase !== 'spinning' && room.turn.selected === s.id
-                            ? 'Selected'
-                            : 'In game'
+                          ? room.turn.phase === 'spinning' || room.turn.phase === 'done'
+                            ? 'In game'
+                            : room.turn.selected === s.id
+                              ? 'Player'
+                              : room.turn.asker === s.id
+                                ? 'Asker'
+                                : 'In game'
                           : room.cards
                             ? room.cards.chair?.id === s.id
                               ? 'In the hot seat'

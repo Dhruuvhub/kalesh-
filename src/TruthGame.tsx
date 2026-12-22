@@ -1,93 +1,154 @@
 import { useState, type CSSProperties } from 'react'
-import { Dices, RotateCcw, Check, ArrowRight, SkipForward } from 'lucide-react'
-import { spinMs, type TurnView, type Lobby, type Action } from './shared'
-const colors = ['#ff9479', '#83ded2', '#ffdb50', '#baa6ff', '#ffafcf', '#91cbff', '#ffb968']
-const point = (r: number, deg: number) =>
-  [200 + r * Math.sin((deg * Math.PI) / 180), 200 - r * Math.cos((deg * Math.PI) / 180)].join(' ')
+import { Shuffle, RotateCcw, Check, ArrowRight, SkipForward, Send, Sparkles } from 'lucide-react'
+import { spinMs, promptLimit, type TurnView, type Lobby, type Action } from './shared'
 
-function Wheel({ turn }: { turn: TurnView }) {
-  const players = turn.players
-  const step = 360 / players.length
-  const start = point(182, -step / 2),
-    end = point(182, step / 2)
-  const selected = players.findIndex((p) => p.id === turn.selected)
+type SendAction = (action: Action, value?: unknown) => void
+
+function Bottle({ turn }: { turn: TurnView }) {
+  const { players, selected, asker } = turn
+  const slots = players.length + (players.length % 2)
+  const tip = players.findIndex((p) => p.id === selected)
+  const base = (tip + slots / 2) % slots
+  const swap = players.findIndex((p) => p.id === asker)
   const [elapsed] = useState(() => Math.max(0, spinMs - (turn.stopsAt - turn.now)))
-  const degrees = selected < 0 ? 0 : 360 * 6 - selected * step
   const rotation = {
-    '--angle': degrees + 'deg',
-    '--from':
-      -Math.max(
-        0,
-        players.findIndex((p) => p.id === turn.previous),
-      ) *
-        step +
-      'deg',
+    '--angle': (turn.angle ?? 0) + 1800 + 'deg',
+    '--from': (turn.fromAngle ?? 0) + 'deg',
     animationDuration: spinMs + 'ms',
     animationDelay: -elapsed + 'ms',
   } as CSSProperties
+  const reveal = turn.phase !== 'spinning' && turn.phase !== 'ready'
   return (
-    <div className="wheel" aria-hidden="true">
-      <svg viewBox="0 0 400 400">
-        <circle cx="200" cy="200" r="197" fill="#2c2340" stroke="#221b32" strokeWidth="4" />
-        {Array.from({ length: 36 }, (_, i) => (
-          <circle
-            key={i}
-            transform={'rotate(' + i * 10 + ' 200 200)'}
-            cx="200"
-            cy="10"
-            r="3"
-            fill={i % 2 ? '#fff9ea' : '#ffda4c'}
-          />
-        ))}
-        <g className={turn.phase === 'spinning' ? 'rotor spinning' : 'rotor'} style={rotation}>
-          {players.map((player, i) => {
-            const label = Array.from(player.name)
-            const length = Math.min(13, Math.floor(78 / players.length))
-            const short = label.length > length ? label.slice(0, length - 1).join('') + '…' : player.name
-            const size = Math.min(52, 450 / players.length)
-            return (
-              <g key={player.id} transform={'rotate(' + i * step + ' 200 200)'}>
-                <path
-                  d={'M200 200 L' + start + ' A182 182 0 0 1 ' + end + ' Z'}
-                  stroke="#221b32"
-                  strokeWidth="3"
-                  fill={colors[i === 7 && players.length === 8 ? 4 : i % colors.length]}
-                />
-                <image
-                  href={'/face-' + player.avatar + '.svg'}
-                  x={200 - size / 2}
-                  y={104 - size / 2}
-                  width={size}
-                  height={size}
-                />
-                <text
-                  x="200"
-                  y="60"
-                  fontSize={players.length > 7 ? 16 : 19}
-                  textAnchor="middle"
-                  fill="#221b32"
-                  fontWeight="1000"
-                >
-                  {short}
-                </text>
-              </g>
-            )
-          })}
-        </g>
-        <circle cx="200" cy="200" r="43" fill="#fff9ea" stroke="#221b32" strokeWidth="5" />
-        <image href="/chilli.svg" x="163" y="171" width="75" height="60" />
-      </svg>
-      <svg className="pin" viewBox="0 0 50 60">
-        <path
-          d="M5 18 Q25 -12 45 18 L25 54Z"
-          fill="#ff574f"
-          stroke="#221b32"
-          strokeWidth="5"
-          strokeLinejoin="round"
+    <div className="bottleTable" aria-hidden="true">
+      <svg viewBox="0 0 420 420">
+        <circle cx="210" cy="210" r="206" fill="#fff9ea" stroke="#221b32" strokeWidth="4" />
+        <circle
+          cx="210"
+          cy="210"
+          r="128"
+          fill="#f6ecdc"
+          stroke="#d9c7aa"
+          strokeWidth="2.5"
+          strokeDasharray="4 8"
         />
-        <circle cx="25" cy="18" r="5" fill="white" />
+        {players.map((player, i) => {
+          // Swap the asker into the opposite seat, including the spare seat in odd groups.
+          const seat = tip < 0 ? i : i === swap ? base : i === base ? swap : i
+          const angle = (seat * 2 * Math.PI) / slots
+          const role = player.id === selected ? 'player' : player.id === asker ? 'asker' : ''
+          const name = Array.from(player.name)
+          const size = slots > 8 ? 42 : 49
+          const x = 210 + 164 * Math.sin(angle)
+          const y = 210 - 164 * Math.cos(angle)
+          return (
+            <g key={player.id} transform={'translate(' + x + ' ' + y + ')'} data-role={role}>
+              {role && reveal && (
+                <circle
+                  r="33"
+                  fill={role === 'player' ? '#ffda4c' : '#b69bff'}
+                  stroke="#221b32"
+                  strokeWidth="2.5"
+                />
+              )}
+              <image
+                href={'/face-' + player.avatar + '.svg'}
+                x={-size / 2}
+                y={-size / 2 - 6}
+                width={size}
+                height={size}
+              />
+              <text
+                y="29"
+                fontSize="15"
+                textAnchor="middle"
+                fontWeight="1000"
+                fill="#221b32"
+                stroke="#fff9ea"
+                strokeWidth="4"
+                paintOrder="stroke"
+              >
+                {name.length > 7 ? name.slice(0, 6).join('') + '…' : player.name}
+              </text>
+            </g>
+          )
+        })}
+        <g className={turn.phase === 'spinning' ? 'bottle spinning' : 'bottle'} style={rotation}>
+          <g stroke="#221b32" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+            <path data-end="player" d="M210 84l-14 15h28z" fill="#ffda4c" />
+            <path data-end="asker" d="M210 336l-14-15h28z" fill="#b69bff" />
+            <path
+              d="M196 117h28v44c0 18 25 18 25 44v87q0 18-17 18h-44q-17 0-17-18v-87c0-26 25-26 25-44z"
+              fill="#78dbbf"
+            />
+            <path d="M240 202v85q0 12-12 12h-45" stroke="#3ab598" strokeWidth="8" fill="none" />
+            <path d="M206 134v22m-6 22q-19 12-19 28v5" stroke="white" strokeWidth="7" fill="none" />
+            <rect x="191" y="107" width="38" height="17" rx="5" fill="#ffda4c" />
+            <rect x="171" y="218" width="78" height="60" rx="8" fill="#fff9ea" />
+            <image href="/chilli.svg" x="178" y="222" width="64" height="52" />
+            <path d="M181 292h58" strokeWidth="3" />
+          </g>
+        </g>
       </svg>
     </div>
+  )
+}
+
+function AskerPanel({ turn, send, disabled }: { turn: TurnView; send: SendAction; disabled: boolean }) {
+  const [draft, setDraft] = useState('')
+  const [custom, setCustom] = useState(!turn.suggestion)
+  const question = turn.kind === 'truth'
+  const noun = question ? 'question' : 'dare'
+  const preview = !custom && turn.suggestion
+  return (
+    <form
+      className="askForm"
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (!disabled && (preview || draft.trim()))
+          send('sendPrompt', preview ? undefined : draft.trim())
+      }}
+    >
+      {preview ? (
+        <blockquote aria-live="polite">{preview}</blockquote>
+      ) : (
+        <label>
+          Your {noun}
+          <textarea
+            value={draft}
+            maxLength={promptLimit}
+            rows={3}
+            placeholder={
+              question ? 'What’s your biggest guilty pleasure?' : 'Do your best celebrity impression.'
+            }
+            onChange={(e) => setDraft(e.target.value)}
+          />
+        </label>
+      )}
+      <div className="askIdeas">
+        <button
+          type="button"
+          className="flat"
+          disabled={disabled}
+          onClick={() => {
+            setCustom(false)
+            send('suggest')
+          }}
+        >
+          <Sparkles size={16} />
+          {preview ? 'Try another' : 'Suggest a ' + noun}
+        </button>
+        {preview && (
+          <button type="button" className="flat" onClick={() => setCustom(true)}>
+            Write my own
+          </button>
+        )}
+      </div>
+      <button className="primary" disabled={disabled || (!preview && !draft.trim())}>
+        <Send size={17} />
+        Send {noun}
+      </button>
+      <p>Only you can see this until you send it.</p>
+    </form>
   )
 }
 
@@ -98,7 +159,7 @@ export function TruthGame({
   confirmEnd,
 }: {
   room: Lobby
-  send: (action: Action, value?: unknown) => void
+  send: SendAction
   disabled: boolean
   confirmEnd: () => void
 }) {
@@ -106,12 +167,14 @@ export function TruthGame({
   const settings = room.settings!
   const host = room.me === room.host
   const player = t.players.find((p) => p.id === t.selected)
-  const mine = t.selected === room.me
+  const asker = t.players.find((p) => p.id === t.asker)
+  const mine = room.me === t.selected
+  const asking = room.me === t.asker
   const online = room.players.filter((p) => p.online)
+  const away = [asker, player].find((p) => p && !online.some((s) => s.id === p.id))
   const last = t.phase === 'done' && t.number === t.rounds
-  const waiting = t.phase === 'ready' || t.phase === 'done'
-  const enough = online.length >= 2
-  const away = !online.some((p) => p.id === t.selected)
+  const playing = t.phase === 'choose' || t.phase === 'ask' || t.phase === 'prompt'
+  const actionName = t.kind === 'truth' ? 'question' : 'dare'
   return (
     <section className="game turn">
       <div className="split roundHead">
@@ -121,86 +184,110 @@ export function TruthGame({
         </span>
       </div>
       <div className="panel turnStage">
-        <div className="wheelSide">
-          {t.players.length >= 2 ? <Wheel key={t.id} turn={t} /> : <img src="/game-0.svg" alt="" />}
+        <div className="bottleSide">
+          <Bottle key={t.id} turn={t} />
+          <div className="bottleKey">
+            <span>Base · Asker</span>
+            <span>Cap · Player</span>
+          </div>
         </div>
         <div className="turnInfo">
-          <span className="tag">
-            {settings.genre} · {settings.level}
-          </span>
-          <p className="muted">{settings.place === 'call' ? 'On a call' : 'Sitting together'}</p>
-          <div aria-live="polite">
-            {t.phase === 'ready' ? (
+          <div className="turnSettings">
+            {settings.genre} · {settings.level} ·{' '}
+            {settings.place === 'call' ? 'On a call' : 'Sitting together'}
+          </div>
+          <div className="turnStatus" aria-live="polite">
+            {t.phase === 'ready' && (
               <>
-                <h1>Who’s up first?</h1>
-                <p>Spin to pick a player. Nobody repeats until everyone online has had a turn.</p>
+                <h1>Spin the bottle</h1>
+                <p>The cap picks who chooses Truth or Dare. The base picks who asks.</p>
               </>
-            ) : t.phase === 'spinning' ? (
-              <>
-                <h1>Round it goes…</h1>
-                <p>Watch the red pointer!</p>
-              </>
-            ) : t.phase === 'done' ? (
+            )}
+            {t.phase === 'spinning' && <h1>Who’s it gonna be?</h1>}
+            {t.phase === 'done' && (
               <>
                 <h1>{last ? 'That’s a wrap!' : t.skipped ? 'Turn passed!' : 'Nicely done!'}</h1>
                 <p>
                   {t.completed} completed · {t.number - t.completed} passed
                 </p>
+                {!last && online.length >= 2 && <p>Spinning again…</p>}
               </>
-            ) : (
+            )}
+            {playing && (
               <>
-                <div className="picked">
-                  <img className="face" alt="" src={'/face-' + player?.avatar + '.svg'} />
-                  {player?.name}
+                <div className="pair">
+                  <div>
+                    <span>Asker</span>
+                    <strong>{asker?.name}</strong>
+                  </div>
+                  <ArrowRight size={20} />
+                  <div>
+                    <span>Player</span>
+                    <strong>{player?.name}</strong>
+                  </div>
                 </div>
-                {t.phase === 'choose' ? (
-                  <h1>{mine ? 'Truth or dare?' : 'Time to choose!'}</h1>
-                ) : (
+                {away && <p>Waiting for {away.name} to reconnect…</p>}
+                {t.phase === 'choose' &&
+                  (mine ? <h1>Truth or dare?</h1> : <p>{player?.name} is choosing Truth or Dare.</p>)}
+                {t.phase === 'ask' && (
+                  <>
+                    <h2>
+                      {player?.name} picked {t.kind === 'truth' ? 'Truth' : 'Dare'}!
+                    </h2>
+                    <p>
+                      {asking
+                        ? t.kind === 'truth'
+                          ? 'Ask ' + player?.name + ' a question.'
+                          : 'Give ' + player?.name + ' a dare.'
+                        : asker?.name + ' is preparing a ' + actionName + '.'}
+                    </p>
+                  </>
+                )}
+                {t.phase === 'prompt' && (
                   <>
                     <b className="label">{t.kind}</b>
                     <h2 className="turnPrompt">{t.prompt}</h2>
+                    <p>
+                      {mine
+                        ? t.kind === 'truth'
+                          ? 'Answer out loud, then tap Done.'
+                          : 'Do the dare, then tap Done.'
+                        : player?.name + (t.kind === 'truth' ? ' is answering.' : ' is doing the dare.')}
+                    </p>
                   </>
                 )}
-                {away ? (
-                  <p>Waiting for {player?.name} to reconnect…</p>
-                ) : !mine ? (
-                  <p>
-                    {t.phase === 'choose'
-                      ? 'Waiting for their pick…'
-                      : 'It’s their turn. They can pass anytime.'}
-                  </p>
-                ) : null}
               </>
             )}
           </div>
-          {waiting ? (
-            <>
-              {!enough && <p>Waiting for two connected players.</p>}
-              {host ? (
-                <button
-                  className="primary big"
-                  disabled={disabled || !enough}
-                  onClick={() => send(last ? 'replay' : 'spin')}
-                >
-                  {last ? (
-                    <>
-                      <RotateCcw />
-                      Play again
-                    </>
-                  ) : (
-                    <>
-                      <Dices />
-                      {t.phase === 'ready' ? 'Spin the wheel' : 'Spin again'}
-                    </>
-                  )}
-                </button>
-              ) : (
-                <p>Waiting for the host…</p>
-              )}
-            </>
-          ) : mine && (t.phase === 'choose' || t.phase === 'prompt') ? (
+          {(t.phase === 'ready' || t.phase === 'done') && online.length < 2 && (
+            <p>Waiting for two connected players.</p>
+          )}
+          {(t.phase === 'ready' || last) &&
+            (host ? (
+              <button
+                className="primary big"
+                disabled={disabled || online.length < 2}
+                onClick={() => send(last ? 'replay' : 'spin')}
+              >
+                {last ? (
+                  <>
+                    <RotateCcw /> Play again
+                  </>
+                ) : (
+                  <>
+                    <Shuffle /> Spin the bottle
+                  </>
+                )}
+              </button>
+            ) : (
+              <p>Waiting for the host…</p>
+            ))}
+          {asking && t.phase === 'ask' && (
+            <AskerPanel key={t.id} turn={t} send={send} disabled={disabled} />
+          )}
+          {mine && playing && (
             <div className="turnActions">
-              {t.phase === 'choose' ? (
+              {t.phase === 'choose' && (
                 <div className="row">
                   <button
                     className="mint big"
@@ -217,10 +304,10 @@ export function TruthGame({
                     Dare
                   </button>
                 </div>
-              ) : (
+              )}
+              {t.phase === 'prompt' && (
                 <button className="primary big" disabled={disabled} onClick={() => send('finish')}>
-                  <Check />
-                  Done
+                  <Check /> Done
                 </button>
               )}
               <button className="flat" disabled={disabled} onClick={() => send('pass')}>
@@ -228,7 +315,7 @@ export function TruthGame({
                 Pass
               </button>
             </div>
-          ) : null}
+          )}
         </div>
       </div>
       {host && (

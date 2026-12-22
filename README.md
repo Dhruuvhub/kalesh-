@@ -26,9 +26,10 @@ The three voting games have a **Show names at reveal** switch. Most Likely To an
 ## Truth or Dare
 
 1. Choose **Sitting together** for in-room challenges or **On a call** for voice-friendly prompts. Use your own call service. Each setting has 45 truths and 45 dares across nine genre and difficulty combinations.
-2. Pick a genre, level and 3, 5 or 10 total turns. At least two players must be connected. Start the game and spin the wheel.
-3. The server picks randomly among online players who have not yet been selected in this rotation. After a full rotation, the previous player cannot go first again. Players joining late can enter on the next spin.
-4. The selected player chooses **Truth**, **Dare** or **Pass**. The group sees the player and prompt. Answer out loud or perform the dare, then press **Done** or **Pass**. No recording or timed performance is required. The host spins again.
+2. Choose a genre, difficulty and 3, 5 or 10 turns. With 2–12 players online, the host starts the game and spins the bottle.
+3. The base points to the asker and the cap points to the player. The server draws from all directed pairs of connected players, favoring people with fewer turns in each role. A stable group cycles through every pairing before any repeats, including across replays. Two players alternate.
+4. The player picks **Truth** or **Dare**. The asker can write up to 200 characters or preview a suggestion from the matching pack. **Try another** changes the suggestion. **Write my own** returns to the local draft. Only the asker sees suggestions until they send one. Refreshing clears an unsent typed draft.
+5. The room sees the sent prompt. The player answers out loud or performs the dare and taps **Done**. They can **Pass** at any point after the spin. The bottle spins again automatically until the last turn. A player who joins can participate on the next spin.
 
 ## Add your own prompts
 

@@ -4,7 +4,7 @@ export const games = [
     min: 2,
     color: '#ff9c82',
     description:
-      'Spin for a player, then let them pick Truth or Dare. Everyone sees the turn and prompt. Pass anytime.',
+      'The bottle picks an asker and a player. The player chooses Truth or Dare. The asker writes a prompt or picks a suggestion.',
   },
   {
     name: 'Never Have I Ever',
@@ -106,13 +106,18 @@ export type Place = 'together' | 'call'
 export type Kind = 'truth' | 'dare'
 export type Settings = { genre: Genre; level: Level; place?: Place }
 export const defaults: Settings = { genre: 'Fun', level: 'Easy' }
-export const spinMs = 3600
+export const spinMs = 3200
+export const promptLimit = 200
 export interface TurnView {
   id: string
-  phase: 'ready' | 'spinning' | 'choose' | 'prompt' | 'done'
+  phase: 'ready' | 'spinning' | 'choose' | 'ask' | 'prompt' | 'done'
   players: Nominee[]
   selected?: string
-  previous?: string
+  asker?: string
+  suggestion?: string
+  fromAngle?: number
+  angle?: number
+  nextSpinAt?: number
   kind?: Kind
   prompt?: string
   skipped?: boolean
@@ -166,6 +171,8 @@ export type Action =
   | 'settings'
   | 'spin'
   | 'choose'
+  | 'suggest'
+  | 'sendPrompt'
   | 'finish'
   | 'pass'
   | 'lock'

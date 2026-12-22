@@ -179,36 +179,126 @@
   grid-template-columns: 1.05fr 1fr;
   min-height: 450px;
 }
-.wheelSide {
+.bottleSide {
   display: grid;
   place-items: center;
   background: #c0aaff radial-gradient(#a28de0 1.2px, transparent 1.5px) 0 0 / 17px 17px;
-  padding: 30px 24px;
+  align-content: center;
+  gap: 18px;
+  min-width: 0;
+  padding: 24px 14px;
   border-right: var(--edge);
 }
-.wheelSide > img {
-  max-width: 70%;
-}
-.wheel {
+.bottleTable {
   width: 100%;
-  max-width: 392px;
-  position: relative;
-  filter: drop-shadow(3px 6px 0 #221b32);
+  max-width: 410px;
+  filter: drop-shadow(2px 4px 0 #221b32);
 }
-.wheel svg {
+.bottleTable svg {
   display: block;
   width: 100%;
 }
-.wheel .pin {
-  position: absolute;
-  width: 13%;
-  top: -5%;
-  left: 43.5%;
-  filter: drop-shadow(1px 2px 0 #221b32);
-}
-.rotor {
-  transform-origin: 200px 200px;
+.bottle {
+  transform-origin: 210px 210px;
   transform: rotate(var(--angle));
+}
+
+.bottleKey,
+.pair {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.bottleKey span,
+.pair span {
+  display: inline-block;
+  border: 1.5px solid var(--ink);
+  border-radius: 9px;
+  padding: 4px 10px;
+  font-size: 14px;
+  font-weight: 900;
+  background: #e0d4ff;
+}
+.bottleKey span:last-child,
+.pair div:last-child span {
+  background: var(--sun);
+}
+.pair {
+  margin-bottom: 18px;
+  align-items: flex-start;
+}
+.pair div {
+  flex: 1;
+  min-width: 0;
+}
+.pair svg {
+  margin-top: 6px;
+}
+.pair strong {
+  display: block;
+  font-size: 19px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.turnStatus {
+  width: 100%;
+}
+.turnStatus p {
+  margin: 6px auto 0;
+}
+.turnSettings,
+.askForm p {
+  font-size: 14px;
+  color: #655e70;
+}
+.askForm {
+  width: 100%;
+  min-width: 0;
+}
+.askForm label {
+  text-align: left;
+  margin: 0;
+}
+.askForm textarea,
+.askForm blockquote {
+  width: 100%;
+  background: var(--paper);
+  margin: 6px 0 0;
+  border: var(--edge);
+  border-radius: 14px;
+  padding: 12px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+.askForm textarea {
+  display: block;
+}
+.askForm blockquote {
+  font-size: 19px;
+}
+.turnInfo button:enabled:hover {
+  transform: none;
+}
+.askForm .primary {
+  width: 100%;
+}
+.askForm p {
+  margin: 10px auto 0;
+}
+.askIdeas {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.askIdeas button {
+  color: #5734b9;
+  font-size: 14px;
 }
 .spinning {
   animation: spinTo cubic-bezier(0.12, 0.64, 0.1, 1) both;
@@ -231,19 +321,12 @@
   gap: 18px;
   min-width: 0;
 }
-.turnInfo .muted {
-  margin-top: -11px;
-  font-size: 14px;
-}
 .turnInfo h1 {
   font-size: clamp(32px, 3vw, 46px);
   margin: 0 auto 12px;
 }
 .turnInfo p {
   max-width: 310px;
-}
-.turnInfo .tag {
-  background: var(--sun);
 }
 .turnActions {
   display: grid;
@@ -252,16 +335,6 @@
 }
 .turnActions .row {
   justify-content: center;
-}
-.picked {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: center;
-  margin: 0 auto 16px;
-  font-weight: 1000;
-  font-size: 21px;
-  overflow-wrap: anywhere;
 }
 .turnPrompt {
   font-size: clamp(22px, 2.15vw, 31px);
@@ -290,27 +363,21 @@
   .turnStage {
     grid-template-columns: 1fr;
   }
-  .wheelSide {
+  .bottleSide {
     padding: 22px 12px 18px;
     border-right: none;
     border-bottom: var(--edge);
   }
-  .wheel {
+  .bottleTable {
     max-width: 245px;
   }
   .turnInfo {
     gap: 12px;
     padding: 19px;
   }
-  .turnInfo .muted {
-    margin-top: -6px;
-  }
-  .turnInfo .picked {
-    margin-bottom: 6px;
-  }
   .turnInfo h1 {
-    margin: 0 0 5px;
     font-size: 30px;
+    margin: 0 0 5px;
   }
 }
 @media (max-width: 560px) {
@@ -338,21 +405,26 @@
     align-items: start;
     text-align: left;
   }
-  .wheel {
-    max-width: 202px;
+  .bottleTable {
+    max-width: 238px;
+  }
+  .bottleSide {
+    padding: 12px;
+    gap: 10px;
+  }
+  .bottleKey span,
+  .pair span {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+  .pair {
+    margin-bottom: 10px;
+  }
+  .turnStage:has(.askForm) .bottleTable {
+    max-width: 160px;
   }
   .turnInfo {
     padding: 16px 12px 12px;
-  }
-  .turnInfo .tag {
-    font-size: 11px;
-  }
-  .turnInfo .picked {
-    font-size: 18px;
-  }
-  .turnInfo .face {
-    width: 34px;
-    height: 34px;
   }
   .turn .roundHead {
     margin-bottom: 11px;
