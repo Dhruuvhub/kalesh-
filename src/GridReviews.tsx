@@ -47,7 +47,8 @@ function Ballot({
   poll,
   now,
 }: ReviewControls & { poll: GridReview; now: number }) {
-  const add = poll.kind === 'add'
+  const remove = poll.kind === 'remove'
+  const appeal = poll.kind === 'appeal'
   const eligible = poll.voters.includes(me)
   const voted = poll.yes.includes(me) || poll.no.includes(me)
   const canVote = eligible && !voted
@@ -56,8 +57,8 @@ function Ballot({
     <div className="gridBallot">
       <div>
         <p>
-          <b>{grid.players[poll.by].name}</b> · {add ? 'Count' : 'Remove'} <strong>{poll.word}</strong> (
-          {add ? '+' : '−'}
+          <b>{grid.players[poll.by].name}</b> · {appeal ? 'Restore' : remove ? 'Remove' : 'Count'}{' '}
+          <strong>{poll.word}</strong> ({remove ? '−' : '+'}
           {poll.word.length})?
         </p>
         <small>
@@ -69,17 +70,17 @@ function Ballot({
       {canVote && (
         <div className="row">
           <button
-            className={add ? 'mint' : 'coral'}
+            className={remove ? 'coral' : 'mint'}
             disabled={disabled || !seconds}
             onClick={() => send('reviewVote', { id: poll.id, yes: true })}
           >
-            {add ? <Check size={16} /> : <X size={16} />} {add ? 'Approve' : 'Remove'}
+            {remove ? <X size={16} /> : <Check size={16} />} {remove ? 'Remove' : 'Approve'}
           </button>
           <button
             disabled={disabled || !seconds}
             onClick={() => send('reviewVote', { id: poll.id, yes: false })}
           >
-            {add ? 'Reject' : 'Keep'}
+            {remove ? 'Keep' : 'Reject'}
           </button>
         </div>
       )}

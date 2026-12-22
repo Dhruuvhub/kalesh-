@@ -321,7 +321,11 @@ export class Room extends DurableObject<Env> {
     const turn = room.turn
     const cards = room.cards
     const grid = room.grid
-    const reviewing = action === 'claimWord' || action === 'challengeWord' || action === 'reviewVote'
+    const reviewing =
+      action === 'claimWord' ||
+      action === 'challengeWord' ||
+      action === 'appealWord' ||
+      action === 'reviewVote'
     const cardAction =
       action === 'submitCard' ||
       action === 'endTurn' ||

@@ -89,7 +89,7 @@
   min-height: 38px;
 }
 .gridFrame {
-  overflow: hidden;
+  overflow: clip;
   border-radius: 20px;
 }
 .gridBanner {
@@ -210,6 +210,30 @@
 .gridWord span {
   margin-left: auto;
 }
+.gridWord .historyAppeal {
+  font-size: 14px;
+  min-height: 38px;
+  padding: 6px 10px;
+}
+.claimPrompt img {
+  display: block;
+  margin: auto;
+}
+.claimPrompt p {
+  max-width: 34ch;
+  margin: 12px auto 18px;
+}
+.claimPrompt .primary {
+  min-height: 48px;
+}
+.gridReviewPanel {
+  scroll-margin: 12px;
+}
+.gridReviewPanel:has(.picking) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
 .gridCross.flat {
   display: inline-flex;
   vertical-align: middle;
@@ -234,9 +258,25 @@
   font-size: 14px;
 }
 .gridClaim {
-  margin-top: 8px;
-  border-top: 1px solid #c6e4d0;
-  padding-top: 8px;
+  background: #ede7ff;
+  border-bottom: var(--edge);
+  padding: 10px 14px;
+  font-size: 15px;
+}
+.gridClaim.appealOffer {
+  background: #ffe6d7;
+}
+.appealOffer p {
+  font-size: 14px;
+}
+.gridClaim.picking strong {
+  font-size: 18px;
+}
+.gridClaim .primary {
+  min-height: 40px;
+}
+.gridFrame:has(.picking) .letterTile:not(.marked, .selectable) {
+  opacity: 0.45;
 }
 .gridClaim .row,
 .gridBallot .row {
@@ -277,6 +317,7 @@
 }
 .letterBoard .letterTile.selectable {
   border: 2px dashed var(--violet);
+  background: #eae2ff;
 }
 .letterBoard .letterTile.marked {
   background: #ffed94;

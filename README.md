@@ -14,9 +14,11 @@ Late arrivals watch until the next game. A disconnected player keeps their turn 
 
 ### Group votes
 
-If the dictionary misses a word, choose **Select tiles** before your next placement. Include the letter you placed and select a continuous line across or down, then press **Ask for approval**. Only letters on the board when you moved qualify. You can submit one claim per move on a line where the app found no word.
+When you place a letter next to others and the app finds no word in that direction, a prompt opens. Choose **Select tiles** now or return to the button above the board before your next placement. Your tile is preselected. Pick the other letters in a continuous line across or down, then press **Ask for approval**. Only letters on the board when you moved qualify. You can submit one claim per move.
 
 Use the red × beside an automatic score or in **Words** to vote for removal. Only other connected players on the board vote. The player who earned the score cannot vote, and spectators cannot vote. The first × counts as a removal vote. With two players, the other player decides.
+
+If your word loses its points, choose **Appeal** above the board or in **Words**. The other players get a fresh vote on restoring the original points. You can appeal each removed word once. The result is final.
 
 Each vote needs more than half of the eligible players. Voting stays open for up to 30 seconds while play continues. Without a majority, scores stay unchanged. Removing points leaves the letters in place and the spelling remains used. A finished board updates its winners after voting.
 

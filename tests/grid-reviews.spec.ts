@@ -25,6 +25,9 @@ function board(n: number) {
     challenge(i: number, word: string) {
       return submit(i, 'challengeWord', { word })
     },
+    appeal(i: number, word: string) {
+      return submit(i, 'appealWord', { word })
+    },
     claim(i: number, index: number, tiles: number[]) {
       return submit(i, 'claimWord', { index, tiles })
     },
@@ -121,6 +124,74 @@ test('the other player alone decides in a pair, including a final score correcti
   expect(challenge(0, 'QQ')).toBeTruthy()
 })
 
+test('only the scorer can open one appeal and a fresh majority restores only that word', () => {
+  const { g, put, challenge, appeal, vote, submit } = board(4)
+  put(1, 'A')
+  put(2, 'T')
+  put(8, 'A')
+  put(16, 'R')
+  put(0, 'C')
+  expect(appeal(0, 'CAT')).toBeTruthy()
+  expect(challenge(1, 'CAT')).toBeUndefined()
+  const old = g.reviews![0].id
+  expect(vote(2)).toBeUndefined()
+  expect(g.players[0].score).toBe(3)
+  expect(appeal(2, 'CAT')).toBeTruthy()
+  expect(appeal(99, 'CAT')).toBeTruthy()
+  expect(appeal(0, 'CAT')).toBeUndefined()
+  expect(appeal(0, 'CAT')).toBeTruthy()
+  const poll = g.reviews![0]
+  expect(poll.tiles).toEqual([0, 1, 2])
+  expect(poll.voters).toEqual([1, 2, 3])
+  expect(poll.yes).toEqual([])
+  expect(vote(0)).toBeTruthy()
+  expect(submit(2, 'reviewVote', { id: old, yes: true })).toBeTruthy()
+  expect(vote(1)).toBeUndefined()
+  expect(vote(1)).toBeTruthy()
+  expect(g.players[0].score).toBe(3)
+  expect(vote(2)).toBeUndefined()
+  expect(g.players[0].score).toBe(6)
+  expect(g.last?.scored).toEqual(['CAR', 'CAT'])
+  expect(g.words.filter((w) => w.word === 'CAT')).toHaveLength(1)
+  expect(submit(3, 'reviewVote', { id: poll.id, yes: true })).toBeTruthy()
+  expect(appeal(0, 'CAT')).toBeTruthy()
+  expect(challenge(2, 'CAT')).toBeTruthy()
+  expect(g.players[0].score).toBe(6)
+})
+
+test('appeals expire or fail without a majority and cannot be repeated', () => {
+  for (const expire of [false, true]) {
+    const { g, put, challenge, appeal, vote } = board(3)
+    put(0, 'B')
+    put(1, 'A')
+    challenge(0, 'BA')
+    vote(2)
+    expect(appeal(1, 'BA')).toBeUndefined()
+    vote(0)
+    if (expire) settleReviews(g, g.reviews![0].deadline)
+    else vote(2, false)
+    expect(g.reviews).toHaveLength(0)
+    expect(g.words[0].decision).toBe('denied')
+    expect(g.players[1].score).toBe(0)
+    expect(g.last?.scored).toEqual([])
+    expect(appeal(1, 'BA')).toBeTruthy()
+  }
+})
+
+test('a later appeal updates the final winner without changing the last move', () => {
+  const { g, put, challenge, appeal, vote } = board(2)
+  put(0, 'B')
+  put(1, 'A')
+  challenge(0, 'BA')
+  for (let i = 2; i < 64; i++) put(i, 'Q')
+  expect(g.winners).toEqual([0, 1])
+  expect(appeal(1, 'BA')).toBeUndefined()
+  expect(vote(0)).toBeUndefined()
+  expect(g.winners).toEqual([1])
+  expect(g.last?.scored).toEqual([])
+  expect(g.players[1].score).toBe(2)
+})
+
 const click = (p: Page, name: string) => p.getByRole('button', { name, exact: true }).click()
 test('live tile selection, approval across a reload and the red cross on a phone', async ({
   page: host,
@@ -149,6 +220,11 @@ test('live tile selection, approval across a reload and the red cross on a phone
   }
   await move(first, 32, 'X')
   await move(second, 33, 'Q')
+  await expect(second.getByRole('dialog', { name: 'Did we miss a word?' })).toBeVisible()
+  await expect(first.getByRole('dialog')).toHaveCount(0)
+  await second.screenshot({ path: info.outputPath('prompt.png') })
+  await click(second, 'Not now')
+  await expect(second.getByRole('button', { name: 'Select tiles' })).toBeInViewport()
   await click(second, 'Select tiles')
   await second.locator('.letterTile').nth(32).click()
   await expect(second.locator('.gridClaim')).toContainText('XQ · +2')
@@ -165,6 +241,10 @@ test('live tile selection, approval across a reload and the red cross on a phone
   await expect(first.locator('.gridScore').first()).toHaveText('4')
   await expect(second.locator('.gridCross')).toHaveCount(0)
   await click(first, 'Disagree with BA')
+  await expect(first.getByRole('button', { name: 'Appeal BA' })).toHaveCount(0)
+  await expect(second.getByRole('button', { name: 'Appeal BA' })).toBeInViewport()
+  await second.screenshot({ path: info.outputPath('appeal.png') })
+  await click(second, 'Later')
   for (const p of [host, phone]) {
     await expect(p.locator('.gridVerdict')).toContainText('BA removed')
     await expect(p.locator('.gridScore').first()).toHaveText('2')
@@ -173,6 +253,22 @@ test('live tile selection, approval across a reload and the red cross on a phone
     await click(p, 'Words (1)')
     await expect(p.locator('dialog s')).toHaveText('BA')
     await click(p, 'Back to game')
+  }
+  await click(second, 'Words (1)')
+  await click(second, 'Appeal BA')
+  await expect(first.locator('.gridBallot')).toContainText('Restore BA')
+  await expect(second.getByRole('button', { name: 'Approve' })).toHaveCount(0)
+  await first.reload()
+  await expect(first.locator('.marked')).toHaveCount(2)
+  await click(first, 'Approve')
+  for (const p of [host, phone]) {
+    await expect(p.locator('.gridVerdict')).toContainText('BA restored')
+    await expect(p.locator('.gridScore').first()).toHaveText('4')
+    await expect(p.locator('.gridUpdate')).toContainText('BA · +2')
+    await click(p, 'Words (2)')
+    await expect(p.locator('.gridWord')).toHaveCount(2)
+    await expect(p.locator('dialog s')).toHaveCount(0)
+    await expect(p.getByRole('button', { name: 'Appeal BA' })).toHaveCount(0)
   }
   await phone.close()
 })
@@ -230,5 +326,13 @@ test('three devices require both peers, even if two red crosses arrive together'
     await expect(p.locator('.gridVerdict')).toContainText('BA removed')
     await expect(p.locator('.gridScore')).toHaveText(['2', '0', '0'])
   }
+  await click(scorer, 'Appeal BA')
+  const peers = pages.filter((p) => p !== scorer)
+  await click(peers[0], 'Approve')
+  await expect(scorer.locator('.gridBallot')).toContainText('1 of 2')
+  await click(peers[1], 'Reject')
+  await expect(scorer.locator('.gridVerdict')).toContainText('BA appeal unsuccessful')
+  await expect(scorer.locator('.gridScore')).toHaveText(['2', '0', '0'])
+  await expect(scorer.getByRole('button', { name: 'Appeal BA' })).toHaveCount(0)
   await Promise.all(pages.slice(1).map((p) => p.close()))
 })

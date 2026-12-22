@@ -684,8 +684,8 @@ function Board({
           )}
           {preview === wordGrid && (
             <p className="muted">
-              Missed a word? Select its tiles. Tap × to dispute a score. A majority of the other players
-              decides.
+              Select tiles to claim a missed word. Tap × to dispute a score. If your points are removed,
+              you can appeal once. A majority of the other players decides.
             </p>
           )}
           {!active && online < game.min && (

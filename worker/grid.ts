@@ -141,7 +141,15 @@ export function settleReviews(grid: GridState, now: number) {
         if (grid.last && tiles.includes(grid.last.index)) grid.last.scored.push(word)
         grid.verdict = word + ' approved · ' + player.name + ' +' + word.length
       } else grid.verdict = word + ' wasn’t approved · No score change'
-    } else if (entry && !entry.decision) {
+    } else if (kind === 'appeal' && entry?.decision === 'removed' && entry.by === by) {
+      // Restore the original score once, without creating a second word entry.
+      entry.decision = passed ? 'restored' : 'denied'
+      if (passed) {
+        player.score += word.length
+        if (grid.last && tiles.includes(grid.last.index)) grid.last.scored.push(word)
+        grid.verdict = word + ' restored · ' + player.name + ' +' + word.length
+      } else grid.verdict = word + ' appeal unsuccessful · No score change'
+    } else if (kind === 'remove' && entry && !entry.decision) {
       entry.decision = passed ? 'removed' : 'kept'
       if (passed) {
         player.score -= word.length
@@ -157,7 +165,7 @@ export function settleReviews(grid: GridState, now: number) {
 export function reviewAction(
   grid: GridState,
   id: string,
-  action: 'claimWord' | 'challengeWord' | 'reviewVote',
+  action: 'claimWord' | 'challengeWord' | 'appealWord' | 'reviewVote',
   value: unknown,
   online: string[],
   now: number,
@@ -190,6 +198,11 @@ export function reviewAction(
       if (!match) return 'Select consecutive squares through your letter, across or down.'
       if (grid.words.some((w) => w.word === match.word)) return 'That word has already scored.'
       proposal = { ...match, by: me, kind: 'add' }
+    } else if (action === 'appealWord') {
+      const entry = grid.words.find((w) => w.word === data.word)
+      if (entry?.decision !== 'removed' || entry.by !== me)
+        return 'Only the original scorer can appeal a removed word once.'
+      proposal = { word: entry.word, tiles: entry.tiles ?? [], by: me, kind: 'appeal' }
     } else {
       const entry = grid.words.find((w) => w.word === data.word)
       if (!entry || entry.decision || entry.by === me) return 'You cannot challenge this word.'

@@ -102,7 +102,7 @@ export interface GridClaim {
 }
 export interface GridReview {
   id: string
-  kind: 'add' | 'remove'
+  kind: 'add' | 'remove' | 'appeal'
   word: string
   by: number
   tiles: number[]
@@ -115,8 +115,10 @@ export interface GridWord {
   word: string
   by: number
   tiles?: number[]
-  decision?: 'approved' | 'removed' | 'kept'
+  decision?: 'approved' | 'removed' | 'kept' | 'restored' | 'denied'
 }
+export const scoreRemoved = (entry: GridWord) =>
+  entry.decision === 'removed' || entry.decision === 'denied'
 export function claimWord(grid: GridState, claim: GridClaim, selected: number[]) {
   if (selected.length < 2 || selected.length > grid.size || !selected.includes(claim.index)) return
   const tiles = [...selected].sort((a, b) => a - b)
@@ -257,6 +259,7 @@ export interface RoundView {
   highlights?: Highlight[]
 }
 export type Action =
+  | 'appealWord'
   | 'claimWord'
   | 'challengeWord'
   | 'reviewVote'
