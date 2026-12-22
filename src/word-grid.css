@@ -210,6 +210,84 @@
 .gridWord span {
   margin-left: auto;
 }
+.gridCross.flat {
+  display: inline-flex;
+  vertical-align: middle;
+  color: #ad2336;
+  background: #ffe1e4;
+  min-height: 26px;
+  width: 26px;
+  flex: none;
+  border-radius: 50%;
+  margin-left: 4px;
+}
+.gridCross.flat:enabled:hover {
+  color: white;
+  background: #b92f44;
+}
+.gridClaim,
+.gridBallot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 14px;
+}
+.gridClaim {
+  margin-top: 8px;
+  border-top: 1px solid #c6e4d0;
+  padding-top: 8px;
+}
+.gridClaim .row,
+.gridBallot .row {
+  gap: 6px;
+  margin-left: auto;
+}
+.gridClaim button,
+.gridBallot button {
+  padding: 6px 10px;
+  min-height: 36px;
+  border-radius: 10px;
+  gap: 4px;
+}
+.gridVerdict {
+  margin-top: 5px;
+  font-size: 14px;
+  color: #5637a5;
+}
+.gridBallots {
+  max-height: 220px;
+  overflow: auto;
+  border-bottom: var(--edge);
+  background: #fff3c6;
+}
+.gridBallot {
+  padding: 10px 14px;
+}
+.gridBallot + .gridBallot {
+  border-top: 1px solid #dcc991;
+}
+.gridBallot small {
+  font-size: 13px;
+  color: #584d69;
+}
+.gridBallot strong,
+.gridClaim strong {
+  font-weight: 1000;
+}
+.letterBoard .letterTile.selectable {
+  border: 2px dashed var(--violet);
+}
+.letterBoard .letterTile.marked {
+  background: #ffed94;
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+  border: 0;
+}
+.letterBoard .letterTile.selectable:enabled:hover {
+  background: #f1eaff;
+  box-shadow: none;
+}
 @media (max-width: 830px) {
   .board:has(.wordMatch) {
     grid-template-columns: minmax(0, 1fr);

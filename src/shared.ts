@@ -95,6 +95,38 @@ export interface GridPlayer {
   score: number
   color: number
 }
+export interface GridClaim {
+  by: number
+  index: number
+  lines: number[][]
+}
+export interface GridReview {
+  id: string
+  kind: 'add' | 'remove'
+  word: string
+  by: number
+  tiles: number[]
+  voters: number[]
+  yes: number[]
+  no: number[]
+  deadline: number
+}
+export interface GridWord {
+  word: string
+  by: number
+  tiles?: number[]
+  decision?: 'approved' | 'removed' | 'kept'
+}
+export function claimWord(grid: GridState, claim: GridClaim, selected: number[]) {
+  if (selected.length < 2 || selected.length > grid.size || !selected.includes(claim.index)) return
+  const tiles = [...selected].sort((a, b) => a - b)
+  for (const line of claim.lines) {
+    const start = line.indexOf(tiles[0])
+    if (start < 0 || !tiles.every((tile, i) => line[start + i] === tile)) continue
+    return { tiles, word: tiles.map((i) => grid.cells[i]!.letter).join('') }
+  }
+}
+export const votesNeeded = (review: GridReview) => Math.floor(review.voters.length / 2) + 1
 export interface GridState {
   id: string
   size: number
@@ -103,7 +135,11 @@ export interface GridState {
   current: number
   winners?: number[]
   moves: number
-  words: { word: string; by: number }[]
+  words: GridWord[]
+  claims?: GridClaim[]
+  reviews?: GridReview[]
+  verdict?: string
+  finalists?: number[]
   last?: { index: number; scored: string[]; repeats: string[] }
 }
 
@@ -128,6 +164,7 @@ export interface Lobby {
   cards?: CardView
   gridSize?: number
   grid?: GridState
+  reviewTime?: number
   turn?: TurnView
   round?: RoundView
   interrupted?: boolean
@@ -220,6 +257,9 @@ export interface RoundView {
   highlights?: Highlight[]
 }
 export type Action =
+  | 'claimWord'
+  | 'challengeWord'
+  | 'reviewVote'
   | 'gridSize'
   | 'place'
   | 'submitCard'

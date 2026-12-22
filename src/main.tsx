@@ -682,6 +682,12 @@ function Board({
           {playable(preview) && (
             <p className="muted">Anonymous shows totals only. Named shows who picked what.</p>
           )}
+          {preview === wordGrid && (
+            <p className="muted">
+              Missed a word? Select its tiles. Tap × to dispute a score. A majority of the other players
+              decides.
+            </p>
+          )}
           {!active && online < game.min && (
             <p className="muted">Waiting for {game.min - online} more.</p>
           )}

@@ -12,6 +12,14 @@ Each spelling scores once per board. A repeated longest word never gives points 
 
 Late arrivals watch until the next game. A disconnected player keeps their turn during the room’s reconnect window. A player who leaves permanently drops out of rotation and cannot win, but their letters remain. Play stops if fewer than two participants remain.
 
+### Group votes
+
+If the dictionary misses a word, choose **Select tiles** before your next placement. Include the letter you placed and select a continuous line across or down, then press **Ask for approval**. Only letters on the board when you moved qualify. You can submit one claim per move on a line where the app found no word.
+
+Use the red × beside an automatic score or in **Words** to vote for removal. Only other connected players on the board vote. The player who earned the score cannot vote, and spectators cannot vote. The first × counts as a removal vote. With two players, the other player decides.
+
+Each vote needs more than half of the eligible players. Voting stays open for up to 30 seconds while play continues. Without a majority, scores stay unchanged. Removing points leaves the letters in place and the spelling remains used. A finished board updates its winners after voting.
+
 ### Dictionary
 
 The worker uses a bundled [English Speller Database release](https://github.com/en-wl/wordlist/tree/rel-2026.02.25) at level 80, with British and American spelling, including standard inflections. It accepts lowercase source entries of 2–16 ASCII letters, filters out tagged abbreviations, some measurement units and nonwords, then converts to uppercase. The list can include unfamiliar words and omit genuine ones. No external lookups are required. See the [SCOWL copyright and license notices](public/SCOWL-Copyright.txt).

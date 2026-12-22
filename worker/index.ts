@@ -22,7 +22,7 @@ import {
   type Lobby,
 } from '../src/shared'
 import { begin, vote, reconcile, roundView, type Match } from './rounds'
-import { beginGrid, placeLetter, reconcileGrid } from './grid'
+import { beginGrid, placeLetter, reconcileGrid, reviewAction, settleReviews } from './grid'
 
 import {
   type Turn,
@@ -154,6 +154,7 @@ export class Room extends DurableObject<Env> {
       game: room.game,
       gridSize: room.gridSize,
       grid: room.grid,
+      reviewTime: room.grid?.reviews?.length ? Date.now() : undefined,
       cards: room.cards && cardView(room.cards, this.queue, me),
       mode: playable(room.game)
         ? (room.mode ?? (room.game === rather ? 'classic' : 'anonymous'))
@@ -201,6 +202,10 @@ export class Room extends DurableObject<Env> {
       room.interrupted = true
     }
     let due = room.match?.phase === 'voting' ? Math.min(room.expires, room.match.deadline) : room.expires
+    if (room.grid?.reviews?.length) {
+      settleReviews(room.grid, Date.now())
+      for (const review of room.grid.reviews) due = Math.min(due, review.deadline)
+    }
     if (room.cards?.deadline) due = Math.min(due, room.cards.deadline)
     if (room.turn?.nextSpinAt) due = Math.min(due, room.turn.nextSpinAt)
     if (room.turn?.phase === 'spinning') due = Math.min(due, room.turn.stopsAt)
@@ -230,6 +235,7 @@ export class Room extends DurableObject<Env> {
     const host = room.seats.find((s) => s.id === room.host)
     if (
       alarm ||
+      room.grid?.reviews?.some((r) => r.deadline <= now) ||
       (room.cards?.deadline && room.cards.deadline <= now) ||
       (room.turn?.phase === 'spinning' && room.turn.stopsAt <= now) ||
       (room.turn?.nextSpinAt && room.turn.nextSpinAt <= now) ||
@@ -315,6 +321,7 @@ export class Room extends DurableObject<Env> {
     const turn = room.turn
     const cards = room.cards
     const grid = room.grid
+    const reviewing = action === 'claimWord' || action === 'challengeWord' || action === 'reviewVote'
     const cardAction =
       action === 'submitCard' ||
       action === 'endTurn' ||
@@ -332,6 +339,7 @@ export class Room extends DurableObject<Env> {
       return fail('A game is already running.', 409)
     if (
       cardAction ||
+      reviewing ||
       action === 'place' ||
       action === 'vote' ||
       action === 'next' ||
@@ -350,7 +358,12 @@ export class Room extends DurableObject<Env> {
       )
         return fail('That round is over.', 409)
     }
-    if (action === 'place') {
+    if (reviewing) {
+      if (!grid) return fail('No active word board.', 409)
+      const online = room.seats.filter((s) => s.connection).map((s) => s.id)
+      const problem = reviewAction(grid, me.id, action, value, online, now)
+      if (problem) return fail(problem, 409)
+    } else if (action === 'place') {
       if (!grid || grid.players[grid.current]?.id !== me.id || !me.connection)
         return fail('Wait for your turn.', 403)
       if (room.seats.filter((s) => s.connection && grid.players.some((p) => p.id === s.id)).length < 2)
@@ -399,6 +412,7 @@ export class Room extends DurableObject<Env> {
         room.seats.forEach((s) => (s.ready = false))
       } else if (room.game === wordGrid && (action === 'start' || action === 'replay')) {
         if (action === 'replay' && grid?.current !== -1) return fail('Finish this board first.', 409)
+        if (grid?.reviews?.length) return fail('Finish voting first.', 409)
         const connected = room.seats.filter((s) => s.connection)
         if (connected.length < 2) return fail('Two connected players are needed.')
         room.grid = beginGrid(connected, room.gridSize ?? defaultGridSize)
