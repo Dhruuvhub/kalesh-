@@ -140,7 +140,7 @@ test('truth wheel rotates, enforces turns, persists prompts and draws without re
   await expect(button(host, 'Spin the wheel')).toBeVisible()
   await click(host, 'End game')
   await click(host, 'Return to lobby')
-  await expect(pages[1].locator('.tile')).toHaveCount(8)
+  await expect(pages[1].locator('.gameCard')).toHaveCount(6)
   await Promise.all(pages.slice(1).map((p) => p.close()))
 })
 

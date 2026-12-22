@@ -581,16 +581,13 @@ function Board({
                         ),
                     )}
                   </div>
-                  <div className="extras">
-                    <button className="tile flat" onClick={() => inspect(6)}>
-                      <Picture i={6} /> Parallel Minds <span>Preview</span>
-                    </button>
-                    {!host && (
+                  {!host && (
+                    <div className="extras">
                       <button className="tile flat" onClick={() => inspect(7)}>
                         <Shuffle size={16} /> Surprise me
                       </button>
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </>
               )}
             </section>

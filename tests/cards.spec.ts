@@ -171,7 +171,7 @@ test('confessions hide activity and authors, filter late joiners and clear on pa
   await expect(host.getByText(/Fewer than three/)).toBeVisible()
   await click(host, 'End game')
   await click(host, 'Return to lobby')
-  await expect(a.page.locator('.tile')).toHaveCount(8)
+  await expect(a.page.locator('.gameCard')).toHaveCount(6)
   await Promise.all([a.page.close(), b.page.close(), late.page.close()])
 })
 

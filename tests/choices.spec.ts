@@ -177,6 +177,6 @@ test('Would You Rather reveals animated splits, excludes passes and recaps answe
   expect(new Set(prompts).size).toBe(3)
   await expect(guest.locator('.summary b').first()).toContainText(choices[0])
   await click(host, 'Back to lobby')
-  await expect(third.locator('.tile')).toHaveCount(8)
+  await expect(third.locator('.gameCard')).toHaveCount(6)
   await Promise.all([guest.close(), third.close()])
 })

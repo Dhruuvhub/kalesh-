@@ -1,6 +1,6 @@
 # Kalesh
 
-A laptop-first private lobby for 2–12 friends. Six games are playable. Parallel Minds is still a preview.
+A laptop-first private lobby for 2–12 friends with six playable games.
 
 ## Anonymous Confessions and The Hot Seat
 
