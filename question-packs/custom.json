@@ -1,0 +1,221 @@
+{
+  "Singles": {
+    "Easy": {
+      "truth": {
+        "either": [
+          "If {player} and {match} got stuck in an escape room for an hour, what would happen first?",
+          "How would you react if {match} asked you out for chai?",
+          "If {player} and {match} starred in a rom-com, what would the title be?"
+        ],
+        "call": [],
+        "together": []
+      },
+      "dare": {
+        "either": [
+          "Give {match} a compliment as if you were announcing a cricket final.",
+          "Pitch a chai date to {match} in exactly five words."
+        ],
+        "call": [
+          "Perform a ten-second voice note inviting {match} to a surprise date."
+        ],
+        "together": [
+          "Use an object in the room as a prop to pitch a dream date to {match}."
+        ]
+      },
+      "never": [
+        "Never have I ever pictured {player} and {match} as the leads in a rom-com."
+      ],
+      "likely": [
+        "Who would pick the best first-date spot for {player} and {match}?"
+      ],
+      "rather": [
+        [
+          "Let {player} plan a blind date for you",
+          "Let {match} write your dating profile"
+        ]
+      ]
+    },
+    "Medium": {
+      "truth": {
+        "either": [
+          "If {player} and {match} started dating, what would they argue about every day?",
+          "Would you mind if {match} asked you out in front of the group? How would you reply?",
+          "How would this group react if {player} and {match} suddenly started dating?",
+          "If {match} asked you out on a date, what would your exact reply be?"
+        ],
+        "call": [],
+        "together": []
+      },
+      "dare": {
+        "either": [
+          "Invite {match} on a fictional date using three words chosen by the group.",
+          "Make up a movie trailer starring {player} and {match} on a date gone hilariously wrong."
+        ],
+        "call": [
+          "Perform a ten-second voice note inviting {match} to a surprise date."
+        ],
+        "together": [
+          "Use an object in the room as a prop to pitch a dream date to {match}."
+        ]
+      },
+      "never": [
+        "Never have I ever guessed what {player} and {match} would argue about on a first date."
+      ],
+      "likely": [
+        "Who would spot a spark between {player} and {match} first?"
+      ],
+      "rather": [
+        [
+          "Watch {player} and {match} improvise a first date",
+          "Write their opening lines and act them out"
+        ]
+      ]
+    },
+    "Hard": {
+      "truth": {
+        "either": [
+          "If {match} confessed a crush on you, would you go on a date together? Why or why not?",
+          "At a party, would {player} or {match} be more likely to ask for a first kiss? This is just a hypothetical.",
+          "What would make you say yes to a second date with {match}?",
+          "If your friends bet ₹2,000 that you and {match} would kiss, how would you respond? No action needed."
+        ],
+        "call": [],
+        "together": []
+      },
+      "dare": {
+        "either": [
+          "Perform both sides of a dramatic rom-com confession between {player} and {match}.",
+          "Make up a four-line love song for {match} using a ridiculous rhyme."
+        ],
+        "call": [
+          "Perform a ten-second voice note inviting {match} to a surprise date."
+        ],
+        "together": [
+          "Use an object in the room as a prop to pitch a dream date to {match}."
+        ]
+      },
+      "never": [
+        "Never have I ever wondered if {player} and {match} had a secret crush on each other."
+      ],
+      "likely": [
+        "Who would accidentally tell {player} about a secret admirer while asking {match} for advice?"
+      ],
+      "rather": [
+        [
+          "Have {player} read your cheesiest pickup line aloud",
+          "Have {match} act out your most awkward date"
+        ]
+      ]
+    }
+  },
+  "Couples": {
+    "Easy": {
+      "truth": {
+        "either": [
+          "What did you first notice about {match}?",
+          "If {player} and {match} were locked in a room for an hour, who would find a way out first?",
+          "Which little habit of {match} makes you smile?"
+        ],
+        "call": [],
+        "together": []
+      },
+      "dare": {
+        "either": [
+          "Give {match} a compliment as if you were announcing a cricket final.",
+          "Pitch a chai date to {match} in exactly five words.",
+          "Recreate the first conversation you had with {match}, playing both parts."
+        ],
+        "call": [
+          "Perform a ten-second voice note inviting {match} to a surprise date."
+        ],
+        "together": [
+          "Use an object in the room as a prop to pitch a dream date to {match}."
+        ]
+      },
+      "never": [
+        "Never have I ever seen {player} and {match} finish each other’s sentences."
+      ],
+      "likely": [
+        "Who would pick the best anniversary gift for {player} and {match}?"
+      ],
+      "rather": [
+        [
+          "Plan a surprise picnic for {player} and {match}",
+          "Make them a date-night playlist"
+        ]
+      ]
+    },
+    "Medium": {
+      "truth": {
+        "either": [
+          "What silly thing do {player} and {match} keep disagreeing about?",
+          "When did {match} last surprise you with a date?",
+          "What would the group be most surprised to learn about your first date with {match}?"
+        ],
+        "call": [],
+        "together": []
+      },
+      "dare": {
+        "either": [
+          "Invite {match} on a fictional date using three words chosen by the group.",
+          "Make up a movie trailer starring {player} and {match} on a date gone hilariously wrong.",
+          "Recreate the first conversation you had with {match}, playing both parts."
+        ],
+        "call": [
+          "Perform a ten-second voice note inviting {match} to a surprise date."
+        ],
+        "together": [
+          "Use an object in the room as a prop to pitch a dream date to {match}."
+        ]
+      },
+      "never": [
+        "Never have I ever asked {player} or {match} for dating advice."
+      ],
+      "likely": [
+        "Who would accidentally spoil a surprise that {player} planned for {match}?"
+      ],
+      "rather": [
+        [
+          "Recreate the first date of {player} and {match} as a comedy",
+          "Narrate it like a sports commentator"
+        ]
+      ]
+    },
+    "Hard": {
+      "truth": {
+        "either": [
+          "When was the last time {match} kissed you, if you feel like sharing?",
+          "What’s one thing you want to tell {match} but never quite find the words for?",
+          "What would you tell {match} is your biggest turn-on and biggest turn-off?"
+        ],
+        "call": [],
+        "together": []
+      },
+      "dare": {
+        "either": [
+          "Perform both sides of a dramatic rom-com confession between {player} and {match}.",
+          "Make up a four-line love song for {match} using a ridiculous rhyme.",
+          "Recreate the first conversation you had with {match}, playing both parts."
+        ],
+        "call": [
+          "Perform a ten-second voice note inviting {match} to a surprise date."
+        ],
+        "together": [
+          "Use an object in the room as a prop to pitch a dream date to {match}."
+        ]
+      },
+      "never": [
+        "Never have I ever been tempted to take sides in a debate between {player} and {match}."
+      ],
+      "likely": [
+        "Who would turn the love story of {player} and {match} into a dramatic movie?"
+      ],
+      "rather": [
+        [
+          "Perform a dramatic duet for {player} and {match}",
+          "Give an improvised toast about their love story"
+        ]
+      ]
+    }
+  }
+}

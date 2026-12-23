@@ -24,6 +24,12 @@ Each combination starts with two truths, one shared dare, one in-person dare, on
 
 The server counts connected players when choosing a suggestion or a new voting question. A current vote keeps its original wording. Never Have I Ever and Would You Rather use group packs first, then unused standard choices. Most Likely To has dedicated group-size questions in [advanced.ts](../worker/advanced.ts).
 
-For Advanced Truth or Dare, Fun and Deep use these files. Spicy uses eligible match templates in [advanced.ts](../worker/advanced.ts) and falls back to friendly Fun prompts when matching is unavailable. Keep Fun and Deep prompts friendly. The name placeholders in match templates refer only to the selected player and the eligible asker.
+For Advanced Truth or Dare, Fun and Deep use these files. Spicy falls back to friendly Fun prompts when matching is unavailable. Keep Fun and Deep prompts friendly.
+
+## Custom questions
+
+The **Custom** tab edits [custom.json](custom.json). Each audience (Singles or Couples) has three levels. Under each level, `truth` and `dare` accept lists for `either`, `call` and `together`. Use `never` for statements, `likely` for Most Likely To and `rather` for pairs of options. Each name counts as up to 16 characters toward the 200-character limit.
+
+In Custom Truth or Dare, `{player}` is the selected player and `{match}` is the asker. Shared votes use one eligible pair for the entire round. Custom templates take priority until used, then the game draws from the usual packs. With an unmatched player, shared votes stay friendly.
 
 See the [setup instructions](../README.md#advanced-mode) for private preferences, matching and custom prompt approval.

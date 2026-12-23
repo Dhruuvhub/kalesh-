@@ -1,5 +1,7 @@
 import { test, expect, type Page, type Browser } from '@playwright/test'
 import type { Lobby } from '../src/shared'
+import custom from '../question-packs/custom.json' with { type: 'json' }
+import { renderNames } from '../src/prompt-template'
 
 const click = (p: Page, name: string) => p.getByRole('button', { name, exact: true }).click()
 const never = 'Never Have I Ever'
@@ -56,6 +58,40 @@ async function answer(p: Page, i: number) {
 async function fits(p: Page) {
   expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 }
+
+test('Custom shows the same matched choices on two devices and on reconnect', async ({
+  browser,
+  page: host,
+}) => {
+  const { guest, frames, hostFrames } = await setup(browser, host, rather)
+  try {
+    await click(host, 'Advanced')
+    await click(host, 'Spicy')
+    await click(host, 'Easy')
+    await click(host, 'Custom')
+    for (const p of [host, guest]) {
+      await p.getByLabel('Gender').selectOption(p === host ? 'man' : 'woman')
+      await p.getByLabel('Relationship').selectOption('single')
+      await click(p, 'Save details')
+    }
+    await click(host, 'Start game')
+    await expect(guest.locator('.sides button')).toHaveCount(2)
+    const choices = hostFrames.at(-1)!.round!.options!
+    const possible = custom.Singles.Easy.rather.flatMap((options) => [
+      options.map((s) => renderNames(s, 'Dhruv', 'Mira')),
+      options.map((s) => renderNames(s, 'Mira', 'Dhruv')),
+    ])
+    if (possible.length) expect(possible).toContainEqual(choices)
+    expect(frames.at(-1)!.round!.options).toEqual(choices)
+    await guest.reload()
+    for (const p of [guest, host]) {
+      await expect(p.locator('.sides button')).toContainText(choices)
+      await fits(p)
+    }
+  } finally {
+    await guest.close()
+  }
+})
 
 test('Anonymous keeps answers unlinked through refresh, recap and replay', async ({
   browser,

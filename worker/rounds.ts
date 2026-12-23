@@ -26,12 +26,13 @@ export interface Match {
   phase: RoundView['phase']
   rounds: number
   prompt: string
+  template?: string
   nominees: Nominee[]
   responded: string[]
   counts: Record<string, number>
   deadline: number
   remaining: number
-  history: (Highlight & { participants: string[] })[]
+  history: (Highlight & { participants: string[]; template?: string })[]
 }
 
 // Keep the room's question bag across games. A refill avoids repeats within this match.
@@ -44,7 +45,8 @@ export function begin(
   bag: string[],
   history: Match['history'] = [],
 ): Match {
-  const advanced = settings.advanced ? advancedBallot(game, settings, seats) : undefined
+  const advanced = settings.advanced ? advancedBallot(game, settings, seats, history) : undefined
+  const ballot = advanced?.ballot
   const pack = packs[advanced?.genre ?? settings.genre][settings.level]
   const extra = advanced
     ? []
@@ -82,7 +84,7 @@ export function begin(
       bag.splice(0, bag.length, ...new Set(deck))
     choices = bag.filter(unused)
   }
-  const prompt = choices[Math.floor(Math.random() * choices.length)]
+  const prompt = ballot?.prompt ?? choices[Math.floor(Math.random() * choices.length)]
   if (bag.includes(prompt)) bag.splice(bag.indexOf(prompt), 1)
   const nominees = seats
     .filter((s) => s.connection)
@@ -91,7 +93,13 @@ export function begin(
   const targets = game === mostLikely ? nominees.map((n) => n.id) : ['a', 'b']
   return {
     game,
-    options: game === never ? ['I have', 'I haven’t'] : game === rather ? pairs.get(prompt) : undefined,
+    template: ballot?.template,
+    options:
+      game === never
+        ? ['I have', 'I haven’t']
+        : game === rather
+          ? (ballot?.options ?? pairs.get(prompt))
+          : undefined,
     groups: named ? Object.fromEntries(targets.map((t) => [t, []])) : undefined,
     id: crypto.randomUUID(),
     phase: 'voting',
@@ -144,6 +152,7 @@ export function reconcile(m: Match, seats: Seat[], now: number) {
     m.history.push({
       number: m.history.length + 1,
       prompt: m.prompt,
+      template: m.template,
       participants: m.nominees.map((n) => n.id),
       winners: m.options
         ? []

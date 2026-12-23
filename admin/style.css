@@ -198,10 +198,79 @@ select {
   text-align: center;
   margin: 36px 0;
 }
+dialog.panel:has(.audiences) {
+  width: min(92%, 550px);
+}
+.dialog-body:has(.audiences) {
+  padding: 22px clamp(14px, 4vw, 26px) 20px;
+}
+.dialog-body:has(.audiences) h2 {
+  margin-bottom: 8px;
+}
+.editor:has(.audiences) {
+  gap: 10px;
+}
+.editor:has(.audiences) select {
+  flex: 1 1 28%;
+}
 .editor {
   text-align: left;
   display: grid;
   gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.audiences,
+.insertNames > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.audiences button,
+.insertNames button {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1.5px solid #c5bdce;
+  box-shadow: none;
+  border-radius: 11px;
+  font-size: 14px;
+  gap: 4px;
+}
+.audiences button {
+  flex: 1;
+  min-height: 40px;
+}
+.audiences button[aria-pressed='true'] {
+  background: var(--sun);
+  border: 2px solid var(--ink);
+}
+.insertNames,
+.sample {
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.insertNames button,
+.sample b {
+  color: var(--violet);
+  font-weight: 900;
+}
+.insertNames button,
+.sample {
+  background: #f2efff;
+}
+.insertNames p {
+  margin: 6px 0 0;
+  color: #655975;
+}
+.sample {
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+.sample p {
+  margin: 3px 0 0;
+  font-size: 16px;
+  font-weight: 800;
 }
 .editor .fields {
   margin: 0;
@@ -256,6 +325,20 @@ select {
   }
 }
 @media (max-width: 600px) {
+  .tabs span {
+    display: none;
+  }
+  .insertNames > div {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .insertNames button {
+    padding: 6px;
+    font-size: 13px;
+  }
+  .editor:has(.audiences) select {
+    flex-basis: auto;
+  }
   .library {
     padding-top: 20px;
   }

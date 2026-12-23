@@ -178,7 +178,7 @@ export function AdvancedSetup({
             {personal
               ? room.game === truth
                 ? 'Singles match automatically. Couples match only with each other.'
-                : 'Everyone gets the same question. Unmatched groups play friendly.'
+                : 'Everyone sees the same names in a vote. Unmatched groups play friendly.'
               : 'Questions adapt to your group size.'}
           </p>
           {spicy && (

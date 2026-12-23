@@ -72,7 +72,12 @@ Double-click **Kalesh Admin.cmd** on Windows or run `npm run admin` from the pro
 
 Choose **Standard** and a game. Search within the game, filter by genre and difficulty, or narrow Truth or Dare by type and setting. Click **Add question**, the pencil to edit, or the bin to review and confirm removal. Each voting pack needs ten entries for a full match. Each Truth or Dare list and each writing suggestion list needs two for another suggestion. At the minimum, edit in place or add a replacement first.
 
-Standard changes save to [Truth or Dare](worker/truth-prompts.json), [voting prompts](worker/voting-prompts.json) and [writing ideas](src/card-ideas.json). The editor also manages [group packs](question-packs/README.md). The [pair templates and Most Likely To additions](worker/advanced.ts) and [code-only extensions](worker/custom.ts) are separate. The dashboard has no access to room data or player submissions. Keep personal details out of shared files.
+Choose **Custom → a game → Add question** to write a [matched question](question-packs/custom.json) for **Advanced → Spicy → Custom**. Pick **Singles** or **Couples**, then a difficulty. Truth or Dare also has a type and setting. Click a name button to insert `{player}` or `{match}` at the cursor. Try “What would {player} and {match} call their podcast?” The preview uses sample names. The pencil lets you change the text or move it to the other audience.
+
+- In Truth or Dare, `{player}` answers or performs and `{match}` asks. A named suggestion uses the pair chosen by the bottle.
+- In Never Have I Ever, Most Likely To and Would You Rather, everyone sees the same question about one eligible pair. Both options use the same names. The audience setting determines who can be named. Everyone still votes. If anyone connected has no eligible match, the room gets friendly questions.
+
+Standard changes save to [Truth or Dare](worker/truth-prompts.json), [voting prompts](worker/voting-prompts.json) and [writing ideas](src/card-ideas.json). The editor also manages [group packs](question-packs/README.md). [Extra fallback prompts](worker/advanced.ts) and [code-only extensions](worker/custom.ts) are separate. The dashboard has no access to room data or player submissions. Keep personal details out of shared files.
 
 Restart `npm run dev` for a local game preview. Review and commit your changes, then run `npm run deploy` when ready to publish your packs. The dashboard runs in memory on loopback and stays out of the production build. Run `npm run test:admin` to test against temporary copies.
 

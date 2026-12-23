@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { renderNames, templateLength, templateError } from '../src/prompt-template'
 import { createRoot } from 'react-dom/client'
 import { ArrowLeft, ArrowRight, Check, LockKeyhole, Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import { games, genres, levels } from '../src/shared'
@@ -14,6 +15,7 @@ type Deck = {
   revision: string
   game: number
   group: string
+  custom: boolean
   genre: string
   level: string
   kind: string
@@ -34,6 +36,10 @@ const names: Record<string, string> = {
   Party: 'Party · 7–12',
 }
 const text = (item: Entry) => (typeof item === 'string' ? item : item.join(' or ') + '?')
+const audiences = ['Singles', 'Couples']
+const sections = ['Standard', 'Group packs', 'Custom'] as const
+const sectionOf = (d: Deck) =>
+  d.custom ? 'Custom' : d.group === 'Standard' ? 'Standard' : 'Group packs'
 const describe = (d: Deck) =>
   [d.group === 'Standard' ? '' : d.group, d.genre, d.level, d.kind, d.place]
     .filter(Boolean)
@@ -94,7 +100,7 @@ function Editor({
 }) {
   const { index, action } = dialog
   const [deck, setDeck] = useState(dialog.deck)
-  const current = index === undefined ? undefined : deck.entries[index]
+  const current = index === undefined ? undefined : dialog.deck.entries[index]
   const pair = deck.game === 3
   const [a, setA] = useState(
     Array.isArray(current) ? current[0] : (current ?? (deck.game === 1 ? 'Never have I ever ' : '')),
@@ -102,10 +108,23 @@ function Editor({
   const [b, setB] = useState(Array.isArray(current) ? current[1] : '')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const draft = deck.group !== 'Standard'
+  const draft = sectionOf(deck) === 'Group packs'
+  const lastField = useRef<HTMLTextAreaElement | null>(null)
+  const first = useRef<HTMLTextAreaElement>(null)
+  const insertName = (token: string) => {
+    const field = lastField.current ?? first.current
+    if (!field) return
+    field.setRangeText(token, field.selectionStart, field.selectionEnd, 'end')
+    if (field === first.current) setA(field.value)
+    else setB(field.value)
+    field.focus()
+  }
   const locked = action === 'remove' && deck.entries.length <= deck.minimum
   const limit = deck.game >= 4 ? 140 : 200
-  const length = pair ? text([a, b]).length : a.length
+  const prompt = pair ? text([a, b]) : a
+  const length = deck.custom ? templateLength(prompt) : prompt.length
+  const issue = deck.custom && action !== 'remove' ? templateError(prompt) : ''
+  const moving = action === 'edit' && dialog.deck.id !== deck.id
   const others = decks.filter((d) => d.game === deck.game)
   const change = (key: 'genre' | 'level' | 'kind' | 'place' | 'group', value: string) => {
     const next = { ...deck, [key]: value }
@@ -120,13 +139,14 @@ function Editor({
   }
   async function submit(e: FormEvent) {
     e.preventDefault()
-    if (busy || locked) return
+    if (busy || locked || issue) return
     setBusy(true)
     try {
       const data = await request({
         action,
-        id: deck.id,
-        revision: deck.revision,
+        id: moving ? dialog.deck.id : deck.id,
+        revision: moving ? dialog.deck.revision : deck.revision,
+        ...(moving && { targetId: deck.id, targetRevision: deck.revision }),
         index,
         value: pair ? [a, b] : a,
       })
@@ -147,37 +167,66 @@ function Editor({
     >
       <form className="editor" onSubmit={submit}>
         <strong>
-          {games[deck.game].name} · {draft ? 'Advanced' : 'Standard'}
+          {games[deck.game].name} · {sectionOf(deck)}
         </strong>
-        {action === 'add' ? (
-          <div className="fields">
-            {draft && (
-              <Pick
-                label="Player group"
-                value={deck.group}
-                values={['Duo', 'Trio', 'Crew', 'Party']}
-                change={(v) => change('group', v)}
-              />
+        {action === 'add' || (deck.custom && action === 'edit') ? (
+          <>
+            {deck.custom && (
+              <div className="audiences" role="group" aria-label="Audience">
+                {audiences.map((group) => (
+                  <button
+                    key={group}
+                    type="button"
+                    aria-pressed={deck.group === group}
+                    onClick={() => change('group', group)}
+                  >
+                    {deck.group === group && <Check size={16} />}
+                    {group}
+                  </button>
+                ))}
+              </div>
             )}
-            <Pick label="Genre" values={genres} value={deck.genre} change={(v) => change('genre', v)} />
-            <Pick label="Level" values={levels} value={deck.level} change={(v) => change('level', v)} />
-            {deck.kind && (
+            <div className="fields">
+              {draft && (
+                <Pick
+                  label="Player group"
+                  value={deck.group}
+                  values={['Duo', 'Trio', 'Crew', 'Party']}
+                  change={(v) => change('group', v)}
+                />
+              )}
+              {!deck.custom && (
+                <Pick
+                  label="Genre"
+                  values={genres}
+                  value={deck.genre}
+                  change={(v) => change('genre', v)}
+                />
+              )}
               <Pick
-                label="Type"
-                values={['truth', 'dare']}
-                value={deck.kind}
-                change={(v) => change('kind', v)}
+                label="Level"
+                values={levels}
+                value={deck.level}
+                change={(v) => change('level', v)}
               />
-            )}
-            {deck.place && (
-              <Pick
-                label="Setting"
-                values={[...new Set(others.filter((d) => d.kind === deck.kind).map((d) => d.place))]}
-                value={deck.place}
-                change={(v) => change('place', v)}
-              />
-            )}
-          </div>
+              {deck.kind && (
+                <Pick
+                  label="Type"
+                  values={['truth', 'dare']}
+                  value={deck.kind}
+                  change={(v) => change('kind', v)}
+                />
+              )}
+              {deck.place && (
+                <Pick
+                  label="Setting"
+                  values={[...new Set(others.filter((d) => d.kind === deck.kind).map((d) => d.place))]}
+                  value={deck.place}
+                  change={(v) => change('place', v)}
+                />
+              )}
+            </div>
+          </>
         ) : (
           <span className="muted">{describe(deck)}</span>
         )}
@@ -194,6 +243,27 @@ function Editor({
           </>
         ) : (
           <>
+            {deck.custom && (
+              <div className="insertNames">
+                <div>
+                  <span>Insert name</span>
+                  {['{player}', '{match}'].map((token) => (
+                    <button key={token} type="button" onClick={() => insertName(token)}>
+                      <Plus size={14} />
+                      {token}
+                    </button>
+                  ))}
+                </div>
+                <p>
+                  {deck.game === 0
+                    ? '{player} takes the turn. {match} is the asker.'
+                    : 'Everyone sees the same pair in this vote.'}{' '}
+                  {deck.group === 'Couples'
+                    ? 'Only confirmed partners appear together.'
+                    : 'Kalesh pairs two compatible singles.'}
+                </p>
+              </div>
+            )}
             <label>
               {pair
                 ? 'Option A'
@@ -205,9 +275,13 @@ function Editor({
                       ? 'Dare'
                       : 'Question'}
               <textarea
+                ref={first}
+                onFocus={(e) => {
+                  lastField.current = e.currentTarget
+                }}
                 autoFocus
                 required
-                rows={pair ? 2 : 4}
+                rows={pair || deck.custom ? 2 : 4}
                 value={a}
                 onChange={(e) => setA(e.target.value)}
                 maxLength={limit}
@@ -217,6 +291,9 @@ function Editor({
               <label>
                 Option B
                 <textarea
+                  onFocus={(e) => {
+                    lastField.current = e.currentTarget
+                  }}
                   required
                   rows={2}
                   value={b}
@@ -226,8 +303,24 @@ function Editor({
               </label>
             )}
             <small>
-              {length} / {limit} characters
+              {length} / {limit} characters{deck.custom && ' with full names'}
             </small>
+            {issue ? (
+              <div role="alert">{issue}</div>
+            ) : (
+              deck.custom && (
+                <div className="sample" aria-live="polite">
+                  <b>Preview · Asha & Kabir</b>
+                  <p>
+                    {renderNames(
+                      pair ? text([a || '…', b || '…']) : a || 'Your question will appear here.',
+                      'Asha',
+                      'Kabir',
+                    )}
+                  </p>
+                </div>
+              )
+            )}
             {draft && (
               <span className="muted">
                 Use {'{count}'} for all players and {'{others}'} for everyone else. These packs are used
@@ -236,7 +329,7 @@ function Editor({
             )}
           </>
         )}
-        {error && <div role="alert">{error}</div>}
+        {error && !issue && <div role="alert">{error}</div>}
         <div className="row">
           <button type="button" disabled={busy} onClick={close}>
             Cancel
@@ -246,6 +339,7 @@ function Editor({
             disabled={
               busy ||
               locked ||
+              !!issue ||
               (action !== 'remove' && (length > limit || !a.trim() || (pair && !b.trim())))
             }
           >
@@ -261,7 +355,9 @@ const size = 12
 function Library() {
   const [data, setData] = useState<Deck[]>([])
   const [error, setError] = useState('')
-  const [draft, setDraft] = useState(false)
+  const [section, setSection] = useState<(typeof sections)[number]>('Standard')
+  const draft = section === 'Group packs'
+  const custom = section === 'Custom'
   const [game, setGame] = useState(0)
   const [filter, setFilter] = useState(empty)
   const [page, setPage] = useState(0)
@@ -279,7 +375,7 @@ function Library() {
         <p>{error || 'Opening your packs…'}</p>
       </main>
     )
-  const decks = data.filter((d) => (d.group !== 'Standard') === draft)
+  const decks = data.filter((d) => sectionOf(d) === section)
   const byGame = decks.filter((d) => d.game === game)
   const matches = byGame.filter(
     (d) =>
@@ -309,8 +405,15 @@ function Library() {
     setData(next)
     if (action !== 'remove') {
       const { level, genre, kind, place, group } = target
-      update({ ...empty, genre, level, kind, place, group: draft ? group : '' })
-      setPage(Math.floor((dialog?.index ?? 0) / size))
+      update({
+        ...empty,
+        genre: custom ? '' : genre,
+        level,
+        kind,
+        place,
+        group: draft || custom ? group : '',
+      })
+      setPage(target.id === dialog?.deck.id ? Math.floor((dialog.index ?? 0) / size) : 0)
     } else if (rows.length === start + 1 && page > 0) setPage(page - 1)
     setNotice(
       action === 'remove'
@@ -340,22 +443,24 @@ function Library() {
           <div>
             <h1>Question library</h1>
             <p className="muted">
-              {draft
-                ? 'Group-size packs for Advanced Mode. Pair-specific prompts are managed separately.'
-                : 'Changes go live on your next deployment.'}
+              {custom
+                ? 'Name a pair in Advanced → Spicy → Custom. Changes go live after deployment.'
+                : draft
+                  ? 'Group-size packs for Advanced Mode. Use Custom for player names.'
+                  : 'Changes go live on your next deployment.'}
             </p>
           </div>
           <div className="tabs">
-            {['Standard', 'Group packs'].map((label, i) => (
+            {sections.map((label) => (
               <button
                 key={label}
-                aria-pressed={draft === !!i}
+                aria-pressed={section === label}
                 onClick={() => {
-                  setDraft(!!i)
+                  setSection(label)
                   choose(0)
                 }}
               >
-                {label} <span>{count(data.filter((d) => (d.group !== 'Standard') === !!i))}</span>
+                {label} <span>{count(data.filter((d) => sectionOf(d) === label))}</span>
               </button>
             ))}
           </div>
@@ -404,13 +509,23 @@ function Library() {
                   change={(group) => update({ group })}
                 />
               )}
-              <Pick
-                all="All genres"
-                label="Genre"
-                values={genres}
-                value={filter.genre}
-                change={(genre) => update({ genre })}
-              />
+              {custom ? (
+                <Pick
+                  all="All audiences"
+                  label="Audience"
+                  values={audiences}
+                  value={filter.group}
+                  change={(group) => update({ group })}
+                />
+              ) : (
+                <Pick
+                  all="All genres"
+                  label="Genre"
+                  values={genres}
+                  value={filter.genre}
+                  change={(genre) => update({ genre })}
+                />
+              )}
               <Pick
                 all="All levels"
                 label="Level"

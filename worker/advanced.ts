@@ -2,6 +2,8 @@ import duo from '../question-packs/duo.json' with { type: 'json' }
 import trio from '../question-packs/trio.json' with { type: 'json' }
 import crew from '../question-packs/crew.json' with { type: 'json' }
 import party from '../question-packs/party.json' with { type: 'json' }
+import custom from '../question-packs/custom.json' with { type: 'json' }
+import { renderNames } from '../src/prompt-template'
 import {
   matchStyle,
   privateSetup,
@@ -21,44 +23,6 @@ function pack(count: number, settings: Settings) {
 const fill = (s: string, n: number) =>
   s.replaceAll('{count}', String(n)).replaceAll('{others}', String(n - 1))
 
-// The two blanks always refer to the two matched players on the bottle.
-// Single-person prompts never assume that two singles have dated.
-const single = {
-  Easy: [
-    'If {player} and {match} got stuck in an escape room for an hour, what would happen first?',
-    'How would you react if {match} asked you out for chai?',
-    'If {player} and {match} starred in a rom-com, what would the title be?',
-  ],
-  Medium: [
-    'If {player} and {match} started dating, what would they argue about every day?',
-    'Would you mind if {match} asked you out in front of the group? How would you reply?',
-    'How would this group react if {player} and {match} suddenly started dating?',
-    'If {match} asked you out on a date, what would your exact reply be?',
-  ],
-  Hard: [
-    'If {match} confessed a crush on you, would you go on a date together? Why or why not?',
-    'At a party, would {player} or {match} be more likely to ask for a first kiss? This is just a hypothetical.',
-    'What would make you say yes to a second date with {match}?',
-    'If your friends bet ₹2,000 that you and {match} would kiss, how would you respond? No action needed.',
-  ],
-}
-const couple = {
-  Easy: [
-    'What did you first notice about {match}?',
-    'If {player} and {match} were locked in a room for an hour, who would find a way out first?',
-    'Which little habit of {match} makes you smile?',
-  ],
-  Medium: [
-    'What silly thing do {player} and {match} keep disagreeing about?',
-    'When did {match} last surprise you with a date?',
-    'What would the group be most surprised to learn about your first date with {match}?',
-  ],
-  Hard: [
-    'When was the last time {match} kissed you, if you feel like sharing?',
-    'What’s one thing you want to tell {match} but never quite find the words for?',
-    'What would you tell {match} is your biggest turn-on and biggest turn-off?',
-  ],
-}
 const personal = {
   Easy: ['What would your ideal first date look like?', 'What’s your most obvious flirting habit?'],
   Medium: [
@@ -71,21 +35,6 @@ const personal = {
     'What insecurity sometimes gets in the way of dating?',
   ],
 }
-const dares = {
-  Easy: [
-    'Give {match} a compliment as if you were announcing a cricket final.',
-    'Pitch a chai date to {match} in exactly five words.',
-  ],
-  Medium: [
-    'Invite {match} on a fictional date using three words chosen by the group.',
-    'Make up a movie trailer starring {player} and {match} on a date gone hilariously wrong.',
-  ],
-  Hard: [
-    'Perform both sides of a dramatic rom-com confession between {player} and {match}.',
-    'Make up a four-line love song for {match} using a ridiculous rhyme.',
-  ],
-}
-
 export function advancedSuggestions(
   seats: Member[],
   settings: Settings,
@@ -100,21 +49,8 @@ export function advancedSuggestions(
   const relationship = pairing(a, b)
   const { level, place } = settings
   if (privateSetup(settings) && relationship) {
-    const names =
-      kind === 'truth'
-        ? (relationship === 'couple' ? couple : single)[level]
-        : [
-            ...dares[level],
-            place === 'call'
-              ? 'Perform a ten-second voice note inviting {match} to a surprise date.'
-              : 'Use an object in the room as a prop to pitch a dream date to {match}.',
-            ...(relationship === 'couple'
-              ? ['Recreate the first conversation you had with {match}, playing both parts.']
-              : []),
-          ]
-    const personalized = names.map((t) =>
-      t.replace(/\{(player|match)\}/g, (_, key) => (key === 'player' ? b.name : a.name)),
-    )
+    const deck = custom[relationship === 'couple' ? 'Couples' : 'Singles'][level][kind]
+    const personalized = [...deck.either, ...deck[place]].map((t) => renderNames(t, b.name, a.name))
     const extra = kind === 'truth' ? [...personal[level]] : []
     if (
       relationship === 'single' &&
@@ -124,7 +60,12 @@ export function advancedSuggestions(
       const prompts = kind === 'truth' ? group.truth : [...group.dare.either, ...group.dare[place]]
       extra.push(...prompts.map((t) => fill(t, online.length)))
     }
-    return { primary: personalized, extra, key: relationship }
+    if (personalized.length) {
+      if (personalized.length === 1 && !extra.length)
+        extra.push('Pitch a romantic comedy using only movie titles.')
+      return { primary: personalized, extra, key: relationship }
+    }
+    if (extra.length) return { primary: extra, extra: [], key: relationship }
   }
   const genre = settings.genre === 'Spicy' ? 'Fun' : settings.genre
   const deck = pack(online.length, { ...settings, genre })
@@ -196,8 +137,55 @@ const likely = {
   },
 }
 
-// One shared ballot. No names or private preferences are sent to voters.
-export function advancedBallot(game: Playable, settings: Settings, seats: Member[]) {
+type PastQuestion = { prompt: string; template?: string }
+type NamedQuestion = { template: string; prompt: string; options?: Options }
+
+// Resolve names once per round. Only the finished question goes to voters.
+function namedBallot(
+  game: Playable,
+  level: Settings['level'],
+  online: Member[],
+  history: PastQuestion[],
+) {
+  const matches: Record<keyof typeof custom, [string, string][]> = { Singles: [], Couples: [] }
+  for (const player of online) {
+    for (const other of online) {
+      const relationship = pairing(player, other)
+      if (relationship)
+        matches[relationship === 'couple' ? 'Couples' : 'Singles'].push([player.name, other.name])
+    }
+  }
+  const pick = <T>(list: T[]) => list[Math.floor(Math.random() * list.length)]
+  const choices: NamedQuestion[] = []
+  for (const audience of ['Singles', 'Couples'] as const) {
+    if (!matches[audience].length) continue
+    const [player, match] = pick(matches[audience])
+    const render = (text: string) => renderNames(text, player, match)
+    const pack = custom[audience][level]
+    const entries = game === never ? pack.never : game === mostLikely ? pack.likely : pack.rather
+    for (const entry of entries) {
+      const template = JSON.stringify(entry)
+      let options: Options | undefined
+      let prompt: string
+      if (typeof entry === 'string') prompt = render(entry)
+      else {
+        options = [render(entry[0]), render(entry[1])]
+        if (options[0] === options[1]) continue
+        prompt = options.join(' or ') + '?'
+      }
+      if (!history.some((h) => h.template === template || h.prompt === prompt))
+        choices.push({ template, prompt, options })
+    }
+  }
+  return choices.length ? pick(choices) : undefined
+}
+
+export function advancedBallot(
+  game: Playable,
+  settings: Settings,
+  seats: Member[],
+  history: PastQuestion[] = [],
+) {
   const online = seats.filter((p) => p.connection)
   const n = online.length
   const genre =
@@ -214,5 +202,6 @@ export function advancedBallot(game: Playable, settings: Settings, seats: Member
       )
     pairs.unshift(['Plan a surprise date for your partner', 'Revisit your first date together'])
   }
-  return { genre, pairs, texts }
+  const ballot = genre === 'Spicy' ? namedBallot(game, settings.level, online, history) : undefined
+  return { genre, pairs, texts, ballot }
 }
