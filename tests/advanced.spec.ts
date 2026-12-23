@@ -12,7 +12,7 @@ import { advancedSuggestions, advancedBallot } from '../worker/advanced'
 import { createTurn, spin, playerAction, suggest, turnView, reconcileTurn } from '../worker/turns'
 import { begin } from '../worker/rounds'
 import { genres, levels, never, rather, mostLikely, type Lobby, type Settings } from '../src/shared'
-const spicy: Settings = { advanced: true, genre: 'Spicy', level: 'Medium', place: 'call' }
+const spicy: Settings = { advanced: true, custom: true, genre: 'Spicy', level: 'Medium', place: 'call' }
 const people = (n: number): Member[] =>
   Array.from({ length: n }, (_, i) => ({
     name: 'Friend' + i,
@@ -22,16 +22,29 @@ const people = (n: number): Member[] =>
     preferences: {
       gender: i % 2 ? 'woman' : 'man',
       relationship: 'single',
-      comfort: 'open',
-      adult: true,
     },
   }))
 const couple = (id: string) => ({
   gender: 'skip',
   relationship: 'here',
   partner: id,
-  comfort: 'partner',
-  adult: true,
+})
+
+test('gender and relationship suffice for singles and prior friendly choices stay friendly', () => {
+  const seats = people(2)
+  const [a, b] = seats
+  const single = { gender: 'man', relationship: 'single' }
+  expect(setPreferences(seats, a, { ...single, comfort: 'friendly', adult: false })).toBeUndefined()
+  expect(pairing(a, b)).toBeUndefined()
+  expect(setPreferences(seats, a, single)).toBeUndefined()
+  expect(pairing(a, b)).toBe('single')
+  expect(pairing(b, a)).toBe('single')
+  expect(a.preferences).not.toHaveProperty('adult')
+  expect(a.preferences).not.toHaveProperty('comfort')
+  for (const gender of ['skip', 'other', 'woman']) {
+    expect(setPreferences(seats, a, { ...single, gender })).toBeUndefined()
+    expect(pairing(a, b)).toBeUndefined()
+  }
 })
 
 test('matching is mutual, private and fails closed on pending, declined, absent or withdrawn partners', () => {
@@ -40,7 +53,7 @@ test('matching is mutual, private and fails closed on pending, declined, absent 
   expect(pairing(a, c)).toBeUndefined()
   expect(pairing(a, b)).toBe('single')
   expect(setPreferences(seats, a, couple(a.id))).toBeTruthy()
-  expect(setPreferences(seats, a, { ...a.preferences, adult: false })).toBeTruthy()
+  expect(setPreferences(seats, a, { ...a.preferences, gender: 'invalid' })).toBeTruthy()
   expect(setPreferences(seats, a, couple(b.id))).toBeUndefined()
   expect(pairing(a, b)).toBeUndefined()
   expect(personalView(seats, b.id)?.requests).toEqual([a.id])
@@ -53,17 +66,7 @@ test('matching is mutual, private and fails closed on pending, declined, absent 
   expect(pairing(a, b)).toBe('couple')
   expect(pairing(a, d)).toBeUndefined()
   expect(pairing(b, c)).toBeUndefined()
-  expect(
-    setPreferences(seats, e, { ...e.preferences, relationship: 'away', comfort: 'open' }),
-  ).toBeTruthy()
-  expect(
-    setPreferences(seats, e, {
-      ...e.preferences,
-      relationship: 'away',
-      comfort: 'friendly',
-      adult: false,
-    }),
-  ).toBeUndefined()
+  expect(setPreferences(seats, e, { gender: 'man', relationship: 'away' })).toBeUndefined()
   expect(pairing(e, f)).toBeUndefined()
   b.connection = null
   expect(canMatch(seats, a)).toBe(false)
@@ -138,6 +141,65 @@ test('all group sizes and difficulties have usable prompts and ten distinct shar
 
 const btn = (p: Page, name: string) => p.getByRole('button', { name, exact: true })
 const click = (p: Page, name: string) => btn(p, name).click()
+test('Custom is host-only, includes players joining setup and can be reset to friendly', async ({
+  page,
+  browser,
+}) => {
+  test.setTimeout(50000)
+  const guest = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  try {
+    await page.goto('/create')
+    await page.getByLabel('Nickname').fill('Host')
+    await click(page, 'Create room')
+    await page.locator('.tile').filter({ hasText: 'Would You Rather' }).click()
+    await click(page, 'Pick for the room')
+    await click(page, 'Advanced')
+    await click(page, 'Spicy')
+    await click(page, 'Custom')
+    await click(page, 'Save details')
+    await guest.goto(page.url())
+    await guest.getByLabel('Nickname').fill('Guest')
+    await click(guest, 'Join room')
+    await expect(guest.getByRole('dialog', { name: 'Custom' })).toBeVisible()
+    await guest.getByLabel('Gender').selectOption('woman')
+    await guest.getByLabel('Relationship').selectOption('single')
+    await click(guest, 'Save details')
+    await expect(guest.getByText('Open to matching')).toBeVisible()
+    await guest.reload()
+    await expect(btn(guest, 'Edit details')).toBeVisible()
+    await expect(guest.getByRole('dialog')).toHaveCount(0)
+    await expect(btn(guest, 'Custom')).toHaveCount(0)
+    await expect(btn(guest, 'Play friendly')).toHaveCount(0)
+    const status = await guest.evaluate(
+      async () =>
+        (
+          await fetch('/api/rooms/' + location.pathname.split('/').pop() + '/action', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'settings',
+              value: { genre: 'Spicy', level: 'Easy', advanced: true, custom: false },
+            }),
+          })
+        ).status,
+    )
+    expect(status).toBe(403)
+    await expect(btn(page, 'Custom')).toHaveAttribute('aria-pressed', 'true')
+    await click(page, 'Play friendly')
+    await expect(guest.getByText('Play friendly', { exact: true })).toBeVisible()
+    await expect(btn(page, 'Start game')).toBeEnabled()
+    await click(page, 'Custom')
+    await expect(guest.getByLabel('Gender')).toHaveValue('skip')
+    await expect(guest.getByLabel('Relationship')).toHaveValue('private')
+    await click(page, 'Close')
+    await click(page, 'Play friendly')
+    await expect(guest.getByRole('dialog')).toHaveCount(0)
+    await click(page, 'Start game')
+    await expect(guest.locator('.question')).toBeVisible()
+  } finally {
+    await guest.close()
+  }
+})
 test('two devices privately confirm a partner and approve or decline custom prompts', async ({
   page,
   browser,
@@ -162,15 +224,27 @@ test('two devices privately confirm a partner and approve or decline custom prom
   await click(page, 'On a call')
   await click(page, 'Spicy')
   await click(page, 'Advanced')
-  await expect(btn(page, 'Start game')).toBeDisabled()
-  await click(page, 'My preferences')
+  await expect(btn(page, 'Play friendly')).toHaveAttribute('aria-pressed', 'true')
+  await expect(btn(page, 'Start game')).toBeEnabled()
+  await click(page, 'Custom')
+  await expect(other.getByRole('dialog', { name: 'Custom' })).toBeVisible()
   await page.getByLabel('Gender').selectOption('woman')
+  await page.getByLabel('Relationship').selectOption('single')
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByRole('combobox')).toHaveCount(2)
+  await expect(dialog.getByRole('checkbox')).toHaveCount(0)
+  await expect(dialog).not.toContainText('Unchecked')
+  await page.screenshot({ path: info.outputPath('singles.png') })
+  await click(page, 'Save details')
+  await expect(btn(page, 'Start game')).toBeDisabled()
+  await expect(page.getByText('Open to matching')).toBeVisible()
+  await click(page, 'Edit details')
   await page.getByLabel('Relationship').selectOption('here')
   await page.getByRole('combobox', { name: 'Partner', exact: true }).selectOption({ label: 'Neel' })
-  await page.getByRole('checkbox').check()
+  await expect(dialog.getByRole('checkbox')).toHaveCount(0)
   await click(page, 'Send partner request')
   await click(other, 'Review')
-  await other.getByRole('checkbox').check()
+  await expect(other.getByRole('dialog').getByRole('checkbox')).toHaveCount(0)
   await other.screenshot({ path: info.outputPath('partner-phone.png') })
   await click(other, 'Confirm partner')
   await expect(page.getByText('Paired with Neel')).toBeVisible()

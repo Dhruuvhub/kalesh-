@@ -17,8 +17,18 @@
 .pack .version [role='group'] {
   grid-template-columns: 1fr 1fr;
 }
-.pack .version [role='group'] button[aria-pressed='true']:last-child {
+.pack .version [role='group'] button[aria-pressed='true']:last-child,
+.pack .roomMatching [role='group'] button[aria-pressed='true'] {
   background: #dcd0ff;
+}
+.roomMatching {
+  margin-top: 10px;
+}
+.pack .roomMatching [role='group'] {
+  background: #fff;
+}
+.pack .roomMatching h3 {
+  font-size: 15px;
 }
 .matchSetup {
   background: #f3effe;
@@ -35,7 +45,7 @@
 .matchSetup strong {
   color: #5534bf;
 }
-.personal,
+.matchSetup .personal,
 .invitePair {
   margin: 10px 0;
 }
@@ -73,23 +83,6 @@
   padding: 9px;
   border: var(--edge);
   border-radius: 11px;
-}
-.preferences .consent {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 12px;
-  background: #fff2cb;
-  cursor: pointer;
-}
-.preferences input[type='checkbox'] {
-  flex: none;
-  min-height: 0;
-  width: 21px;
-  height: 21px;
-  margin: 0;
-  accent-color: var(--violet);
 }
 .dialog-body .preferences p {
   font-size: 14px;

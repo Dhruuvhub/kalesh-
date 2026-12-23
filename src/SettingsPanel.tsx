@@ -43,11 +43,11 @@ export function SettingsPanel({
       <div className="pack panel">
         {!cardGame(room.game) && (
           <AdvancedSetup
-            key={String(config.genre) + String(config.advanced)}
+            key={[config.genre, config.advanced, config.custom].join(':')}
             room={room}
             send={send}
             disabled={disabled}
-            choose={(advanced) => update({ advanced })}
+            update={update}
           />
         )}
         {room.game === truth && (

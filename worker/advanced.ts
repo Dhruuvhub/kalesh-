@@ -2,7 +2,16 @@ import duo from '../question-packs/duo.json' with { type: 'json' }
 import trio from '../question-packs/trio.json' with { type: 'json' }
 import crew from '../question-packs/crew.json' with { type: 'json' }
 import party from '../question-packs/party.json' with { type: 'json' }
-import { mostLikely, never, type Kind, type Settings, type Playable, type Options } from '../src/shared'
+import {
+  matchStyle,
+  privateSetup,
+  mostLikely,
+  never,
+  type Kind,
+  type Settings,
+  type Playable,
+  type Options,
+} from '../src/shared'
 import { pairing, canMatch, type Member } from './matching'
 
 function pack(count: number, settings: Settings) {
@@ -12,7 +21,7 @@ function pack(count: number, settings: Settings) {
 const fill = (s: string, n: number) =>
   s.replaceAll('{count}', String(n)).replaceAll('{others}', String(n - 1))
 
-// The two blanks always refer to the two consenting people on the bottle.
+// The two blanks always refer to the two matched players on the bottle.
 // Single-person prompts never assume that two singles have dated.
 const single = {
   Easy: [
@@ -90,7 +99,7 @@ export function advancedSuggestions(
   if (!a || !b || !settings.place) return
   const relationship = pairing(a, b)
   const { level, place } = settings
-  if (settings.genre === 'Spicy' && relationship) {
+  if (privateSetup(settings) && relationship) {
     const names =
       kind === 'truth'
         ? (relationship === 'couple' ? couple : single)[level]
@@ -109,7 +118,7 @@ export function advancedSuggestions(
     const extra = kind === 'truth' ? [...personal[level]] : []
     if (
       relationship === 'single' &&
-      online.every((p) => p.preferences?.comfort === 'open' && canMatch(online, p))
+      online.every((p) => matchStyle(p.preferences) === 'open' && canMatch(online, p))
     ) {
       const group = pack(online.length, settings)
       const prompts = kind === 'truth' ? group.truth : [...group.dare.either, ...group.dare[place]]
@@ -192,11 +201,13 @@ export function advancedBallot(game: Playable, settings: Settings, seats: Member
   const online = seats.filter((p) => p.connection)
   const n = online.length
   const genre =
-    settings.genre === 'Spicy' && !online.every((p) => canMatch(online, p)) ? 'Fun' : settings.genre
+    settings.genre === 'Spicy' && (!privateSetup(settings) || !online.every((p) => canMatch(online, p)))
+      ? 'Fun'
+      : settings.genre
   const deck = pack(n, { ...settings, genre })
   const pairs: Options[] = deck.rather.map(([a, b]) => [fill(a, n), fill(b, n)])
   const texts = (game === mostLikely ? likely[genre][settings.level] : deck.never).map((s) => fill(s, n))
-  if (genre === 'Spicy' && online.every((p) => p.preferences?.comfort === 'partner')) {
+  if (genre === 'Spicy' && online.every((p) => matchStyle(p.preferences) === 'partner')) {
     if (game === never)
       texts.unshift(
         'Never have I ever tried to surprise my partner and accidentally spoiled the surprise.',

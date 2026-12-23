@@ -1,4 +1,12 @@
-import { type Nominee, type TurnView, type Settings, spinMs, promptLimit, capacity } from '../src/shared'
+import {
+  type Nominee,
+  type TurnView,
+  type Settings,
+  spinMs,
+  promptLimit,
+  capacity,
+  privateSetup,
+} from '../src/shared'
 import prompts from './truth-prompts.json' with { type: 'json' }
 import { custom } from './custom'
 import { pairing, type Member } from './matching'
@@ -77,7 +85,7 @@ export function spin(t: Turn, seats: Seat[], now: number, settings?: Settings) {
     return 'This turn is still in progress or the game is over.'
   const players = connected(seats)
   if (players.length < 2) return 'Two connected players are needed.'
-  const pair = drawPair(t, players, settings?.advanced && settings.genre === 'Spicy' ? seats : undefined)
+  const pair = drawPair(t, players, privateSetup(settings) ? seats : undefined)
   t.players = players
   t.asker = pair.asker
   t.selected = pair.selected

@@ -205,22 +205,31 @@ export type Genre = (typeof genres)[number]
 export type Level = (typeof levels)[number]
 export type Place = 'together' | 'call'
 export type Kind = 'truth' | 'dare'
-export type Settings = { genre: Genre; level: Level; place?: Place; advanced?: boolean }
+export type Settings = {
+  genre: Genre
+  level: Level
+  place?: Place
+  advanced?: boolean
+  custom?: boolean
+}
 export type Preferences = {
   gender: 'man' | 'woman' | 'other' | 'skip'
   relationship: 'single' | 'here' | 'away' | 'private'
   partner?: string
-  comfort: 'friendly' | 'open' | 'partner'
-  adult: boolean
 }
 export const friendly: Preferences = {
   gender: 'skip',
   relationship: 'private',
-  comfort: 'friendly',
-  adult: false,
+}
+export function matchStyle(p?: Preferences) {
+  // Keep previously saved friendly choices in existing rooms until the player saves again.
+  if (!p || ('comfort' in p && p.comfort === 'friendly')) return 'friendly'
+  if (p.relationship === 'here' && p.partner) return 'partner'
+  if (p.relationship === 'single' && (p.gender === 'man' || p.gender === 'woman')) return 'open'
+  return 'friendly'
 }
 export const groupName = (n: number) => (n <= 2 ? 'Duo' : n === 3 ? 'Trio' : n <= 6 ? 'Crew' : 'Party')
-export const privateSetup = (s?: Settings) => !!s?.advanced && s.genre === 'Spicy'
+export const privateSetup = (s?: Settings) => !!s?.advanced && s.genre === 'Spicy' && !!s.custom
 export const defaults: Settings = { genre: 'Fun', level: 'Easy' }
 export const spinMs = 3200
 export const promptLimit = 200

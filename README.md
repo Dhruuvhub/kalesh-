@@ -51,9 +51,9 @@ The three voting games have a **Show names at reveal** switch. Most Likely To an
 
 ## Advanced Mode
 
-The host can choose **Standard** (default) or **Advanced** for Truth or Dare, Never Have I Ever, Would You Rather and Most Likely To. Advanced adapts to the number of connected players. For **Spicy**, everyone opens **My preferences** or selects **Play friendly** before the game starts.
+The host can choose **Standard** (default) or **Advanced** for Truth or Dare, Never Have I Ever, Would You Rather and Most Likely To. Advanced adapts to the number of connected players. In **Advanced → Spicy**, only the host chooses **Custom** or **Play friendly** for the room. Friendly play starts without personal details. Custom opens a private form on every device, including players joining during setup. Use **Edit details** to change your answers. Returning to friendly play clears the room's saved choices.
 
-- Single adults can opt into matching with opted-in singles of the opposite gender. Couples select each other privately and both opt in. Confirmed partners take priority over gender. With a partner away, a pending request, skipped details or no eligible match, play stays friendly. New arrivals play friendly until setup.
+- Choose gender and relationship. Male and female singles match automatically with singles of the opposite gender. Choose **My partner is here** to select a partner. Once confirmed, partners match only with each other, regardless of gender. With a partner away, a pending request or no eligible match, play stays friendly. New arrivals play friendly until setup.
 - Only the player sees their settings. The recipient sees the requester's name. Shared prompts and bottle outcomes may give clues about matches. Use **Switch to friendly** during play to stop future matching. Any private review or revealed prompt involving you ends. Voting changes apply to the next round.
 - Advanced custom Truth or Dare text goes to the selected player for private review. They can share, request another or pass. Reviewers decide whether the text is appropriate. Kalesh does not interpret the contents of free text.
 - The server stores settings with the temporary room. Returning to the lobby or turning off Advanced Spicy clears them. No separate account or external matching service is needed.

@@ -383,7 +383,7 @@ export class Room extends DurableObject<Env> {
       privateSetup(room.settings) &&
       room.seats.some((p) => p.connection && !p.preferences)
     )
-      return fail('Everyone must choose preferences or play friendly first.', 409)
+      return fail('Waiting for players to finish their details.', 409)
     if (action === 'preferences' || action === 'declinePair' || action === 'optOut') {
       if (!privateSetup(room.settings) || !me.connection) return fail('Private setup is closed.', 409)
       if (action === 'optOut') {
@@ -502,15 +502,22 @@ export class Room extends DurableObject<Env> {
         (playable(room.game) || room.game === truth || cardGame(room.game))
       ) {
         if (!value || typeof value !== 'object') return fail('Check your settings.')
-        const { genre, level, place, advanced } = value as Settings
+        const { genre, level, place, advanced, custom } = value as Settings
         if (
           !genres.includes(genre) ||
           (advanced !== undefined && (typeof advanced !== 'boolean' || cardGame(room.game))) ||
+          (custom !== undefined && (typeof custom !== 'boolean' || cardGame(room.game))) ||
           !levels.includes(level) ||
           (place !== undefined && (room.game !== truth || !['call', 'together'].includes(place)))
         )
           return fail('Invalid game settings.')
-        room.settings = { genre, level, place, advanced: advanced || undefined }
+        room.settings = {
+          genre,
+          level,
+          place,
+          advanced: advanced || undefined,
+          custom: (advanced && genre === 'Spicy' && custom) || undefined,
+        }
         room.seats.forEach((s) => (s.ready = false))
       } else if (room.game === truth && (action === 'start' || action === 'replay')) {
         if (!room.settings?.place) return fail('Choose sitting together or on a call.')
