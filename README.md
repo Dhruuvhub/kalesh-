@@ -49,6 +49,15 @@ The host picks **Fun**, **Spicy** or **Deep**, then **Easy**, **Medium** or **Ha
 
 The three voting games have a **Show names at reveal** switch. Most Likely To and Never Have I Ever start in Anonymous mode. Would You Rather starts in Named mode. Named mode groups names and avatars under each choice when the round ends. Anonymous mode displays totals only. People can still infer answers in small groups, especially with two players.
 
+## Advanced Mode
+
+The host can choose **Standard** (default) or **Advanced** for Truth or Dare, Never Have I Ever, Would You Rather and Most Likely To. Advanced adapts to the number of connected players. For **Spicy**, everyone opens **My preferences** or selects **Play friendly** before the game starts.
+
+- Single adults can opt into matching with opted-in singles of the opposite gender. Couples select each other privately and both opt in. Confirmed partners take priority over gender. With a partner away, a pending request, skipped details or no eligible match, play stays friendly. New arrivals play friendly until setup.
+- Only the player sees their settings. The recipient sees the requester's name. Shared prompts and bottle outcomes may give clues about matches. Use **Switch to friendly** during play to stop future matching. Any private review or revealed prompt involving you ends. Voting changes apply to the next round.
+- Advanced custom Truth or Dare text goes to the selected player for private review. They can share, request another or pass. Reviewers decide whether the text is appropriate. Kalesh does not interpret the contents of free text.
+- The server stores settings with the temporary room. Returning to the lobby or turning off Advanced Spicy clears them. No separate account or external matching service is needed.
+
 ## Truth or Dare
 
 1. Choose **Sitting together** for in-room challenges or **On a call** for voice-friendly prompts. Use your own call service. Each setting has 45 truths and 45 dares across nine genre and difficulty combinations.
@@ -57,11 +66,15 @@ The three voting games have a **Show names at reveal** switch. Most Likely To an
 4. The player picks **Truth** or **Dare**. The asker can write up to 200 characters or preview a suggestion from the matching pack. **Try another** changes the suggestion. **Write my own** returns to the local draft. Only the asker sees suggestions until they send one. Refreshing clears an unsent typed draft.
 5. The room sees the sent prompt. The player answers out loud or performs the dare and taps **Done**. They can **Pass** at any point after the spin. The bottle spins again automatically until the last turn. A player who joins can participate on the next spin.
 
-## Add your own prompts
+## Manage questions on your computer
 
-Open [worker/custom.ts](worker/custom.ts). Copy a commented example into the array, remove the leading double slash and replace the text. Choose the matching game, genre, level and, for Truth or Dare, setting and type. For Would You Rather, supply two options. Run `npm run build` to check the format. After restarting the app, open a fresh room to pick up the new pool immediately.
+Double-click **Kalesh Admin.cmd** on Windows or run `npm run admin` from the project directory. The dashboard opens automatically in your default browser. Keep the terminal open while editing. If the tab doesn't appear, copy the entire private link from the terminal into a browser on the same computer. Press Ctrl+C when finished. Each launch uses a new port and key, so reopen the launcher instead of using a bookmark. Keep the link private. Anyone with write access to the project files can also edit the packs directly.
 
-These additions are part of the server build and can appear in any room with matching settings. Keep private details out of the shared packs. The built-in questions live in [worker/truth-prompts.json](worker/truth-prompts.json) and [worker/choices.ts](worker/choices.ts).
+Choose **Standard** and a game. Search within the game, filter by genre and difficulty, or narrow Truth or Dare by type and setting. Click **Add question**, the pencil to edit, or the bin to review and confirm removal. Each voting pack needs ten entries for a full match. Each Truth or Dare list and each writing suggestion list needs two for another suggestion. At the minimum, edit in place or add a replacement first.
+
+Standard changes save to [Truth or Dare](worker/truth-prompts.json), [voting prompts](worker/voting-prompts.json) and [writing ideas](src/card-ideas.json). The editor also manages [group packs](question-packs/README.md). The [pair templates and Most Likely To additions](worker/advanced.ts) and [code-only extensions](worker/custom.ts) are separate. The dashboard has no access to room data or player submissions. Keep personal details out of shared files.
+
+Restart `npm run dev` for a local game preview. Review and commit your changes, then run `npm run deploy` when ready to publish your packs. The dashboard runs in memory on loopback and stays out of the production build. Run `npm run test:admin` to test against temporary copies.
 
 ## Never Have I Ever and Would You Rather
 

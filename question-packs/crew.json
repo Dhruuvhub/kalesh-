@@ -1,0 +1,426 @@
+{
+  "minPlayers": 4,
+  "maxPlayers": 6,
+  "prompts": {
+    "Fun": {
+      "Easy": {
+        "truth": [
+          "If all {count} of you started a food truck, what would you sell and who would handle the cash?",
+          "Who here would turn a quick chai break into a full day out, and how?"
+        ],
+        "dare": {
+          "either": [
+            "Name your group chat as if all {count} of you were secretly superheroes. Explain the name."
+          ],
+          "together": [
+            "Turn one object on the table into your group's mascot. Give it a name and a catchphrase."
+          ],
+          "call": [
+            "Welcome all {count} of you to an imaginary flight. Announce one very specific rule for this group."
+          ]
+        },
+        "never": [
+          "Never have I ever ordered a dish for the table and eaten most of it myself.",
+          "Never have I ever stayed in a group chat purely for the memes.",
+          "Never have I ever suggested a game and then forgotten the rules.",
+          "Never have I ever worn the same colour as everyone else by accident.",
+          "Never have I ever taken a group photo with the camera facing the wrong way."
+        ],
+        "rather": [
+          [
+            "Explore town in two auto-rickshaws",
+            "Ride together in a tiny party bus"
+          ],
+          [
+            "Share {count} mystery desserts",
+            "Let one friend order the same dessert for everyone"
+          ],
+          [
+            "Get matching socks for the whole crew",
+            "Get a group handshake with {count} steps"
+          ],
+          [
+            "Let the group name your next playlist",
+            "Name everyone's next alarm"
+          ],
+          [
+            "Explore a night market together",
+            "Host a midnight breakfast for {count}"
+          ]
+        ]
+      },
+      "Medium": {
+        "truth": [
+          "Which two friends here would you trust to rescue a ruined birthday cake, and what would they do?",
+          "Which of your habits would become a running joke on a weekend trip with this crew?"
+        ],
+        "dare": {
+          "either": [
+            "Pitch a reality show starring all {count} of you. Give the pilot episode a title and a cliffhanger."
+          ],
+          "together": [
+            "Choose two everyday objects. Mime using them to save your group's camping trip."
+          ],
+          "call": [
+            "Act out three people on this call all trying to say goodbye at once."
+          ]
+        },
+        "never": [
+          "Never have I ever used a poll to decide dinner and ignored the result.",
+          "Never have I ever said “five minutes” while the entire group was already waiting.",
+          "Never have I ever brought the same thing as two other people to a potluck.",
+          "Never have I ever gone quiet when the group started splitting the bill.",
+          "Never have I ever forgotten which chat I was complaining about and nearly sent it there."
+        ],
+        "rather": [
+          [
+            "Organise a trip for {count} with no polls",
+            "Follow a trip plan decided entirely by polls"
+          ],
+          [
+            "Let two friends design your haircut on paper",
+            "Model a paper outfit the whole crew designs"
+          ],
+          [
+            "Be the only cook on a group trip",
+            "Wash every dish for {count}"
+          ],
+          [
+            "Get {others} conflicting directions at once",
+            "Be the only navigator with a dying phone"
+          ],
+          [
+            "Have the crew pick your karaoke song",
+            "Pick a song you must sing in {count} different voices"
+          ]
+        ]
+      },
+      "Hard": {
+        "truth": [
+          "If this crew had to win a talent show tonight, what act could you honestly pull off together?",
+          "What petty house rule would you introduce after one week living with {others} friends?"
+        ],
+        "dare": {
+          "either": [
+            "Make up a heist involving all {count} of you and one missing samosa. Assign every player a job in 30 seconds."
+          ],
+          "together": [
+            "Give a museum tour of three ordinary objects as evidence from your group's greatest scandal."
+          ],
+          "call": [
+            "Deliver a breaking-news bulletin about this call. Play the anchor, a witness and an outraged expert."
+          ]
+        },
+        "never": [
+          "Never have I ever sent a voice note to a group while practising what to say.",
+          "Never have I ever been the reason a whole table had to move seats twice.",
+          "Never have I ever voted against a plan that was originally my idea.",
+          "Never have I ever denied snoring until multiple friends did impressions of me.",
+          "Never have I ever confidently booked a group activity for the wrong day."
+        ],
+        "rather": [
+          [
+            "Perform a solo written by your {others} friends",
+            "Direct the whole crew in a silent musical"
+          ],
+          [
+            "Be the getaway driver for a snack heist",
+            "Explain the missing snacks to {others} hungry friends"
+          ],
+          [
+            "Give a speech with {others} surprise words",
+            "Sing a song with {others} surprise sound effects"
+          ],
+          [
+            "Solve a puzzle while everyone gives bad advice",
+            "Give good advice while everyone deliberately misreads it"
+          ],
+          [
+            "Plan a weekend with ₹100 per person",
+            "Plan one hour with ₹10,000 the crew must spend together"
+          ]
+        ]
+      }
+    },
+    "Spicy": {
+      "Easy": {
+        "truth": [
+          "Who here would be the best wingmate at a wedding, and what's their signature move?",
+          "What would your friends notice first if your crush joined this group?"
+        ],
+        "dare": {
+          "either": [
+            "Give your crew's imaginary dating app a name and demo its most ridiculous feature."
+          ],
+          "together": [
+            "Pick an object in the room and pitch it to this group as the perfect plus-one."
+          ],
+          "call": [
+            "Deliver a flirty weather forecast for {count} people stuck indoors on a rainy day."
+          ]
+        },
+        "never": [
+          "Never have I ever asked a group chat to pick a first-date outfit.",
+          "Never have I ever started a group plan just to invite one person.",
+          "Never have I ever wondered whether a song in a friend's story was meant for me.",
+          "Never have I ever checked who viewed my story before replying to the group.",
+          "Never have I ever saved a seat for a crush and seen a friend take it."
+        ],
+        "rather": [
+          [
+            "Have the crew choose your first-date café",
+            "Have them choose your first-date playlist"
+          ],
+          [
+            "Share a rom-com moment in front of your friends",
+            "Have a private moment and tell them later"
+          ],
+          [
+            "Get {others} different pickup lines to try",
+            "Get one line the crew agrees is perfect"
+          ],
+          [
+            "Be the matchmaker on a group holiday",
+            "Meet a crush on the train there"
+          ],
+          [
+            "Have a secret admirer send flowers to the table",
+            "Get a note tucked into your menu"
+          ]
+        ]
+      },
+      "Medium": {
+        "truth": [
+          "Which detail from a date would you share with this crew first, and which would you keep to yourself?",
+          "If this group ran a dating advice show, what question would you submit anonymously?"
+        ],
+        "dare": {
+          "either": [
+            "Get a food from one friend and a location from another. Pitch the most romantic date you can using both."
+          ],
+          "together": [
+            "Pretend this room is a wedding reception. Give a toast to two fictional guests who met in the buffet queue."
+          ],
+          "call": [
+            "Act out a friend coaching you through a flirty call while your imaginary date can hear everything."
+          ]
+        },
+        "never": [
+          "Never have I ever used a group selfie as an excuse to get a photo with a crush.",
+          "Never have I ever had friends rewrite a message until it sounded nothing like me.",
+          "Never have I ever changed my vote on a group plan because of who was going.",
+          "Never have I ever shared a dating update and immediately regretted inviting opinions.",
+          "Never have I ever volunteered to help clean up so I could stay back with someone."
+        ],
+        "rather": [
+          [
+            "Let your friends script your first hello",
+            "Let them choreograph your goodbye"
+          ],
+          [
+            "Have the crew predict your type",
+            "Try to predict each friend's type"
+          ],
+          [
+            "Walk into a date and spot your group at the next table",
+            "Walk into a group dinner and spot your date with their friends"
+          ],
+          [
+            "Have the whole crew hear you rehearsing a flirty text",
+            "Send the rehearsal to the group chat"
+          ],
+          [
+            "Go on a date with a running group commentary in your earpiece",
+            "Give your friends a play-by-play afterwards"
+          ]
+        ]
+      },
+      "Hard": {
+        "truth": [
+          "What's a dating rule you'd defend even if all {others} friends disagreed?",
+          "If you started liking a friend in a close group, what would decide whether you told them?"
+        ],
+        "dare": {
+          "either": [
+            "Let the crew pick a movie genre. Confess your feelings to a fictional crush in that style, then switch genres for the reply."
+          ],
+          "together": [
+            "Give the room a dramatic farewell speech as someone leaving their own wedding, ending with a very petty reason."
+          ],
+          "call": [
+            "Play a podcast host reading a fictional crush confession, then improvise two completely opposite listener reactions."
+          ]
+        },
+        "never": [
+          "Never have I ever kept a date secret to avoid the group's verdict.",
+          "Never have I ever liked someone my friends had warned me about.",
+          "Never have I ever played down my feelings to keep a friendship group simple.",
+          "Never have I ever flirted as a joke and realised I meant it.",
+          "Never have I ever discovered my friends knew about my crush before I told them."
+        ],
+        "rather": [
+          [
+            "Have your friends hear your most awkward date story",
+            "Hear their honest predictions about your next date"
+          ],
+          [
+            "Tell a crush first and risk changing the group",
+            "Ask one trusted friend for advice and risk a rumour"
+          ],
+          [
+            "Go on a second date the crew doubts",
+            "Cancel a date everyone else is excited about"
+          ],
+          [
+            "Know which dating habit your friends would ban",
+            "Know which green flag they think you overlook"
+          ],
+          [
+            "Be the subject of a brutally honest dating intervention",
+            "Lead one for a friend who asked for it"
+          ]
+        ]
+      }
+    },
+    "Deep": {
+      "Easy": {
+        "truth": [
+          "What tiny tradition could all {count} of you still be doing in ten years?",
+          "Who in this crew could teach you a skill you've always wanted to learn?"
+        ],
+        "dare": {
+          "either": [
+            "Give the group a motto based on a quality you like about the people here."
+          ],
+          "together": [
+            "Choose a spot in the room for a group photo ten years from now. Describe what you hope has changed."
+          ],
+          "call": [
+            "Give a welcome message for a future reunion call with all {count} of you."
+          ]
+        },
+        "never": [
+          "Never have I ever remembered a group outing because of one small kindness.",
+          "Never have I ever gone back through old group photos on a bad day.",
+          "Never have I ever felt at home with a new group over a shared meal.",
+          "Never have I ever kept a souvenir from a trip with friends.",
+          "Never have I ever tried something new because friends came along."
+        ],
+        "rather": [
+          [
+            "Make a scrapbook with one page per player",
+            "Record a short film about a day together"
+          ],
+          [
+            "Have a weekly dinner for {count}",
+            "Take a yearly trip with this crew"
+          ],
+          [
+            "Learn one skill from each friend",
+            "Teach one skill to the whole crew"
+          ],
+          [
+            "Revisit everyone's favourite place in town",
+            "Find a brand-new place together"
+          ],
+          [
+            "Collect one song from each of your {others} friends",
+            "Collect a favourite recipe from each friend"
+          ]
+        ]
+      },
+      "Medium": {
+        "truth": [
+          "Which role do you tend to take in a small group, and does it suit you?",
+          "What would make it easier for you to disagree with everyone here without feeling awkward?"
+        ],
+        "dare": {
+          "either": [
+            "Describe a difficult day and give this group two specific ways to help you through it."
+          ],
+          "together": [
+            "Use two nearby objects to show the difference between how you look in a group and how you sometimes feel."
+          ],
+          "call": [
+            "Give a short welcome to an imaginary new friend joining this call who worries they won't fit in."
+          ]
+        },
+        "never": [
+          "Never have I ever held back a different opinion because everyone seemed happy.",
+          "Never have I ever been the friend who quietly checks everyone got home.",
+          "Never have I ever wished someone else would make the plans for once.",
+          "Never have I ever felt more myself in a small group than one on one.",
+          "Never have I ever been grateful someone explained an inside joke without being asked."
+        ],
+        "rather": [
+          [
+            "Ask one friend to check in every week",
+            "Ask the crew to set a monthly catch-up"
+          ],
+          [
+            "Talk through a disagreement as a group",
+            "Have a few one-on-one conversations first"
+          ],
+          [
+            "Have a friend notice you're quiet",
+            "Have the group make room for you to speak"
+          ],
+          [
+            "Tell the crew about a goal before you start",
+            "Surprise everyone after you reach it"
+          ],
+          [
+            "Hear one shared memory from {others} perspectives",
+            "Hear a different favourite memory from each friend"
+          ]
+        ]
+      },
+      "Hard": {
+        "truth": [
+          "What's one role you'd like to stop playing in a friendship group?",
+          "When have you gone along with a group and wished you'd been the one to speak up?"
+        ],
+        "dare": {
+          "either": [
+            "Practise saying no to a plan everyone else loves. Be kind and clear without making up an excuse."
+          ],
+          "together": [
+            "Pick a seat for an imaginary friend who feels left out. Say what you'd want to hear in their place."
+          ],
+          "call": [
+            "Give this crew a 20-second message from your future self about a friendship worth protecting."
+          ]
+        },
+        "never": [
+          "Never have I ever hidden a difficult week so I wouldn't bring the group down.",
+          "Never have I ever felt responsible for keeping a whole friend group together.",
+          "Never have I ever been afraid to tell friends that a running joke hurt.",
+          "Never have I ever outgrown a tradition but kept showing up for everyone else.",
+          "Never have I ever needed time away from a group I genuinely loved."
+        ],
+        "rather": [
+          [
+            "Tell the crew a joke went too far",
+            "Talk privately to the person who started it"
+          ],
+          [
+            "Be honest about needing distance",
+            "Admit you wish the group met more often"
+          ],
+          [
+            "Let a group tradition end naturally",
+            "Ask everyone to give it one last try"
+          ],
+          [
+            "Have your friends challenge one belief you hold",
+            "Ask them which belief you've helped them change"
+          ],
+          [
+            "Risk being the only person to disagree",
+            "Ask for a private vote that might change the outcome"
+          ]
+        ]
+      }
+    }
+  }
+}

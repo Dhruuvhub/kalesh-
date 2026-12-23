@@ -1,8 +1,10 @@
-import { type Nominee, type TurnView, type Settings, spinMs, promptLimit } from '../src/shared'
+import { type Nominee, type TurnView, type Settings, spinMs, promptLimit, capacity } from '../src/shared'
 import prompts from './truth-prompts.json' with { type: 'json' }
 import { custom } from './custom'
+import { pairing, type Member } from './matching'
+import { advancedSuggestions } from './advanced'
 
-type Seat = Nominee & { connection: string | null }
+type Seat = Member
 type Pair = { asker: string; selected: string }
 export type Turn = Omit<TurnView, 'now'> & { usedPairs: Pair[] }
 const connected = (seats: Seat[]) =>
@@ -22,8 +24,29 @@ export function createTurn(seats: Seat[], rounds: number, previous?: Turn): Turn
   }
 }
 
+// Draw the player first so having just one eligible partner never costs someone turns.
+function drawAdvanced(t: Turn, seats: Member[]): Pair {
+  const online = seats.filter((p) => p.connection)
+  const played = (id: string) => t.usedPairs.filter((p) => p.selected === id).length
+  const least = Math.min(...online.map((s) => played(s.id)))
+  const last = t.usedPairs.at(-1)
+  const pool = online.filter((s) => played(s.id) === least)
+  const player = pick(pool.length > 1 ? pool.filter((p) => p.id !== last?.selected) : pool)
+  const compatible = online.filter((s) => pairing(s, player))
+  const askers = compatible.length ? compatible : online.filter((s) => s !== player)
+  const times = (id: string) =>
+    t.usedPairs.filter((p) => p.selected === player.id && p.asker === id).length
+  const min = Math.min(...askers.map((s) => times(s.id)))
+  const asker = pick(askers.filter((s) => times(s.id) === min))
+  const pair = { asker: asker.id, selected: player.id }
+  t.usedPairs.push(pair)
+  if (t.usedPairs.length > capacity * (capacity - 1)) t.usedPairs.shift()
+  return pair
+}
+
 // Draw without replacement. Prefer underused roles while keeping every unused pair possible.
-function drawPair(t: Turn, players: Nominee[]): Pair {
+function drawPair(t: Turn, players: Nominee[], matching?: Member[]): Pair {
+  if (matching) return drawAdvanced(t, matching)
   const pairs = players.flatMap((a) =>
     players.filter((b) => b.id !== a.id).map((b) => ({ asker: a.id, selected: b.id })),
   )
@@ -49,12 +72,12 @@ function drawPair(t: Turn, players: Nominee[]): Pair {
   return chosen.pair
 }
 
-export function spin(t: Turn, seats: Seat[], now: number) {
+export function spin(t: Turn, seats: Seat[], now: number, settings?: Settings) {
   if ((t.phase !== 'ready' && t.phase !== 'done') || t.number >= t.rounds)
     return 'This turn is still in progress or the game is over.'
   const players = connected(seats)
   if (players.length < 2) return 'Two connected players are needed.'
-  const pair = drawPair(t, players)
+  const pair = drawPair(t, players, settings?.advanced && settings.genre === 'Spicy' ? seats : undefined)
   t.players = players
   t.asker = pair.asker
   t.selected = pair.selected
@@ -82,7 +105,7 @@ function finish(t: Turn, skipped: boolean, now: number) {
   if (t.number < t.rounds) t.nextSpinAt = now + 1800
 }
 
-export function reconcileTurn(t: Turn, seats: Seat[], now: number) {
+export function reconcileTurn(t: Turn, seats: Seat[], now: number, settings?: Settings) {
   // Older rooms may still contain a single-player wheel turn.
   t.usedPairs ??= []
   const present = new Set(seats.map((s) => s.id))
@@ -98,21 +121,46 @@ export function reconcileTurn(t: Turn, seats: Seat[], now: number) {
   }
   if (t.phase === 'done' && t.number < t.rounds && (t.nextSpinAt ?? 0) <= now) {
     t.nextSpinAt = undefined
-    if (connected(seats).length >= 2) spin(t, seats, now)
+    if (connected(seats).length >= 2) spin(t, seats, now, settings)
   }
 }
 
 export function turnView(t: Turn, me: string): TurnView {
   const { usedPairs, suggestion, ...visible } = t
   const view: TurnView = { ...visible, now: Date.now() }
+  if (t.phase === 'review' && t.selected !== me) delete view.prompt
   if (t.phase === 'ask' && t.asker === me && suggestion) view.suggestion = suggestion
   return view
 }
 
-export function suggest(t: Turn, settings: Settings, previous: Record<string, string[]>) {
+export function suggest(
+  t: Turn,
+  settings: Settings,
+  previous: Record<string, string[]>,
+  seats: Seat[] = [],
+) {
   const { genre, level, place } = settings
   const kind = t.kind
   if (!place || !kind || t.phase !== 'ask') return 'You cannot request a suggestion right now.'
+  if (settings.advanced) {
+    const options = advancedSuggestions(seats, settings, kind, t.asker, t.selected)
+    if (!options) return 'Wait for both players to reconnect.'
+    const key = ['advanced', level, place, kind, options.key].join(':')
+    const used = (previous[key] ??= [])
+    const unseen = (q: string) => !used.includes(q)
+    let pool = options.primary.filter(unseen)
+    if (!pool.length) pool = options.extra.filter(unseen)
+    if (!pool.length) {
+      const last = t.suggestion ?? used.at(-1)
+      pool = [...options.primary, ...options.extra].filter((q) => q !== last)
+      used.length = 0
+    }
+    if (!pool.length) return 'No more suggestions available.'
+    t.suggestion = pick(pool)
+    used.push(t.suggestion)
+    if (used.length > 32) used.shift()
+    return
+  }
   const deck: string[] = [...prompts[genre][level][place][kind]]
   for (const item of custom) {
     if (
@@ -136,7 +184,7 @@ export function suggest(t: Turn, settings: Settings, previous: Record<string, st
   previous[key] = used
 }
 
-export function sendPrompt(t: Turn, value: unknown) {
+export function sendPrompt(t: Turn, value: unknown, advanced = false) {
   if (t.phase !== 'ask') return 'Wait for the player to choose.'
   const prompt =
     value === undefined
@@ -148,12 +196,12 @@ export function sendPrompt(t: Turn, value: unknown) {
     return 'Enter a prompt of 1–' + promptLimit + ' characters or get a suggestion.'
   t.prompt = prompt
   t.suggestion = undefined
-  t.phase = 'prompt'
+  t.phase = advanced && value !== undefined ? 'review' : 'prompt'
 }
 
 export function playerAction(
   t: Turn,
-  action: 'choose' | 'finish' | 'pass',
+  action: 'choose' | 'finish' | 'pass' | 'approvePrompt' | 'rejectPrompt',
   value: unknown,
   now: number,
 ) {
@@ -163,7 +211,19 @@ export function playerAction(
     t.phase = 'ask'
     return
   }
-  if (t.phase !== 'prompt' && !(action === 'pass' && (t.phase === 'choose' || t.phase === 'ask')))
+  if (action === 'approvePrompt' || action === 'rejectPrompt') {
+    if (t.phase !== 'review') return 'No prompt to review.'
+    if (action === 'approvePrompt') t.phase = 'prompt'
+    else {
+      t.phase = 'ask'
+      t.prompt = undefined
+    }
+    return
+  }
+  if (
+    t.phase !== 'prompt' &&
+    !(action === 'pass' && (t.phase === 'choose' || t.phase === 'ask' || t.phase === 'review'))
+  )
     return 'That action is unavailable.'
   finish(t, action === 'pass', now)
 }

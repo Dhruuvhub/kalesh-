@@ -1,0 +1,680 @@
+{
+  "Fun": {
+    "Easy": {
+      "never": [
+        "Never have I ever finished a whole series in one day.",
+        "Never have I ever waved back at someone who was waving at the person behind me.",
+        "Never have I ever walked into a room and forgotten why.",
+        "Never have I ever worn a shirt inside out without noticing.",
+        "Never have I ever missed my stop because I was daydreaming.",
+        "Never have I ever ordered the same dish three days in a row.",
+        "Never have I ever talked to a pet in a baby voice.",
+        "Never have I ever made a playlist for an imaginary road trip.",
+        "Never have I ever eaten Maggi straight out of the pot.",
+        "Never have I ever taken a photo of my food and forgotten to post it.",
+        "Never have I ever made an online shopping cart with no intention of buying anything.",
+        "Never have I ever let my alarm ring through every single snooze.",
+        "Never have I ever used my phone flashlight to look for my phone.",
+        "Never have I ever won a game without understanding the rules."
+      ],
+      "likely": [
+        "Who would befriend the entire flight before takeoff?",
+        "Who would survive a week on chai and biscuits?",
+        "Who would take 80 photos and post none of them?",
+        "Who would adopt a street dog on the way home?",
+        "Who would get lost following a straight road?",
+        "Who would fall asleep during their own movie pick?",
+        "Who would remember everyone’s favourite snacks?",
+        "Who would forget why they walked into a room?",
+        "Who would spend more time picking food than eating it?",
+        "Who would accidentally start a new fashion trend?",
+        "Who would come up with a new nickname that sticks for life?",
+        "Who would wear matching outfits with their pet?",
+        "Who would find the best food spot in an unfamiliar city?",
+        "Who would say “one last round” and keep us here until sunrise?"
+      ],
+      "rather": [
+        [
+          "Fly at walking speed",
+          "Teleport once a week"
+        ],
+        [
+          "Have a personal chef",
+          "Have a personal driver"
+        ],
+        [
+          "Live in a quiet treehouse",
+          "Live in a penthouse downtown"
+        ],
+        [
+          "Talk to animals",
+          "Speak every human language"
+        ],
+        [
+          "Have unlimited free flights",
+          "Stay in any hotel for free"
+        ],
+        [
+          "Explore the ocean floor",
+          "Walk on the moon"
+        ],
+        [
+          "Never have to do laundry",
+          "Never have to wash dishes"
+        ],
+        [
+          "Be unbeatable at board games",
+          "Win every dance battle"
+        ],
+        [
+          "Live without coffee",
+          "Live without chai"
+        ],
+        [
+          "Spend a weekend at a mountain cabin",
+          "Spend a weekend on a tropical beach"
+        ],
+        [
+          "Be the funniest person in the room",
+          "Be the best storyteller in the room"
+        ],
+        [
+          "Run a little bookshop",
+          "Run a seaside café"
+        ],
+        [
+          "Have unlimited concert tickets",
+          "Have unlimited cinema tickets"
+        ],
+        [
+          "Spend a day in your favourite film",
+          "Spend a day in your favourite game"
+        ]
+      ]
+    },
+    "Medium": {
+      "never": [
+        "Never have I ever pretended my Wi-Fi died to get out of a call.",
+        "Never have I ever laughed so hard I cried in public.",
+        "Never have I ever pretended to know a song and made up the lyrics.",
+        "Never have I ever fallen asleep on a video call.",
+        "Never have I ever eaten the fries on the way home and denied it.",
+        "Never have I ever practised an argument in the shower.",
+        "Never have I ever told someone I was on my way while still in bed.",
+        "Never have I ever cancelled plans just to stay home in my pyjamas.",
+        "Never have I ever rehearsed a phone call before dialling.",
+        "Never have I ever pretended to be asleep to avoid a chore.",
+        "Never have I ever finished a friend’s food after saying I wasn’t hungry.",
+        "Never have I ever forgotten where I parked and pretended to know.",
+        "Never have I ever put an empty box back in the fridge.",
+        "Never have I ever pretended to understand a joke everyone else laughed at."
+      ],
+      "likely": [
+        "Who would book a group trip and forget their own tickets?",
+        "Who would say “five minutes away” while still in bed?",
+        "Who would win a debate with zero facts and full confidence?",
+        "Who would book concert tickets before checking the city?",
+        "Who would turn a ten-minute story into a three-part series?",
+        "Who would become a detective over a missing phone charger?",
+        "Who would bargain at a fixed-price store?",
+        "Who would write a spreadsheet for a weekend getaway?",
+        "Who would send a seven-minute voice note to say yes?",
+        "Who would know every line of a film they claim to hate?",
+        "Who would spend their last ₹100 on street food?",
+        "Who would bring a board game to a nightclub?",
+        "Who would win a cooking show with instant noodles?"
+      ],
+      "rather": [
+        [
+          "Read minds for ten minutes a day",
+          "See one day into the future"
+        ],
+        [
+          "Always be 30 minutes early",
+          "Always be 10 minutes late"
+        ],
+        [
+          "Pause time for an hour",
+          "Rewind time by ten minutes"
+        ],
+        [
+          "Take a road trip with no map",
+          "Book a flight to a mystery city"
+        ],
+        [
+          "Get front-row concert tickets",
+          "Meet your favourite artist backstage"
+        ],
+        [
+          "Have a perfect memory",
+          "Learn any new skill overnight"
+        ],
+        [
+          "Find ₹500 every Friday",
+          "Get ₹20,000 right now"
+        ],
+        [
+          "Have a theme song play when you enter a room",
+          "Hear a laugh track every time you tell a joke"
+        ],
+        [
+          "Cook for everyone at a party",
+          "Clean up everything afterwards"
+        ],
+        [
+          "Be able to breathe underwater",
+          "Be able to turn invisible"
+        ],
+        [
+          "Win a quiz show with your friends",
+          "Win a talent show on your own"
+        ],
+        [
+          "Relive your best holiday",
+          "Get a surprise holiday somewhere new"
+        ],
+        [
+          "Be able to sleep anywhere",
+          "Wake up refreshed after four hours"
+        ]
+      ]
+    },
+    "Hard": {
+      "never": [
+        "Never have I ever taken a screenshot and sent it to the wrong person.",
+        "Never have I ever blamed a sibling for something I did.",
+        "Never have I ever used a fake birthday to get free dessert.",
+        "Never have I ever bought a gift for someone and kept it for myself.",
+        "Never have I ever forgotten a friend’s name while introducing them.",
+        "Never have I ever walked into a glass door.",
+        "Never have I ever sent a message to the group chat that was meant for one person.",
+        "Never have I ever checked my reflection in a window and seen someone looking back.",
+        "Never have I ever watched a movie just because my crush liked it.",
+        "Never have I ever kept a surprise party secret until the last minute and then spoiled it.",
+        "Never have I ever accidentally liked a post from years ago.",
+        "Never have I ever been caught dancing when I thought I was alone."
+      ],
+      "likely": [
+        "Who would become famous for a completely accidental meme?",
+        "Who would laugh at the worst possible moment?",
+        "Who would accidentally send a screenshot to the person in it?",
+        "Who would start a dance floor at a wedding they crashed?",
+        "Who would run a marathon just to win a bet?",
+        "Who would open a café and give friends everything for free?",
+        "Who would talk their way backstage at a concert?",
+        "Who would rescue the group when everyone misses the last train?",
+        "Who would be the first to cry at a friend’s wedding?",
+        "Who would turn karaoke into a stadium concert?",
+        "Who would befriend a celebrity without recognising them?",
+        "Who would plan a surprise party and spoil it in the group chat?",
+        "Who would pull an all-nighter to help a friend?"
+      ],
+      "rather": [
+        [
+          "Only speak in rhymes",
+          "Sing the last word of every sentence"
+        ],
+        [
+          "Give up music for a month",
+          "Give up movies for a year"
+        ],
+        [
+          "Spend a week without your phone",
+          "Spend a month without headphones"
+        ],
+        [
+          "Always wear wet socks",
+          "Always have a pebble in your shoe"
+        ],
+        [
+          "Give up pani puri forever",
+          "Give up pizza forever"
+        ],
+        [
+          "Be famous for a silly meme",
+          "Be anonymous for a brilliant invention"
+        ],
+        [
+          "Wear a superhero cape every day",
+          "Wear a crown to every meal"
+        ],
+        [
+          "Have a rewind button for conversations",
+          "Have subtitles for every conversation"
+        ],
+        [
+          "Lose all your photos",
+          "Lose all your messages"
+        ],
+        [
+          "Fight one giant mosquito",
+          "Fight a hundred tiny pigeons"
+        ],
+        [
+          "Eat only sweet food for a day",
+          "Eat only spicy food for a day"
+        ],
+        [
+          "Have a robot that does your chores",
+          "Have a fridge that restocks itself"
+        ],
+        [
+          "Know how every film ends",
+          "Forget every film so you can watch it again"
+        ]
+      ]
+    }
+  },
+  "Spicy": {
+    "Easy": {
+      "never": [
+        "Never have I ever had a crush on a fictional character.",
+        "Never have I ever saved a song because it reminded me of someone.",
+        "Never have I ever taken a quiz to check our compatibility.",
+        "Never have I ever pictured my own movie-style meet-cute.",
+        "Never have I ever had a celebrity poster on my wall.",
+        "Never have I ever picked an outfit to impress someone.",
+        "Never have I ever noticed someone’s smile before their name.",
+        "Never have I ever looked forward to a good morning text.",
+        "Never have I ever imagined a slow dance with a crush.",
+        "Never have I ever had a favourite romantic movie I kept secret."
+      ],
+      "likely": [
+        "Who would plan a picnic for a first date?",
+        "Who would fall for someone’s laugh?",
+        "Who would make a playlist for a crush?",
+        "Who would write a love letter by hand?",
+        "Who would recognise a rom-com from one line?",
+        "Who would choose a date spot for its desserts?",
+        "Who would remember their anniversary down to the minute?",
+        "Who would bring flowers for no special reason?",
+        "Who would learn a crush’s favourite song?",
+        "Who would suggest a stargazing date?"
+      ],
+      "rather": [
+        [
+          "A picnic in the park",
+          "A midnight café date"
+        ],
+        [
+          "Get a handwritten note",
+          "Get a custom playlist"
+        ],
+        [
+          "Date a singer",
+          "Date a chef"
+        ],
+        [
+          "A slow dance",
+          "A sunset walk"
+        ],
+        [
+          "Meet at a wedding",
+          "Meet on a train"
+        ],
+        [
+          "Pick the date venue",
+          "Be surprised"
+        ],
+        [
+          "A funny compliment",
+          "A heartfelt compliment"
+        ],
+        [
+          "Cook together",
+          "Go out for dinner"
+        ],
+        [
+          "A morning coffee date",
+          "An evening ice cream date"
+        ],
+        [
+          "A shared hobby",
+          "A shared sense of humour"
+        ]
+      ]
+    },
+    "Medium": {
+      "never": [
+        "Never have I ever deleted a flirty message and regretted it.",
+        "Never have I ever dressed up just in case I ran into someone.",
+        "Never have I ever asked a friend to decode a crush’s text.",
+        "Never have I ever developed a crush on a friend.",
+        "Never have I ever had butterflies after a voice note.",
+        "Never have I ever practised asking someone out.",
+        "Never have I ever posted a story hoping one person would see it.",
+        "Never have I ever gone on a date without realising it was a date.",
+        "Never have I ever pretended to like a band for a crush.",
+        "Never have I ever overthought a single heart emoji."
+      ],
+      "likely": [
+        "Who would accidentally flirt while ordering food?",
+        "Who would send a flirty message then throw their phone away?",
+        "Who would fall for a rival?",
+        "Who would take a friend to a date for moral support?",
+        "Who would start a conversation with a terrible pickup line?",
+        "Who would ask their crush out first?",
+        "Who would turn an awkward date into a comedy set?",
+        "Who would fall in love on a group trip?",
+        "Who would keep a crush secret for a year?",
+        "Who would write poetry under a fake name?"
+      ],
+      "rather": [
+        [
+          "Ask out your crush",
+          "Wait for them to make the first move"
+        ],
+        [
+          "Have your friends plan your date",
+          "Let your date plan it blind"
+        ],
+        [
+          "Date your opposite",
+          "Date someone just like you"
+        ],
+        [
+          "Confess by voice note",
+          "Confess in person"
+        ],
+        [
+          "Have an awkward first date",
+          "Have a brilliant date with no second one"
+        ],
+        [
+          "Get a mystery love letter",
+          "Send one"
+        ],
+        [
+          "A public serenade",
+          "A very personal poem"
+        ],
+        [
+          "Fall for a neighbour",
+          "Fall for a travel buddy"
+        ],
+        [
+          "Have matching outfits",
+          "Have matching nicknames"
+        ],
+        [
+          "Go to karaoke on a first date",
+          "Learn a dance together"
+        ]
+      ]
+    },
+    "Hard": {
+      "never": [
+        "Never have I ever turned down someone I secretly liked.",
+        "Never have I ever felt jealous of a friend’s date.",
+        "Never have I ever stayed in touch with a crush hoping they would change their mind.",
+        "Never have I ever had feelings for two people at once.",
+        "Never have I ever imagined getting back together with an ex.",
+        "Never have I ever used a joke to hide real feelings.",
+        "Never have I ever wanted to say I love you but held back.",
+        "Never have I ever asked someone for a second chance.",
+        "Never have I ever cancelled a date because I was scared of getting hurt.",
+        "Never have I ever pretended not to care after being rejected."
+      ],
+      "likely": [
+        "Who would admit their feelings at the airport?",
+        "Who would fly to another city for a second date?",
+        "Who would turn a holiday romance into a long-distance relationship?",
+        "Who would choose friendship over a crush?",
+        "Who would give an ex another chance?",
+        "Who would confess a long-standing crush at a reunion?",
+        "Who would move countries for love?",
+        "Who would say I love you first?",
+        "Who would write a song about a breakup?",
+        "Who would call off a dream date over one deal-breaker?"
+      ],
+      "rather": [
+        [
+          "Risk a friendship for romance",
+          "Keep your feelings private"
+        ],
+        [
+          "Know why your last date ended",
+          "Know when you’ll fall in love again"
+        ],
+        [
+          "Find love just before moving away",
+          "Stay single in your favourite city"
+        ],
+        [
+          "Give an old flame another chance",
+          "Start fresh with a stranger"
+        ],
+        [
+          "Tell a crush exactly how you feel",
+          "Hear exactly what they think of you"
+        ],
+        [
+          "Have instant chemistry but clashing goals",
+          "Have shared goals but slow chemistry"
+        ],
+        [
+          "Leave a dream job for love",
+          "Do long distance for three years"
+        ],
+        [
+          "Meet the right person too early",
+          "Meet them ten years later"
+        ],
+        [
+          "Be loved more than you love",
+          "Love more than you’re loved"
+        ],
+        [
+          "Have everyone know about your crush",
+          "Have only your crush know"
+        ]
+      ]
+    }
+  },
+  "Deep": {
+    "Easy": {
+      "never": [
+        "Never have I ever kept a ticket from a special day.",
+        "Never have I ever written a note to my future self.",
+        "Never have I ever felt at home in a new city.",
+        "Never have I ever cried at a happy ending.",
+        "Never have I ever started a gratitude journal.",
+        "Never have I ever saved a kind message for a rainy day.",
+        "Never have I ever remembered a teacher’s advice years later.",
+        "Never have I ever gone for a walk just to think.",
+        "Never have I ever made a new friend through a shared interest.",
+        "Never have I ever felt proud of a small achievement."
+      ],
+      "likely": [
+        "Who would remember a tiny detail about your day?",
+        "Who would keep a friendship going across time zones?",
+        "Who would stay to help after a party?",
+        "Who would save an old birthday card?",
+        "Who would notice when someone needs a quiet moment?",
+        "Who would make a new person feel included?",
+        "Who would give the most thoughtful gift?",
+        "Who would keep a family tradition alive?",
+        "Who would bring everyone together for a reunion?",
+        "Who would start a gratitude journal?"
+      ],
+      "rather": [
+        [
+          "Relive a happy day",
+          "Preview a happy day ahead"
+        ],
+        [
+          "A year by the sea",
+          "A year in the hills"
+        ],
+        [
+          "A room full of books",
+          "A garden full of flowers"
+        ],
+        [
+          "One perfect photo",
+          "One perfect recording"
+        ],
+        [
+          "Share a sunrise",
+          "Enjoy a sunset alone"
+        ],
+        [
+          "Learn about your family history",
+          "Record your own life story"
+        ],
+        [
+          "An extra hour each morning",
+          "A free afternoon every week"
+        ],
+        [
+          "Teach a skill",
+          "Learn a new language"
+        ],
+        [
+          "Have a favourite place forever",
+          "Discover a new place every year"
+        ],
+        [
+          "Write a journal",
+          "Make a photo album"
+        ]
+      ]
+    },
+    "Medium": {
+      "never": [
+        "Never have I ever rethought a dream because of someone’s advice.",
+        "Never have I ever felt lonely in a crowded room.",
+        "Never have I ever apologised years after an argument.",
+        "Never have I ever lost touch with someone I still think about.",
+        "Never have I ever tried to sound confident when I felt nervous.",
+        "Never have I ever found it easier to help than to ask for help.",
+        "Never have I ever changed a habit because of a friend.",
+        "Never have I ever been surprised by who showed up for me.",
+        "Never have I ever taken a break from social media for peace of mind.",
+        "Never have I ever kept quiet to avoid disappointing someone."
+      ],
+      "likely": [
+        "Who would change careers to pursue a passion?",
+        "Who would call a friend after years of silence?",
+        "Who would put a hard truth into gentle words?",
+        "Who would organise a fundraiser for a neighbour?",
+        "Who would stand up for a stranger?",
+        "Who would make peace after a falling out?",
+        "Who would write a book about a life lesson?",
+        "Who would trade a big promotion for more free time?",
+        "Who would build a new life far from home?",
+        "Who would admit a mistake in front of everyone?"
+      ],
+      "rather": [
+        [
+          "A career you love far away",
+          "A steady job close to friends"
+        ],
+        [
+          "Start again in a new city",
+          "Rebuild an old friendship"
+        ],
+        [
+          "A long honest conversation",
+          "A quiet day of shared company"
+        ],
+        [
+          "Have more courage",
+          "Have more patience"
+        ],
+        [
+          "Forgive without an apology",
+          "Apologise without being forgiven"
+        ],
+        [
+          "Follow a mentor’s advice",
+          "Trust your gut alone"
+        ],
+        [
+          "Ask for help sooner",
+          "Offer help more often"
+        ],
+        [
+          "Change how people see you",
+          "Change how you see yourself"
+        ],
+        [
+          "Revisit a missed chance",
+          "Get a brand-new chance"
+        ],
+        [
+          "Be celebrated by many",
+          "Be understood by a few"
+        ]
+      ]
+    },
+    "Hard": {
+      "never": [
+        "Never have I ever wanted a fresh start without telling anyone.",
+        "Never have I ever given up a dream to meet someone’s expectations.",
+        "Never have I ever outgrown a friendship I thought would last forever.",
+        "Never have I ever felt guilty about a choice that was right for me.",
+        "Never have I ever avoided an apology because I was ashamed.",
+        "Never have I ever realised I was wrong about something I believed for years.",
+        "Never have I ever hidden a failure from people close to me.",
+        "Never have I ever chosen my own peace over someone’s approval.",
+        "Never have I ever feared succeeding as much as failing.",
+        "Never have I ever wished I had been kinder to my younger self."
+      ],
+      "likely": [
+        "Who would leave a secure job to start from scratch?",
+        "Who would challenge a family expectation?",
+        "Who would choose a quiet life over fame?",
+        "Who would speak up even if it costs a friendship?",
+        "Who would forgive someone who never apologised?",
+        "Who would admit they have changed their mind about a core belief?",
+        "Who would confront their biggest fear this year?",
+        "Who would offer someone a second chance after a big mistake?",
+        "Who would walk away from a lifelong ambition that no longer fits?",
+        "Who would share a difficult lesson to help someone else?"
+      ],
+      "rather": [
+        [
+          "Undo your biggest mistake",
+          "Keep everything it taught you"
+        ],
+        [
+          "Know your future",
+          "Understand every decision in your past"
+        ],
+        [
+          "Be remembered for kindness",
+          "Be remembered for courage"
+        ],
+        [
+          "Keep a painful memory",
+          "Lose the good memories linked to it"
+        ],
+        [
+          "Protect a friendship with silence",
+          "Risk it with honesty"
+        ],
+        [
+          "Achieve a dream alone",
+          "Help a friend achieve theirs"
+        ],
+        [
+          "Hear an uncomfortable truth today",
+          "Stay uncertain for a year"
+        ],
+        [
+          "Lose the approval of your heroes",
+          "Give up a belief they disagree with"
+        ],
+        [
+          "Change one thing in the world anonymously",
+          "Change your own life publicly"
+        ],
+        [
+          "Spend ten minutes with your younger self",
+          "Spend ten minutes with your older self"
+        ]
+      ]
+    }
+  }
+}

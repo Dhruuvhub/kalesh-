@@ -1,0 +1,426 @@
+{
+  "minPlayers": 7,
+  "maxPlayers": 12,
+  "prompts": {
+    "Fun": {
+      "Easy": {
+        "truth": [
+          "If all {count} of you had a wedding dance performance tonight, who would stand in front and why?",
+          "Which snack would disappear first at a party for this lot?"
+        ],
+        "dare": {
+          "either": [
+            "Announce this group of {count} as a cricket team walking onto the pitch. Give the crowd a chant."
+          ],
+          "together": [
+            "Pick a corner of the room for the imaginary VIP section. Explain its ridiculous entry rule."
+          ],
+          "call": [
+            "Give this call a stadium-style welcome and invent a sponsor for the event."
+          ]
+        },
+        "never": [
+          "Never have I ever forgotten someone's name five minutes into a party.",
+          "Never have I ever appeared in the background of a stranger's group photo.",
+          "Never have I ever clapped because everyone else started clapping.",
+          "Never have I ever lost my friends at a wedding and found them near the food.",
+          "Never have I ever joined a big group chat and immediately muted it."
+        ],
+        "rather": [
+          [
+            "Get matching jerseys for all {count} of you",
+            "Design a flag for the whole gang"
+          ],
+          [
+            "Book an entire cinema row together",
+            "Take over a karaoke room together"
+          ],
+          [
+            "Be the DJ for this crowd",
+            "Be the judge at its dance battle"
+          ],
+          [
+            "Feed {count} people with one giant dosa",
+            "Order {count} different street snacks to share"
+          ],
+          [
+            "Take one chaotic group selfie",
+            "Set up a photo booth for the night"
+          ]
+        ]
+      },
+      "Medium": {
+        "truth": [
+          "Who could get all {count} of you out of a hotel on time, and what would their strategy be?",
+          "If your group split into two teams for a treasure hunt, what skill would get you picked first?"
+        ],
+        "dare": {
+          "either": [
+            "Invent two rival teams for this crowd. Perform a five-second chant for each, then let the crowd pick a winner."
+          ],
+          "together": [
+            "Turn an ordinary object into a trophy. Give a victory speech thanking three unlikely people in the room."
+          ],
+          "call": [
+            "Play the host of a call with {count} people stuck on mute. Fill ten seconds of silence with increasingly strange announcements."
+          ]
+        },
+        "never": [
+          "Never have I ever followed a crowd out of the wrong exit.",
+          "Never have I ever claimed I was saving seats without knowing how many friends were coming.",
+          "Never have I ever lost track of whose birthday we were celebrating.",
+          "Never have I ever sung a chorus loudly and mumbled every verse.",
+          "Never have I ever joined a queue at a party without knowing what it was for."
+        ],
+        "rather": [
+          [
+            "Coordinate {count} train tickets",
+            "Find a restaurant everyone agrees on"
+          ],
+          [
+            "Be team captain in a game you don't know",
+            "Be the referee while everyone argues"
+          ],
+          [
+            "Sit at the kids' table at a wedding",
+            "Lead a dance with no rehearsal"
+          ],
+          [
+            "Trust a crowd vote for your party outfit",
+            "Trust a random draw from everyone's wardrobe"
+          ],
+          [
+            "Have {others} people call you for directions",
+            "Follow {others} different location pins"
+          ]
+        ]
+      },
+      "Hard": {
+        "truth": [
+          "Which totally useless talent could you show off to beat everyone here in a contest?",
+          "If the group put you on trial for a silly habit, what evidence would your friends bring?"
+        ],
+        "dare": {
+          "either": [
+            "Ask three volunteers for a noun each, or pick your own. Deliver a 20-second election speech promising this crowd all three things."
+          ],
+          "together": [
+            "Run a mock auction for the least valuable thing in the room. Invent two famous previous owners and a scandal."
+          ],
+          "call": [
+            "Recreate the chaos of {count} people trying to unmute for a surprise party. Play at least four voices."
+          ]
+        },
+        "never": [
+          "Never have I ever started a chant that absolutely nobody joined.",
+          "Never have I ever yelled the wrong name across a packed hall.",
+          "Never have I ever shown up in costume when everyone else had abandoned the theme.",
+          "Never have I ever celebrated a win before realising I was cheering for the wrong team.",
+          "Never have I ever walked confidently onto a stage that wasn't meant for me."
+        ],
+        "rather": [
+          [
+            "Do stand-up for {others} friends with no script",
+            "Perform a magic trick everyone knows the secret to"
+          ],
+          [
+            "Lead a flash mob that starts a minute late",
+            "Be the only dancer who starts on time"
+          ],
+          [
+            "Carry {count} ice cream cones through a crowd",
+            "Get {count} people to look at the camera at once"
+          ],
+          [
+            "Defend your worst playlist to the whole party",
+            "Dance through the crowd's least favourite song"
+          ],
+          [
+            "Explain a board game to {others} impatient friends",
+            "Learn it from {others} people explaining at once"
+          ]
+        ]
+      }
+    },
+    "Spicy": {
+      "Easy": {
+        "truth": [
+          "What's one way someone could catch your attention at a crowded party?",
+          "Which song would make you cross a packed dance floor to say hello to someone?"
+        ],
+        "dare": {
+          "either": [
+            "Give this audience a masterclass in three completely impractical ways to get a crush's attention."
+          ],
+          "together": [
+            "Point to the most romantic spot in the room and sell it to the crowd as a five-star date venue."
+          ],
+          "call": [
+            "Give a shy fictional caller a pep talk before they say hello to a crush on a call with {count} people."
+          ]
+        },
+        "never": [
+          "Never have I ever looked for one particular face in a huge group photo.",
+          "Never have I ever dressed up for a party because I heard one person might come.",
+          "Never have I ever had friends loudly cheer when I spoke to a crush.",
+          "Never have I ever picked a seat at a long table for a very specific reason.",
+          "Never have I ever practised a casual hello before walking into a party."
+        ],
+        "rather": [
+          [
+            "Get a smile from across a crowded room",
+            "Get a funny note passed down a long table"
+          ],
+          [
+            "Meet a crush at a friend's wedding",
+            "Meet one on a group holiday"
+          ],
+          [
+            "Have the whole gang pick your entrance song",
+            "Have them pick your signature dance move"
+          ],
+          [
+            "Stand out with a dramatic outfit",
+            "Get noticed for making the whole table laugh"
+          ],
+          [
+            "Be a wingmate for the night",
+            "Have {others} enthusiastic wingmates"
+          ]
+        ]
+      },
+      "Medium": {
+        "truth": [
+          "If the group were guessing your type, what clue would make it far too easy?",
+          "What's the boldest thing you'd do to get a minute alone with a crush at a party?"
+        ],
+        "dare": {
+          "either": [
+            "Let the crowd pick a profession. Deliver a pickup line in character and a second one as that person's boss."
+          ],
+          "together": [
+            "Make a dramatic entrance to an imaginary singles mixer. Introduce yourself using only snack metaphors."
+          ],
+          "call": [
+            "Host a call-in romance show. Answer two fictional callers who both have a crush on the DJ."
+          ]
+        },
+        "never": [
+          "Never have I ever told a whole table a story hoping one person would laugh.",
+          "Never have I ever avoided a crush at a party because my friends were watching.",
+          "Never have I ever invented an errand to leave a crowd with someone.",
+          "Never have I ever spotted a couple's chemistry before they introduced themselves.",
+          "Never have I ever chosen a karaoke song as a message to someone in the audience."
+        ],
+        "rather": [
+          [
+            "Have the whole table see you blush",
+            "Have your crush catch your friends giving you a thumbs-up"
+          ],
+          [
+            "Get a date invitation over the party microphone",
+            "Get one in a group photo caption"
+          ],
+          [
+            "Arrive at a wedding with a mystery date",
+            "Leave with a new crush while {others} friends watch"
+          ],
+          [
+            "Let the crowd choose your opening line",
+            "Have your friends sing backup while you introduce yourself"
+          ],
+          [
+            "Explain your ideal date to everyone here",
+            "Let them guess it in three questions"
+          ]
+        ]
+      },
+      "Hard": {
+        "truth": [
+          "Which of your own dating double standards would this crowd call you out on?",
+          "What's a romantic gesture you'd love in private but hate in front of this crowd?"
+        ],
+        "dare": {
+          "either": [
+            "Give an acceptance speech for “Most Dramatic Almost-Relationship”. Thank three fictional people and reveal why it lasted one day."
+          ],
+          "together": [
+            "Turn the room into a film premiere. Act out a red-carpet interview where your fictional ex is the reporter."
+          ],
+          "call": [
+            "Perform a fake unmuted confession to a crush, then the host's attempt to rescue the call. Play both parts."
+          ]
+        },
+        "never": [
+          "Never have I ever let friends think I was over someone until a party proved otherwise.",
+          "Never have I ever left a party early because of who walked in.",
+          "Never have I ever been caught looking at a crush in the background of someone else's video.",
+          "Never have I ever flirted more boldly because I thought I would never see the crowd again.",
+          "Never have I ever gone to a reunion mainly to see if a spark was still there."
+        ],
+        "rather": [
+          [
+            "Have a crush dedicate a painfully cheesy song to you in public",
+            "Have them forget your name in private"
+          ],
+          [
+            "Give a wedding toast with a fictional ex in the front row",
+            "Catch the bouquet next to your current crush"
+          ],
+          [
+            "Explain a date that lasted ten minutes to {others} friends",
+            "Explain one that lasted all weekend"
+          ],
+          [
+            "Share your most embarrassing first line with the crowd",
+            "Let them invent a worse one and perform it"
+          ],
+          [
+            "Be the last to learn everyone knew about your crush",
+            "Be the only one who missed that someone liked you"
+          ]
+        ]
+      }
+    },
+    "Deep": {
+      "Easy": {
+        "truth": [
+          "What would make you feel welcome walking into a room of {count} strangers?",
+          "Which little moment from a big celebration do you remember better than the main event?"
+        ],
+        "dare": {
+          "either": [
+            "Give a toast to the people who make a big gathering feel like home. Mention one thing they do."
+          ],
+          "together": [
+            "Point out one detail in this room you'd want to remember about tonight and tell everyone why."
+          ],
+          "call": [
+            "Give this call a time-capsule title and describe a sound you'd save from it."
+          ]
+        },
+        "never": [
+          "Never have I ever felt instantly welcome because someone saved me a seat.",
+          "Never have I ever made a new friend while helping clean up after a party.",
+          "Never have I ever been moved by a crowd singing together.",
+          "Never have I ever kept a group photo even though my eyes were closed.",
+          "Never have I ever felt proud watching a friend perform in front of a crowd."
+        ],
+        "rather": [
+          [
+            "Host a long dinner for all {count} of you",
+            "Take the whole group on a sunrise walk"
+          ],
+          [
+            "Make a wall of everyone's favourite memories",
+            "Make a playlist with one song from each person"
+          ],
+          [
+            "Be the first person to greet each guest",
+            "Be the last to wave everyone off"
+          ],
+          [
+            "Reunite here in five years",
+            "Return to the place where you grew up with this group"
+          ],
+          [
+            "Receive a group video on your birthday",
+            "Receive {others} tiny handwritten notes"
+          ]
+        ]
+      },
+      "Medium": {
+        "truth": [
+          "When do you find it easiest to be yourself in a large group?",
+          "Who tends to go unnoticed at big gatherings, and what would you do to include them?"
+        ],
+        "dare": {
+          "either": [
+            "Teach this group a one-sentence invitation that makes it easy for a shy guest to join in. Then demonstrate it."
+          ],
+          "together": [
+            "Choose a place for a quiet corner at this gathering. Tell everyone one thing that would make it welcoming."
+          ],
+          "call": [
+            "Imagine someone has joined this call late. Take twenty seconds to catch them up and make them feel welcome."
+          ]
+        },
+        "never": [
+          "Never have I ever felt lonely at a packed celebration.",
+          "Never have I ever made a point of introducing two people so neither would be alone.",
+          "Never have I ever taken a quiet break from a party I was enjoying.",
+          "Never have I ever stayed behind to help a host who looked overwhelmed.",
+          "Never have I ever found the courage to speak because one person in the crowd nodded."
+        ],
+        "rather": [
+          [
+            "Tell one story to all {others} listeners",
+            "Hear one small story from each of them"
+          ],
+          [
+            "Spend the evening with someone new",
+            "Reconnect with someone you drifted from"
+          ],
+          [
+            "Be known for bringing people together",
+            "Be known for noticing who needs a break"
+          ],
+          [
+            "Share your goal with the whole group",
+            "Start a quiet support circle with two friends"
+          ],
+          [
+            "Have a room full of people remember your name",
+            "Have one stranger remember exactly what you said"
+          ]
+        ]
+      },
+      "Hard": {
+        "truth": [
+          "What part of yourself do you tend to hide in a big group, and why?",
+          "When would you be willing to be the only dissenting voice in a room of {count}?"
+        ],
+        "dare": {
+          "either": [
+            "Say one thing you wish more people understood about belonging. Give this crowd a concrete way to practise it."
+          ],
+          "together": [
+            "Imagine a guest just got talked over. Show the room how you'd give them the floor without putting them on the spot."
+          ],
+          "call": [
+            "Give a closing message for an imaginary last reunion call. Include one regret and one hope without naming anyone."
+          ]
+        },
+        "never": [
+          "Never have I ever laughed along with a crowd and wished I had defended someone.",
+          "Never have I ever felt pressure to be the entertaining one when I needed support.",
+          "Never have I ever skipped a gathering because I worried nobody would notice me there.",
+          "Never have I ever changed an opinion after hearing the quietest person in the room.",
+          "Never have I ever realised too late that a group tradition was excluding someone."
+        ],
+        "rather": [
+          [
+            "Challenge an unfair joke in front of the group",
+            "Talk to the person who made it afterwards"
+          ],
+          [
+            "Admit a mistake to everyone at once",
+            "Speak individually to each person affected"
+          ],
+          [
+            "Be remembered by a crowd for one big gesture",
+            "Be remembered by one person for showing up every week"
+          ],
+          [
+            "Give an honest speech to {others} friends",
+            "Answer one honest question from each of them"
+          ],
+          [
+            "Find out how people describe you when you leave",
+            "Learn whose day you changed without realising it"
+          ]
+        ]
+      }
+    }
+  }
+}

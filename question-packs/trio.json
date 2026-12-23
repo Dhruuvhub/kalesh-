@@ -1,0 +1,426 @@
+{
+  "minPlayers": 3,
+  "maxPlayers": 3,
+  "prompts": {
+    "Fun": {
+      "Easy": {
+        "truth": [
+          "If the three of you opened a café, who would cook, take orders and eat the stock?",
+          "Which two of you would accidentally show up in matching outfits?"
+        ],
+        "dare": {
+          "either": [
+            "Give your trio a band name and introduce all three members on absurd instruments."
+          ],
+          "together": [
+            "Arrange three objects into a tiny portrait of your trio. Explain who's who."
+          ],
+          "call": [
+            "Give each of you a different notification sound and perform all three."
+          ]
+        },
+        "never": [
+          "Never have I ever been the last of three friends to learn the plan.",
+          "Never have I ever sat in the middle seat on a trip with two friends.",
+          "Never have I ever shared one dessert with two other people.",
+          "Never have I ever taken a trio selfie where only two people fit.",
+          "Never have I ever sent the same meme to two friends separately."
+        ],
+        "rather": [
+          [
+            "Be the navigator on a trip for three",
+            "Be the trio's DJ"
+          ],
+          [
+            "Share a giant pizza three ways",
+            "Each order a mystery dish and swap"
+          ],
+          [
+            "Be the middle person in every trio photo",
+            "Always be the one holding the camera"
+          ],
+          [
+            "Have three matching hats",
+            "Have three shirts that make one sentence"
+          ],
+          [
+            "Start a café with these two",
+            "Start a tiny travelling circus together"
+          ]
+        ]
+      },
+      "Medium": {
+        "truth": [
+          "If you and the asker were on a quiz show, what subject would you call the third player for?",
+          "What two-person prank would the third player see through immediately?"
+        ],
+        "dare": {
+          "either": [
+            "Give the other two players rival superhero names and invent the pettiest reason they fell out."
+          ],
+          "together": [
+            "Mime making three very different cups of chai. Let the other two guess which is theirs."
+          ],
+          "call": [
+            "Act out a three-way call where you're the only one with good signal. Play every part."
+          ]
+        },
+        "never": [
+          "Never have I ever said yes to a plan because the other two already agreed.",
+          "Never have I ever made different plans with two friends for the same evening.",
+          "Never have I ever acted as a translator for two friends who use different slang.",
+          "Never have I ever laughed at an inside joke before the third person explained it to me.",
+          "Never have I ever pretended to be the tie-breaker when I had no opinion."
+        ],
+        "rather": [
+          [
+            "Break every tie for the other two",
+            "Have them settle all your tiny decisions"
+          ],
+          [
+            "Spend a trip squeezed between these two",
+            "Spend it navigating while both give directions"
+          ],
+          [
+            "Sing the solo while the other two beatbox",
+            "Beatbox while they sing different songs"
+          ],
+          [
+            "Let one friend pick your outfit and one pick your hair",
+            "Style both of them in five minutes"
+          ],
+          [
+            "Always be outvoted on movies",
+            "Win every movie vote and get blamed for the ending"
+          ]
+        ]
+      },
+      "Hard": {
+        "truth": [
+          "If the other two were detectives, which clue would give away your most ridiculous habit?",
+          "Which of the other two could talk you into a terrible business idea, and what would it be?"
+        ],
+        "dare": {
+          "either": [
+            "Get one random word from each friend. Give a wedding speech for those two words without laughing."
+          ],
+          "together": [
+            "Stage a silent argument between three objects over who gets the window seat. Give each a distinct personality."
+          ],
+          "call": [
+            "Host a radio debate between the other two about whether soup is a drink. Deliver both opening arguments yourself."
+          ]
+        },
+        "never": [
+          "Never have I ever tried to keep two surprise plans from the same friend and spoiled both.",
+          "Never have I ever confidently led two people in the wrong direction.",
+          "Never have I ever told a story about one friend while they were standing behind me with another.",
+          "Never have I ever blamed a typo on autocorrect when two friends called me out.",
+          "Never have I ever got caught sending a screenshot back to one of the two people in it."
+        ],
+        "rather": [
+          [
+            "Be a magician whose two assistants know none of the tricks",
+            "Be an assistant to two rival magicians"
+          ],
+          [
+            "Do a three-person dance where only you know the steps",
+            "Learn a dance from two teachers doing different steps"
+          ],
+          [
+            "Let the other two pick your talent show act",
+            "Pick theirs and perform it first"
+          ],
+          [
+            "Defend your worst food combination to two judges",
+            "Judge two mystery dishes they invent"
+          ],
+          [
+            "Be the only one who knows the escape room code",
+            "Be the only one allowed to touch the lock"
+          ]
+        ]
+      }
+    },
+    "Spicy": {
+      "Easy": {
+        "truth": [
+          "If the other two planned a date for you, what one rule would you give them?",
+          "Which of your two friends would write the better opening line for a dating profile?"
+        ],
+        "dare": {
+          "either": [
+            "Give the other two one sweet and one ridiculously cheesy way to say hello to a crush. Let them vote."
+          ],
+          "together": [
+            "Pick two nearby objects. Set them up on a blind date and introduce them."
+          ],
+          "call": [
+            "Say “I saved you a seat” in three different rom-com voices."
+          ]
+        },
+        "never": [
+          "Never have I ever asked two friends to check the same text before sending it.",
+          "Never have I ever been the third wheel and enjoyed the food.",
+          "Never have I ever helped a friend find a reason to talk to their crush.",
+          "Never have I ever sent a crush update to a tiny group chat.",
+          "Never have I ever guessed that two friends liked each other before they said so."
+        ],
+        "rather": [
+          [
+            "Have one friend pick your date spot and one pick dessert",
+            "Have both surprise you with a date outfit"
+          ],
+          [
+            "Get flirting advice from two close friends",
+            "Give both friends flirting advice"
+          ],
+          [
+            "Play matchmaker for two fictional rivals",
+            "Be the charming third wheel in a rom-com"
+          ],
+          [
+            "Let the other two pick a song for your first date",
+            "Let them name the movie about it"
+          ],
+          [
+            "Receive three tiny compliments",
+            "Receive one dramatic compliment in three languages"
+          ]
+        ]
+      },
+      "Medium": {
+        "truth": [
+          "Which of the other two would notice first if you had a crush, and what would give you away?",
+          "If these two wrote your dating bio, what embarrassing but true detail would they include?"
+        ],
+        "dare": {
+          "either": [
+            "Let each friend supply one emoji. Turn both into a flirty opening line for an imaginary date."
+          ],
+          "together": [
+            "Turn two objects into rival admirers and give each a ten-second pitch to win your heart."
+          ],
+          "call": [
+            "Perform a first-date voice note, then play the two wildly different replies your friends would send you."
+          ]
+        },
+        "never": [
+          "Never have I ever sent a crush's reply to two friends and got opposite advice.",
+          "Never have I ever tried to leave two friends alone without making it obvious.",
+          "Never have I ever asked a friend to invite my crush so it looked casual.",
+          "Never have I ever gone on a date with a friend waiting nearby for updates.",
+          "Never have I ever caught feelings while helping a friend play matchmaker."
+        ],
+        "rather": [
+          [
+            "Get two brutally honest reviews of your flirting",
+            "Review both friends' fictional pickup lines"
+          ],
+          [
+            "Have two friends write your opening message",
+            "Have them choose which reply gets a second date"
+          ],
+          [
+            "Be the first of three friends to confess a crush",
+            "Be the last to realise someone likes you"
+          ],
+          [
+            "Sit between two exes in a sitcom",
+            "Sit between two terrible matchmakers on a flight"
+          ],
+          [
+            "Go on a date planned by your most romantic friend",
+            "Go on one planned by your most chaotic friend"
+          ]
+        ]
+      },
+      "Hard": {
+        "truth": [
+          "Would you tell a friend if you both liked the same person? What would you say first?",
+          "If your two friends disagreed about a red flag in your relationship, what would you trust yourself to decide?"
+        ],
+        "dare": {
+          "either": [
+            "Get a place from one friend and a plot twist from the other. Improvise the last scene of a love triangle between three fictional characters."
+          ],
+          "together": [
+            "Use three objects to stage a proposal, a rejection and a surprise happy ending."
+          ],
+          "call": [
+            "Pitch a dating show where the other two are the judges. Demonstrate your own spectacularly bad audition."
+          ]
+        },
+        "never": [
+          "Never have I ever kept a crush quiet because a friend liked the same person.",
+          "Never have I ever ignored two friends' advice and regretted the date.",
+          "Never have I ever told two different versions of how a date went.",
+          "Never have I ever realised I was more excited to see my date's friend.",
+          "Never have I ever been someone's excuse to leave a date early."
+        ],
+        "rather": [
+          [
+            "Tell a friend you like the same person",
+            "Hear it from that friend first"
+          ],
+          [
+            "Let two friends ask your fictional date one hard question each",
+            "Let your date ask them one question about you"
+          ],
+          [
+            "Risk a friendship by admitting feelings",
+            "Wait until a friend asks you directly"
+          ],
+          [
+            "Explain a bad date to two sceptical friends",
+            "Explain a surprise second date to them"
+          ],
+          [
+            "Find out both friends predicted your breakup",
+            "Find out both secretly planned your reunion"
+          ]
+        ]
+      }
+    },
+    "Deep": {
+      "Easy": {
+        "truth": [
+          "What does each of the other two bring to a good day out?",
+          "What tiny tradition would you like the three of you to start?"
+        ],
+        "dare": {
+          "either": [
+            "Give each friend a different award for a small kindness."
+          ],
+          "together": [
+            "Choose three objects for a time capsule for your trio. Explain one choice."
+          ],
+          "call": [
+            "Describe a perfect Sunday for three as a ten-second radio advert."
+          ]
+        },
+        "never": [
+          "Never have I ever kept a photo because all three of us looked happy.",
+          "Never have I ever been introduced to a close friend by another friend.",
+          "Never have I ever felt relieved when a third person joined a quiet conversation.",
+          "Never have I ever learned two different things from two friends on the same day.",
+          "Never have I ever had a tiny tradition that only three of us understood."
+        ],
+        "rather": [
+          [
+            "Keep a shared photo album for three",
+            "Keep a shared playlist that grows every month"
+          ],
+          [
+            "Take these two back to your childhood street",
+            "Visit both their childhood streets"
+          ],
+          [
+            "Have one long breakfast with both friends",
+            "Have two separate evening walks"
+          ],
+          [
+            "Make a three-person bucket list",
+            "Each surprise the others with a day out"
+          ],
+          [
+            "Receive one letter written together",
+            "Get two postcards from different places"
+          ]
+        ]
+      },
+      "Medium": {
+        "truth": [
+          "When you're the quiet one in a trio, how can the others bring you in?",
+          "If the other two disagreed about something important, what would make you step in?"
+        ],
+        "dare": {
+          "either": [
+            "Tell each friend one strength you'd borrow for a difficult week."
+          ],
+          "together": [
+            "Choose three spots in the room for past, present and future. Say one hope for the trio at each."
+          ],
+          "call": [
+            "Give a short toast to the three of you a year from now. Mention something you hope hasn't changed."
+          ]
+        },
+        "never": [
+          "Never have I ever worried that two friends were closer to each other than to me.",
+          "Never have I ever helped two friends talk after a misunderstanding.",
+          "Never have I ever switched seats so someone wouldn't feel left out.",
+          "Never have I ever tried to plan two separate catch-ups because a trio felt different.",
+          "Never have I ever been surprised by which of two friends understood me better."
+        ],
+        "rather": [
+          [
+            "Ask both friends for advice at once",
+            "Talk to each separately and compare"
+          ],
+          [
+            "Speak up when a third friend gets interrupted",
+            "Check in with them quietly afterwards"
+          ],
+          [
+            "Be the planner for a trio that rarely meets",
+            "Be the one who keeps in touch between visits"
+          ],
+          [
+            "Have two friends describe how you've changed",
+            "Tell them how they've changed you"
+          ],
+          [
+            "Give up your favourite plan to include a friend",
+            "Reschedule until all three are free"
+          ]
+        ]
+      },
+      "Hard": {
+        "truth": [
+          "How would you tell two close friends you felt left out without blaming them?",
+          "What's a boundary you'd keep even if both friends disagreed with it?"
+        ],
+        "dare": {
+          "either": [
+            "Practise a kind way to tell two friends you can't keep being the messenger between them."
+          ],
+          "together": [
+            "Use three objects to show what a balanced friendship looks like to you. Explain one way it can shift."
+          ],
+          "call": [
+            "Leave an imaginary voice note to two old friends you've drifted from. Say what you miss and what you hope for."
+          ]
+        },
+        "never": [
+          "Never have I ever stayed neutral between two friends when I knew one was wrong.",
+          "Never have I ever worried a trio would fall apart if I stopped making plans.",
+          "Never have I ever said I was fine with being outvoted when it actually hurt.",
+          "Never have I ever asked a friend to speak for me because I was scared of the third person's reaction.",
+          "Never have I ever felt guilty for growing closer to one friend than another."
+        ],
+        "rather": [
+          [
+            "Tell both friends you felt excluded",
+            "Ask one privately how the plan came together"
+          ],
+          [
+            "Speak up when two friends are wrong",
+            "First ask why they see it differently"
+          ],
+          [
+            "Have a hard talk together",
+            "Have two quieter conversations separately"
+          ],
+          [
+            "Restore one lost friendship",
+            "Keep two current friendships from drifting"
+          ],
+          [
+            "Be the first to admit a trio has changed",
+            "Be the first to suggest trying again"
+          ]
+        ]
+      }
+    }
+  }
+}

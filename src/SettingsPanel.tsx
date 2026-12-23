@@ -12,6 +12,7 @@ import {
   type Action,
 } from './shared'
 import { ModePicker } from './Choices'
+import { AdvancedSetup } from './Advanced'
 import './truth.css'
 
 export function SettingsPanel({
@@ -40,6 +41,15 @@ export function SettingsPanel({
   return (
     <>
       <div className="pack panel">
+        {!cardGame(room.game) && (
+          <AdvancedSetup
+            key={String(config.genre) + String(config.advanced)}
+            room={room}
+            send={send}
+            disabled={disabled}
+            choose={(advanced) => update({ advanced })}
+          />
+        )}
         {room.game === truth && (
           <div className="where">
             <h3>How are you playing?</h3>

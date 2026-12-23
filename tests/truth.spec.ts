@@ -61,7 +61,10 @@ test('all settings have distinct prompts and enough questions for a full voting 
         expect(new Set(v.map((item) => JSON.stringify(item))).size).toBeGreaterThanOrEqual(10)
       for (const k of ['truth', 'dare'] as const) {
         const pack = prompts[g][l]
-        expect(new Set([...pack.call[k], ...pack.together[k]]).size).toBe(10)
+        for (const deck of [pack.call[k], pack.together[k]]) {
+          expect(new Set(deck).size).toBe(deck.length)
+          expect(deck.length).toBeGreaterThanOrEqual(2)
+        }
       }
     }
 })

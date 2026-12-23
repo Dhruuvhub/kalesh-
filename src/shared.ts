@@ -163,6 +163,12 @@ export interface Lobby {
   game: number | null
   mode?: Mode
   settings?: Settings
+  personal?: {
+    preferences?: Preferences
+    requests: string[]
+    confirmed: boolean
+    waiting: number
+  }
   cards?: CardView
   gridSize?: number
   grid?: GridState
@@ -199,13 +205,28 @@ export type Genre = (typeof genres)[number]
 export type Level = (typeof levels)[number]
 export type Place = 'together' | 'call'
 export type Kind = 'truth' | 'dare'
-export type Settings = { genre: Genre; level: Level; place?: Place }
+export type Settings = { genre: Genre; level: Level; place?: Place; advanced?: boolean }
+export type Preferences = {
+  gender: 'man' | 'woman' | 'other' | 'skip'
+  relationship: 'single' | 'here' | 'away' | 'private'
+  partner?: string
+  comfort: 'friendly' | 'open' | 'partner'
+  adult: boolean
+}
+export const friendly: Preferences = {
+  gender: 'skip',
+  relationship: 'private',
+  comfort: 'friendly',
+  adult: false,
+}
+export const groupName = (n: number) => (n <= 2 ? 'Duo' : n === 3 ? 'Trio' : n <= 6 ? 'Crew' : 'Party')
+export const privateSetup = (s?: Settings) => !!s?.advanced && s.genre === 'Spicy'
 export const defaults: Settings = { genre: 'Fun', level: 'Easy' }
 export const spinMs = 3200
 export const promptLimit = 200
 export interface TurnView {
   id: string
-  phase: 'ready' | 'spinning' | 'choose' | 'ask' | 'prompt' | 'done'
+  phase: 'ready' | 'spinning' | 'choose' | 'ask' | 'review' | 'prompt' | 'done'
   players: Nominee[]
   selected?: string
   asker?: string
@@ -259,6 +280,11 @@ export interface RoundView {
   highlights?: Highlight[]
 }
 export type Action =
+  | 'approvePrompt'
+  | 'rejectPrompt'
+  | 'preferences'
+  | 'declinePair'
+  | 'optOut'
   | 'appealWord'
   | 'claimWord'
   | 'challengeWord'

@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "admin": "node admin/server.mjs",
+    "test:admin": "node --test admin/*.test.mjs",
     "dev": "npm run build && wrangler dev --local --port 8787",
     "build": "tsc --noEmit && tsc -p worker && vite build",
     "test": "playwright test",

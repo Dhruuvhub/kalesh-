@@ -15,6 +15,7 @@ import {
 } from './shared'
 import './rounds.css'
 import { SettingsPanel } from './SettingsPanel'
+import { ComfortControl } from './Advanced'
 import { ChoiceReveal, Choices, modeLabel, privacyNotice } from './Choices'
 
 type Controls = { room: Lobby; disabled: boolean; send: (action: Action, value?: unknown) => void }
@@ -47,7 +48,12 @@ export function Setup({ room, disabled, send }: Controls) {
       {host ? (
         <button
           className="primary"
-          disabled={disabled || online < min || (room.game === truth && !room.settings?.place)}
+          disabled={
+            disabled ||
+            !!room.personal?.waiting ||
+            online < min ||
+            (room.game === truth && !room.settings?.place)
+          }
           onClick={() => send('start', rounds)}
         >
           Start game <ArrowRight size={18} />
@@ -241,12 +247,14 @@ export function Game({ room, disabled, send, confirmEnd }: Controls & { confirmE
       <div className="split roundHead">
         <h2>{game.name}</h2>
         <small className="desktop">
+          {room.settings?.advanced && 'Advanced · '}
           {room.settings?.genre} · {room.settings?.level}
         </small>
         <span className="label">
           {recap ? 'Game recap' : 'Round ' + round.number + ' / ' + round.rounds}
         </span>
       </div>
+      <ComfortControl room={room} send={send} disabled={disabled} />
       <div className="panel stage" key={round.id}>
         {recap ? (
           <div className="summary">

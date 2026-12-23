@@ -1,94 +1,10 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, Check, Eye, EyeOff, Lock, Send, Timer } from 'lucide-react'
-import {
-  cardLimit,
-  defaults,
-  games,
-  hotSeat,
-  type Action,
-  type CardView,
-  type Lobby,
-  type Settings,
-} from './shared'
+import { cardLimit, defaults, games, hotSeat, type Action, type CardView, type Lobby } from './shared'
+import ideas from './card-ideas.json'
 import './cards.css'
 
 type Controls = { room: Lobby; disabled: boolean; send: (action: Action, value?: unknown) => void }
-const ideas = {
-  Fun: {
-    Easy: ['A tiny habit nobody knows about…', 'What’s your most unusual snack combination?'],
-    Medium: [
-      'A time I pretended to know what I was doing…',
-      'What’s the funniest excuse you’ve given a friend?',
-    ],
-    Hard: [
-      'My most embarrassing attempt to impress someone…',
-      'Which moment would you erase from a highlight reel of your life?',
-    ],
-  },
-  Spicy: {
-    Easy: ['My most unexpected crush…', 'What small gesture instantly gets your attention?'],
-    Medium: ['A time I completely missed a hint…', 'What’s the most awkward way you’ve tried to flirt?'],
-    Hard: [
-      'One dating mistake I’d handle differently now…',
-      'What’s something you were too nervous to tell a crush?',
-    ],
-  },
-  Deep: {
-    Easy: ['Something small that made my week…', 'What makes a place feel like home?'],
-    Medium: [
-      'One thing I wish friends understood about me…',
-      'When did a friend surprise you by showing up?',
-    ],
-    Hard: [
-      'An expectation I’m ready to let go of…',
-      'What’s a difficult lesson that changed your mind?',
-    ],
-  },
-} satisfies Record<Settings['genre'], Record<Settings['level'], [string, string]>>
-const moreIdeas: typeof ideas = {
-  Fun: {
-    Easy: ['A snack I’ll never share…', 'What would your pet say about you?'],
-    Medium: ['A made-up excuse I still use…', 'What skill did you pretend to have for too long?'],
-    Hard: ['I still cringe when I remember…', 'What’s a joke you took seriously for way too long?'],
-  },
-  Spicy: {
-    Easy: ['My oddly specific green flag…', 'What song would be on your date playlist?'],
-    Medium: [
-      'Something I did just to get noticed…',
-      'What was your funniest misunderstanding with a crush?',
-    ],
-    Hard: ['A time I hid my feelings…', 'What would you tell someone you never got closure with?'],
-  },
-  Deep: {
-    Easy: ['A small kindness I’ll always remember…', 'What’s one memory you’d like to relive?'],
-    Medium: ['One habit I’m proud I changed…', 'What’s a belief you’ve recently reconsidered?'],
-    Hard: [
-      'Something I’m trying to forgive myself for…',
-      'What expectation would you like to let go of?',
-    ],
-  },
-}
-const thirdIdeas: typeof ideas = {
-  Fun: {
-    Easy: ['A ridiculous nickname I gave something I own…', 'What would you name a boat?'],
-    Medium: ['Something I misunderstood for years…', 'What ridiculous purchase do you secretly love?'],
-    Hard: [
-      'A lie that got much bigger than I meant it to…',
-      'What’s the worst first impression you’ve made?',
-    ],
-  },
-  Spicy: {
-    Easy: ['My favourite cheesy line…', 'What’s an underrated date idea?'],
-    Medium: ['A time I tried way too hard to look cool…', 'What’s your giveaway when you like someone?'],
-    Hard: ['The bravest thing I’ve done for love…', 'What’s a relationship habit you want to change?'],
-  },
-  Deep: {
-    Easy: ['One place where I feel entirely myself…', 'What little routine brings you peace?'],
-    Medium: ['A choice I’d quietly make again…', 'What’s a goal you don’t talk about much?'],
-    Hard: ['A truth I’m finally ready to admit…', 'What lesson did you have to learn twice?'],
-  },
-}
-
 function Clock({ round }: { round: CardView }) {
   const [seconds, setSeconds] = useState(() => Math.ceil((round.deadline - round.now) / 1000))
   useEffect(() => {
@@ -111,9 +27,9 @@ function Compose({ room, disabled, send }: Controls) {
   const round = room.cards!
   const chair = round.chair
   const { genre, level } = room.settings ?? defaults
-  const hints = [ideas, moreIdeas, thirdIdeas]
+  const hints = ideas[genre][level][chair ? 'hotSeat' : 'confessions']
   const [idea, setIdea] = useState(round.number - 1)
-  const hint = hints[idea % hints.length][genre][level][chair ? 1 : 0]
+  const hint = hints[idea % hints.length]
   const label = chair ? 'Your question' : 'Your confession'
   const count = Array.from(draft).length
   return (

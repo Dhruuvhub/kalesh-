@@ -14,10 +14,10 @@ import {
 } from '../src/shared'
 import { packs } from './choices'
 import { custom } from './custom'
+import { advancedBallot } from './advanced'
+import type { Member } from './matching'
 
-interface Seat extends Nominee {
-  connection: string | null
-}
+type Seat = Member
 export interface Match {
   game: Playable
   options?: Options
@@ -44,8 +44,11 @@ export function begin(
   bag: string[],
   history: Match['history'] = [],
 ): Match {
-  const pack = packs[settings.genre][settings.level]
-  const extra = custom.filter((q) => q.genre === settings.genre && q.level === settings.level)
+  const advanced = settings.advanced ? advancedBallot(game, settings, seats) : undefined
+  const pack = packs[advanced?.genre ?? settings.genre][settings.level]
+  const extra = advanced
+    ? []
+    : custom.filter((q) => q.genre === settings.genre && q.level === settings.level)
   const pairs = new Map(pack.rather.map((pair) => [pair.join(' or ') + '?', pair] as const))
   const deck = game === rather ? [...pairs.keys()] : [...(game === never ? pack.never : pack.likely)]
   for (const q of extra) {
@@ -57,10 +60,30 @@ export function begin(
     if ((q.game === 'never' && game === never) || (q.game === 'likely' && game === mostLikely))
       deck.push(q.text)
   }
-  if (!bag.length || bag.some((q) => !deck.includes(q))) bag.splice(0, bag.length, ...new Set(deck))
-  const choices = bag.filter((q) => !history.some((h) => h.prompt === q))
+  const group: string[] = []
+  if (advanced) {
+    if (game === rather)
+      for (const pair of advanced.pairs) {
+        const q = pair.join(' or ') + '?'
+        pairs.set(q, pair)
+        group.push(q)
+      }
+    else group.push(...advanced.texts)
+  }
+  const unused = (q: string) => !history.some((h) => h.prompt === q)
+  // Rebuild the group choices for each round. The room bag handles standard fallbacks.
+  let choices: string[] = []
+  if (advanced) {
+    const pattern = (q: string) => q.replace(/\b\d{1,2}\b/g, '#')
+    choices = group.filter((q) => !history.some((h) => pattern(h.prompt) === pattern(q)))
+  }
+  if (!choices.length) {
+    if (!bag.some(unused) || bag.some((q) => !deck.includes(q)))
+      bag.splice(0, bag.length, ...new Set(deck))
+    choices = bag.filter(unused)
+  }
   const prompt = choices[Math.floor(Math.random() * choices.length)]
-  bag.splice(bag.indexOf(prompt), 1)
+  if (bag.includes(prompt)) bag.splice(bag.indexOf(prompt), 1)
   const nominees = seats
     .filter((s) => s.connection)
     .map(({ id, name, avatar }) => ({ id, name, avatar }))

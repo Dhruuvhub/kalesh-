@@ -1,0 +1,116 @@
+{
+  "Fun": {
+    "Easy": {
+      "confessions": [
+        "A tiny habit nobody knows about…",
+        "A snack I’ll never share…",
+        "A ridiculous nickname I gave something I own…"
+      ],
+      "hotSeat": [
+        "What’s your most unusual snack combination?",
+        "What would your pet say about you?",
+        "What would you name a boat?"
+      ]
+    },
+    "Medium": {
+      "confessions": [
+        "A time I pretended to know what I was doing…",
+        "A made-up excuse I still use…",
+        "Something I misunderstood for years…"
+      ],
+      "hotSeat": [
+        "What’s the funniest excuse you’ve given a friend?",
+        "What skill did you pretend to have for too long?",
+        "What ridiculous purchase do you secretly love?"
+      ]
+    },
+    "Hard": {
+      "confessions": [
+        "My most embarrassing attempt to impress someone…",
+        "I still cringe when I remember…",
+        "A lie that got much bigger than I meant it to…"
+      ],
+      "hotSeat": [
+        "Which moment would you erase from a highlight reel of your life?",
+        "What’s a joke you took seriously for way too long?",
+        "What’s the worst first impression you’ve made?"
+      ]
+    }
+  },
+  "Spicy": {
+    "Easy": {
+      "confessions": [
+        "My most unexpected crush…",
+        "My oddly specific green flag…",
+        "My favourite cheesy line…"
+      ],
+      "hotSeat": [
+        "What small gesture instantly gets your attention?",
+        "What song would be on your date playlist?",
+        "What’s an underrated date idea?"
+      ]
+    },
+    "Medium": {
+      "confessions": [
+        "A time I completely missed a hint…",
+        "Something I did just to get noticed…",
+        "A time I tried way too hard to look cool…"
+      ],
+      "hotSeat": [
+        "What’s the most awkward way you’ve tried to flirt?",
+        "What was your funniest misunderstanding with a crush?",
+        "What’s your giveaway when you like someone?"
+      ]
+    },
+    "Hard": {
+      "confessions": [
+        "One dating mistake I’d handle differently now…",
+        "A time I hid my feelings…",
+        "The bravest thing I’ve done for love…"
+      ],
+      "hotSeat": [
+        "What’s something you were too nervous to tell a crush?",
+        "What would you tell someone you never got closure with?",
+        "What’s a relationship habit you want to change?"
+      ]
+    }
+  },
+  "Deep": {
+    "Easy": {
+      "confessions": [
+        "Something small that made my week…",
+        "A small kindness I’ll always remember…",
+        "One place where I feel entirely myself…"
+      ],
+      "hotSeat": [
+        "What makes a place feel like home?",
+        "What’s one memory you’d like to relive?",
+        "What little routine brings you peace?"
+      ]
+    },
+    "Medium": {
+      "confessions": [
+        "One thing I wish friends understood about me…",
+        "One habit I’m proud I changed…",
+        "A choice I’d quietly make again…"
+      ],
+      "hotSeat": [
+        "When did a friend surprise you by showing up?",
+        "What’s a belief you’ve recently reconsidered?",
+        "What’s a goal you don’t talk about much?"
+      ]
+    },
+    "Hard": {
+      "confessions": [
+        "An expectation I’m ready to let go of…",
+        "Something I’m trying to forgive myself for…",
+        "A truth I’m finally ready to admit…"
+      ],
+      "hotSeat": [
+        "What’s a difficult lesson that changed your mind?",
+        "What expectation would you like to let go of?",
+        "What lesson did you have to learn twice?"
+      ]
+    }
+  }
+}

@@ -1,0 +1,426 @@
+{
+  "minPlayers": 2,
+  "maxPlayers": 2,
+  "prompts": {
+    "Fun": {
+      "Easy": {
+        "truth": [
+          "What food could the asker order for you without asking?",
+          "If the two of you had a secret handshake, what would the last move be?"
+        ],
+        "dare": {
+          "either": [
+            "Introduce the two of you as a detective duo. Give each of you a very silly speciality."
+          ],
+          "together": [
+            "Pick an object between you. Sell it to the asker as a priceless antique."
+          ],
+          "call": [
+            "Perform a pretend voicemail for the asker from your future pet."
+          ]
+        },
+        "never": [
+          "Never have I ever ordered what the other person ordered because I panicked.",
+          "Never have I ever sent someone a meme while sitting next to them.",
+          "Never have I ever waited for the other person to hang up first.",
+          "Never have I ever split a snack and secretly taken the bigger half.",
+          "Never have I ever invented a nickname that only one other person uses."
+        ],
+        "rather": [
+          [
+            "Let your friend pick your next snack",
+            "Split a mystery snack with them"
+          ],
+          [
+            "Share one umbrella in a downpour",
+            "Share one pair of earphones on a long train ride"
+          ],
+          [
+            "Trade laughs with each other",
+            "Trade walking styles"
+          ],
+          [
+            "Have a theme song that plays when you meet",
+            "Get a slow-motion entrance every time you part"
+          ],
+          [
+            "Cook dinner together with one spoon",
+            "Paint each other with one brush"
+          ]
+        ]
+      },
+      "Medium": {
+        "truth": [
+          "What tiny competition with the asker would you take way too seriously?",
+          "What line does the asker say so often you could put it on a T-shirt?"
+        ],
+        "dare": {
+          "either": [
+            "Give live sports commentary on the asker's next ten seconds."
+          ],
+          "together": [
+            "Recreate the asker's usual entrance using only your hands as feet."
+          ],
+          "call": [
+            "Pretend the asker is tech support. Explain why your fridge keeps calling them."
+          ]
+        },
+        "never": [
+          "Never have I ever pretended to understand a joke to keep a conversation going.",
+          "Never have I ever made up a code word to escape a boring conversation.",
+          "Never have I ever restarted a game because my friend was beating me.",
+          "Never have I ever texted “here” while still putting on my shoes.",
+          "Never have I ever watched ahead on a show I promised to watch with someone."
+        ],
+        "rather": [
+          [
+            "Have your friend narrate your morning routine",
+            "Narrate their next shopping trip"
+          ],
+          [
+            "Enter a dance contest together",
+            "Cook a meal using one hand each"
+          ],
+          [
+            "Share a single karaoke mic",
+            "Do a duet from opposite ends of a train"
+          ],
+          [
+            "Navigate together using only a paper map",
+            "Rely on your friend asking strangers for directions"
+          ],
+          [
+            "Swap wardrobes for a week",
+            "Pack each other's bags for a surprise weekend"
+          ]
+        ]
+      },
+      "Hard": {
+        "truth": [
+          "What's the most ridiculous thing you'd trust the asker to get you out of?",
+          "What would the asker have to bribe you with to let them cut your hair?"
+        ],
+        "dare": {
+          "either": [
+            "Play both sides of a dramatic breakup between the two of you over the last momo. End with a plot twist."
+          ],
+          "together": [
+            "Pick a prop each. Use both to act out your first meeting as a silent film."
+          ],
+          "call": [
+            "Make up a four-line rap about the two of you. Rhyme twice."
+          ]
+        },
+        "never": [
+          "Never have I ever blamed a friend for a sound I made.",
+          "Never have I ever let someone win and then lost the rematch for real.",
+          "Never have I ever pretended a call dropped because I ran out of things to say.",
+          "Never have I ever got caught copying the other person's answer when we were both wrong.",
+          "Never have I ever mistaken a stranger for my friend and started telling them a story."
+        ],
+        "rather": [
+          [
+            "Survive a quiz where you must give identical answers",
+            "Survive a quiz where you must disagree every time"
+          ],
+          [
+            "Let the other player write your award speech",
+            "Deliver their speech without reading it first"
+          ],
+          [
+            "Communicate in song lyrics for a day together",
+            "Communicate in animal sounds for an hour together"
+          ],
+          [
+            "Go on a double act talent show with no rehearsal",
+            "Switch roles halfway through a rehearsed act"
+          ],
+          [
+            "Play rival detectives in a mystery movie",
+            "Be mistaken for each other in a spy movie"
+          ]
+        ]
+      }
+    },
+    "Spicy": {
+      "Easy": {
+        "truth": [
+          "What would make a coffee catch-up feel like a date to you?",
+          "What small gesture would get a second look from you on a first date?"
+        ],
+        "dare": {
+          "either": [
+            "Give the asker your best terrible pickup line about a cup of chai."
+          ],
+          "together": [
+            "Turn the nearest chair into the most exclusive table for two in town. Give a tour."
+          ],
+          "call": [
+            "Say “Can you hear me?” three ways, getting flirtier each time."
+          ]
+        },
+        "never": [
+          "Never have I ever wondered if a hangout for two was actually a date.",
+          "Never have I ever added a song to a playlist hoping one person would notice.",
+          "Never have I ever pretended to be cold to borrow someone's hoodie.",
+          "Never have I ever spent longer choosing an emoji than writing the message.",
+          "Never have I ever taken the long way home to keep talking to someone."
+        ],
+        "rather": [
+          [
+            "Share chai on a rainy balcony",
+            "Share ice cream on a midnight walk"
+          ],
+          [
+            "Get a handwritten note",
+            "Get a voice note with a song just for you"
+          ],
+          [
+            "Flirt over a board game",
+            "Flirt while trying to cook together"
+          ],
+          [
+            "Have someone remember your exact order",
+            "Have someone remember your worst joke"
+          ],
+          [
+            "Plan a surprise date for two",
+            "Let your date plan everything"
+          ]
+        ]
+      },
+      "Medium": {
+        "truth": [
+          "What compliment would make you lose your train of thought halfway through a date?",
+          "How would someone know you're flirting with them and not just being polite?"
+        ],
+        "dare": {
+          "either": [
+            "Pitch a date for two on a ₹100 budget. Include a grand romantic gesture."
+          ],
+          "together": [
+            "Use a nearby object as a bouquet and rehearse asking your imaginary crush out."
+          ],
+          "call": [
+            "Give the asker two versions of the same goodnight message, one friendly and one flirty."
+          ]
+        },
+        "never": [
+          "Never have I ever replayed a voice note because I liked someone's voice.",
+          "Never have I ever let someone teach me a game I already knew to spend time together.",
+          "Never have I ever gone on a second date mainly for the food.",
+          "Never have I ever pretended to send a message to the wrong person to start a chat.",
+          "Never have I ever changed my route for a chance encounter with a crush."
+        ],
+        "rather": [
+          [
+            "Tell a crush you like them during a power cut",
+            "Tell them as the lift doors close"
+          ],
+          [
+            "Spend a date trying to make each other blush",
+            "Spend a date trying to make each other laugh"
+          ],
+          [
+            "Receive a bold first text",
+            "Get a quiet confession in person"
+          ],
+          [
+            "Know what your date first noticed about you",
+            "Know what they told their best friend afterwards"
+          ],
+          [
+            "Have a perfect date with no photo",
+            "Have an awkward date with an incredible photo"
+          ]
+        ]
+      },
+      "Hard": {
+        "truth": [
+          "When have you mistaken chemistry for kindness, or the other way around?",
+          "What's a question you'd love to ask someone on a date but usually save for later?"
+        ],
+        "dare": {
+          "either": [
+            "Improvise a confession to a fictional crush. The asker picks a completely unromantic word you must use twice."
+          ],
+          "together": [
+            "Give a rom-com monologue to an empty seat. Halfway through, reveal you're in love with the waiter."
+          ],
+          "call": [
+            "Leave an imaginary voice note asking for a second date, then redo it as a villain."
+          ]
+        },
+        "never": [
+          "Never have I ever typed “I like you” and replaced it with a meme.",
+          "Never have I ever realised halfway through a date that I liked the idea of the person more.",
+          "Never have I ever flirted with someone and panicked when they flirted back.",
+          "Never have I ever kept a tiny souvenir from a date that went nowhere.",
+          "Never have I ever waited for the other person to confess even though I knew how I felt."
+        ],
+        "rather": [
+          [
+            "Make the first move and risk an awkward silence",
+            "Wait and risk missing your chance"
+          ],
+          [
+            "Ask why a first date went quiet",
+            "Admit why you went quiet"
+          ],
+          [
+            "Have your date hear your thoughts for one minute",
+            "Hear theirs for the last minute of the date"
+          ],
+          [
+            "Give a very honest answer to “What are we?”",
+            "Be the first to ask it"
+          ],
+          [
+            "Meet the right person the day before moving",
+            "Meet them on their last day in your city"
+          ]
+        ]
+      }
+    },
+    "Deep": {
+      "Easy": {
+        "truth": [
+          "What's one thing the asker could teach you in an afternoon?",
+          "What makes a quiet moment with someone feel comfortable?"
+        ],
+        "dare": {
+          "either": [
+            "Name one thing you appreciate about the asker and a time you noticed it."
+          ],
+          "together": [
+            "Find something nearby that reminds you of a day you'd like to relive with a friend. Explain why."
+          ],
+          "call": [
+            "Describe a sound that would make the asker feel at home in your neighbourhood."
+          ]
+        },
+        "never": [
+          "Never have I ever saved a friend's message for a bad day.",
+          "Never have I ever felt closer to someone after sitting together in silence.",
+          "Never have I ever remembered a friend's favourite snack years later.",
+          "Never have I ever picked up a habit from someone I admire.",
+          "Never have I ever found it easier to talk on a walk than face to face."
+        ],
+        "rather": [
+          [
+            "Spend a whole day talking to an old friend",
+            "Spend it making a new friend"
+          ],
+          [
+            "Share a childhood photo with a story",
+            "Share a song with a memory"
+          ],
+          [
+            "Revisit the place you first met",
+            "Visit a place you've both dreamed of"
+          ],
+          [
+            "Have one friend who always answers the phone",
+            "Have one who always knows when to call"
+          ],
+          [
+            "Pass a notebook back and forth",
+            "Make a time capsule together"
+          ]
+        ]
+      },
+      "Medium": {
+        "truth": [
+          "What could the asker do to help when you're having a rough day?",
+          "What's one way your first impression of the asker has changed?"
+        ],
+        "dare": {
+          "either": [
+            "Tell the asker about a small kindness you still remember. End with what you wish you'd said at the time."
+          ],
+          "together": [
+            "Pick two objects to represent you a year ago and you now. Tell the asker what changed."
+          ],
+          "call": [
+            "Give the asker a 15-second voice message they'd want to replay before a big day."
+          ]
+        },
+        "never": [
+          "Never have I ever found it easier to apologise in a message than in person.",
+          "Never have I ever wished a friend had asked me twice if I was okay.",
+          "Never have I ever missed an old friendship without wanting it back.",
+          "Never have I ever kept a promise that the other person forgot about.",
+          "Never have I ever felt proud of a friend before they felt proud of themselves."
+        ],
+        "rather": [
+          [
+            "Be given advice immediately",
+            "Have someone sit and listen first"
+          ],
+          [
+            "Swap one childhood memory with each other",
+            "See one ordinary day in each other's future"
+          ],
+          [
+            "Know how a friend remembers your first meeting",
+            "Know when they first trusted you"
+          ],
+          [
+            "Get an honest answer to one old question",
+            "Have a chance to explain one old choice"
+          ],
+          [
+            "Keep a weekly call for ten years",
+            "Take a trip together once a year for ten years"
+          ]
+        ]
+      },
+      "Hard": {
+        "truth": [
+          "What do you find hardest to ask a close friend for?",
+          "What's one thing you wish people understood about how you handle conflict?"
+        ],
+        "dare": {
+          "either": [
+            "Finish these sentences for the asker. “I find it hard to say…” and “It helps when…”"
+          ],
+          "together": [
+            "Place an object between you to stand for a boundary you value. Explain it in one sentence."
+          ],
+          "call": [
+            "Say a thank-you you'd give someone you lost touch with. Leave out their name."
+          ]
+        },
+        "never": [
+          "Never have I ever pulled away from a friend because I was afraid of needing them too much.",
+          "Never have I ever accepted an apology before I felt ready.",
+          "Never have I ever wanted to repair a friendship but waited for the other person to reach out.",
+          "Never have I ever felt lonely next to someone I cared about.",
+          "Never have I ever changed my mind after a hard conversation and never told the other person."
+        ],
+        "rather": [
+          [
+            "Have a difficult conversation today",
+            "Take a week to find the words"
+          ],
+          [
+            "Know the impact of one thing you said",
+            "Understand why a friend said something that hurt"
+          ],
+          [
+            "Rebuild a friendship slowly",
+            "Have one final conversation and move on"
+          ],
+          [
+            "Ask a friend for a favour you can't repay",
+            "Tell them you can't return a favour"
+          ],
+          [
+            "Be remembered exactly as you were when you met",
+            "Be seen only as the person you are today"
+          ]
+        ]
+      }
+    }
+  }
+}

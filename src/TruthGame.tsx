@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react'
+import { ComfortControl } from './Advanced'
 import { Shuffle, RotateCcw, Check, ArrowRight, SkipForward, Send, Sparkles } from 'lucide-react'
 import { spinMs, promptLimit, type TurnView, type Lobby, type Action } from './shared'
 
@@ -93,7 +94,17 @@ function Bottle({ turn }: { turn: TurnView }) {
   )
 }
 
-function AskerPanel({ turn, send, disabled }: { turn: TurnView; send: SendAction; disabled: boolean }) {
+function AskerPanel({
+  turn,
+  send,
+  disabled,
+  advanced,
+}: {
+  turn: TurnView
+  send: SendAction
+  disabled: boolean
+  advanced?: boolean
+}) {
   const [draft, setDraft] = useState('')
   const [custom, setCustom] = useState(!turn.suggestion)
   const question = turn.kind === 'truth'
@@ -145,9 +156,13 @@ function AskerPanel({ turn, send, disabled }: { turn: TurnView; send: SendAction
       </div>
       <button className="primary" disabled={disabled || (!preview && !draft.trim())}>
         <Send size={17} />
-        Send {noun}
+        {advanced && !preview ? 'Send for approval' : 'Send ' + noun}
       </button>
-      <p>Only you can see this until you send it.</p>
+      <p>
+        {advanced && !preview
+          ? 'Keep it respectful. The player reviews your text privately before sharing.'
+          : 'Only you can see this until you send it.'}
+      </p>
     </form>
   )
 }
@@ -173,7 +188,8 @@ export function TruthGame({
   const online = room.players.filter((p) => p.online)
   const away = [asker, player].find((p) => p && !online.some((s) => s.id === p.id))
   const last = t.phase === 'done' && t.number === t.rounds
-  const playing = t.phase === 'choose' || t.phase === 'ask' || t.phase === 'prompt'
+  const playing =
+    t.phase === 'choose' || t.phase === 'ask' || t.phase === 'prompt' || t.phase === 'review'
   const actionName = t.kind === 'truth' ? 'question' : 'dare'
   return (
     <section className="game turn">
@@ -193,6 +209,7 @@ export function TruthGame({
         </div>
         <div className="turnInfo">
           <div className="turnSettings">
+            {settings.advanced && 'Advanced · '}
             {settings.genre} · {settings.level} ·{' '}
             {settings.place === 'call' ? 'On a call' : 'Sitting together'}
           </div>
@@ -243,6 +260,18 @@ export function TruthGame({
                     </p>
                   </>
                 )}
+                {t.phase === 'review' &&
+                  (mine ? (
+                    <>
+                      <b className="label">Private preview</b>
+                      <h2 className="turnPrompt">{t.prompt}</h2>
+                      <p>Only you can share this custom {actionName} with the group.</p>
+                    </>
+                  ) : (
+                    <p>
+                      {player?.name} is reviewing the {actionName} privately.
+                    </p>
+                  ))}
                 {t.phase === 'prompt' && (
                   <>
                     <b className="label">{t.kind}</b>
@@ -283,10 +312,26 @@ export function TruthGame({
               <p>Waiting for the host…</p>
             ))}
           {asking && t.phase === 'ask' && (
-            <AskerPanel key={t.id} turn={t} send={send} disabled={disabled} />
+            <AskerPanel
+              key={t.id}
+              turn={t}
+              send={send}
+              disabled={disabled || !!away}
+              advanced={settings.advanced}
+            />
           )}
           {mine && playing && (
             <div className="turnActions">
+              {t.phase === 'review' && (
+                <div className="row">
+                  <button className="primary" disabled={disabled} onClick={() => send('approvePrompt')}>
+                    Share with group
+                  </button>
+                  <button disabled={disabled} onClick={() => send('rejectPrompt')}>
+                    Ask for another
+                  </button>
+                </div>
+              )}
               {t.phase === 'choose' && (
                 <div className="row">
                   <button
@@ -318,6 +363,7 @@ export function TruthGame({
           )}
         </div>
       </div>
+      <ComfortControl room={room} send={send} disabled={disabled} />
       {host && (
         <button
           className="flat endgame"

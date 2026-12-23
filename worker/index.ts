@@ -16,12 +16,15 @@ import {
   genres,
   levels,
   defaults,
+  privateSetup,
+  type Preferences,
   type Settings,
   roundOptions,
   type Mode,
   type Lobby,
 } from '../src/shared'
 import { begin, vote, reconcile, roundView, type Match } from './rounds'
+import { personalView, setPreferences, decline, withdraw } from './matching'
 import { beginGrid, placeLetter, reconcileGrid, reviewAction, settleReviews } from './grid'
 
 import {
@@ -41,6 +44,7 @@ interface Env {
   ENTRY_LIMIT: RateLimit
 }
 interface Seat {
+  preferences?: Preferences
   id: string
   name: string
   avatar: number
@@ -160,6 +164,7 @@ export class Room extends DurableObject<Env> {
         ? (room.mode ?? (room.game === rather ? 'classic' : 'anonymous'))
         : undefined,
       settings: room.settings ?? defaults,
+      personal: privateSetup(room.settings) ? personalView(room.seats, me) : undefined,
       turn: room.turn && turnView(room.turn, me),
       round: room.match && roundView(room.match, me),
       interrupted: room.interrupted,
@@ -182,6 +187,15 @@ export class Room extends DurableObject<Env> {
       for (const ws of this.sockets()) ws.close(4002, 'Room closed')
       return
     }
+    if (!privateSetup(room.settings) && room.bags) {
+      for (const key of Object.keys(room.bags))
+        if (key.startsWith('advanced:') && /(single|couple)$/.test(key)) delete room.bags[key]
+    }
+    for (const seat of room.seats) {
+      if (!privateSetup(room.settings)) delete seat.preferences
+      else if (seat.preferences?.partner && !room.seats.some((p) => p.id === seat.preferences?.partner))
+        withdraw(room.seats, seat)
+    }
     const online = room.seats.find((s) => s.connection)
     const host = room.seats.find((s) => s.id === room.host)
     if (!host || (online && host.away && host.away + hostGrace <= Date.now()))
@@ -194,7 +208,7 @@ export class Room extends DurableObject<Env> {
       if (room.seats.length < 2) {
         room.turn = undefined
         room.interrupted = true
-      } else reconcileTurn(room.turn, room.seats, Date.now())
+      } else reconcileTurn(room.turn, room.seats, Date.now(), room.settings)
     }
     if (room.cards) settleCards(room.cards, this.queue, room.seats, Date.now())
     if (room.grid && !reconcileGrid(room.grid, room.seats)) {
@@ -353,6 +367,8 @@ export class Room extends DurableObject<Env> {
       action === 'suggest' ||
       action === 'sendPrompt' ||
       action === 'choose' ||
+      action === 'approvePrompt' ||
+      action === 'rejectPrompt' ||
       action === 'finish' ||
       action === 'pass'
     ) {
@@ -362,7 +378,30 @@ export class Room extends DurableObject<Env> {
       )
         return fail('That round is over.', 409)
     }
-    if (reviewing) {
+    if (
+      action === 'start' &&
+      privateSetup(room.settings) &&
+      room.seats.some((p) => p.connection && !p.preferences)
+    )
+      return fail('Everyone must choose preferences or play friendly first.', 409)
+    if (action === 'preferences' || action === 'declinePair' || action === 'optOut') {
+      if (!privateSetup(room.settings) || !me.connection) return fail('Private setup is closed.', 409)
+      if (action === 'optOut') {
+        withdraw(room.seats, me)
+        if (turn && (turn.asker === me.id || turn.selected === me.id)) {
+          turn.suggestion = undefined
+          if (turn.phase === 'prompt' || turn.phase === 'review')
+            playerAction(turn, 'pass', undefined, now)
+        }
+      } else {
+        if (turn || match) return fail('You can switch to friendly during play.', 409)
+        const problem =
+          action === 'preferences'
+            ? setPreferences(room.seats, me, value)
+            : decline(room.seats, me, value)
+        if (problem) return fail(problem, 400)
+      }
+    } else if (reviewing) {
       if (!grid) return fail('No active word board.', 409)
       const online = room.seats.filter((s) => s.connection).map((s) => s.id)
       const problem = reviewAction(grid, me.id, action, value, online, now)
@@ -378,16 +417,28 @@ export class Room extends DurableObject<Env> {
       if (!cards) return fail('No active card round.', 409)
       const problem = cardCommand(cards, this.queue, me.id, me.id === room.host, action, value, now)
       if (problem) return fail(problem, 409)
-    } else if (turn && (action === 'choose' || action === 'finish' || action === 'pass')) {
+    } else if (
+      turn &&
+      (action === 'choose' ||
+        action === 'finish' ||
+        action === 'pass' ||
+        action === 'approvePrompt' ||
+        action === 'rejectPrompt')
+    ) {
       if (me.id !== turn.selected) return fail('Only the selected player can do that.', 403)
       const problem = playerAction(turn, action, value, now)
       if (problem) return fail(problem, 409)
     } else if (turn && (action === 'suggest' || action === 'sendPrompt')) {
       if (me.id !== turn.asker) return fail('Only the asker can do that.', 403)
+      if (
+        room.settings?.advanced &&
+        (!me.connection || !room.seats.some((p) => p.id === turn.selected && p.connection))
+      )
+        return fail('Wait for both players to reconnect.', 409)
       const problem =
         action === 'suggest'
-          ? suggest(turn, room.settings ?? defaults, (room.bags ??= {}))
-          : sendPrompt(turn, value)
+          ? suggest(turn, room.settings ?? defaults, (room.bags ??= {}), room.seats)
+          : sendPrompt(turn, value, room.settings?.advanced)
       if (problem) return fail(problem, 409)
     } else if (action === 'leave') {
       room.seats = room.seats.filter((s) => s !== me)
@@ -451,14 +502,15 @@ export class Room extends DurableObject<Env> {
         (playable(room.game) || room.game === truth || cardGame(room.game))
       ) {
         if (!value || typeof value !== 'object') return fail('Check your settings.')
-        const { genre, level, place } = value as Settings
+        const { genre, level, place, advanced } = value as Settings
         if (
           !genres.includes(genre) ||
+          (advanced !== undefined && (typeof advanced !== 'boolean' || cardGame(room.game))) ||
           !levels.includes(level) ||
           (place !== undefined && (room.game !== truth || !['call', 'together'].includes(place)))
         )
           return fail('Invalid game settings.')
-        room.settings = { genre, level, place }
+        room.settings = { genre, level, place, advanced: advanced || undefined }
         room.seats.forEach((s) => (s.ready = false))
       } else if (room.game === truth && (action === 'start' || action === 'replay')) {
         if (!room.settings?.place) return fail('Choose sitting together or on a call.')
@@ -473,7 +525,7 @@ export class Room extends DurableObject<Env> {
         room.seats.forEach((s) => (s.ready = false))
       } else if (turn && action === 'spin') {
         if (turn.phase !== 'ready') return fail('The bottle spins automatically after each turn.', 409)
-        const error = spin(turn, room.seats, now)
+        const error = spin(turn, room.seats, now, room.settings)
         if (error) return fail(error, 409)
       } else if (
         action === 'next' &&
@@ -503,7 +555,10 @@ export class Room extends DurableObject<Env> {
           settings,
           room.seats,
           rounds,
-          (room.bags[[room.game, settings.genre, settings.level].join(':')] ??= []),
+          (room.bags[
+            [room.game, settings.genre, settings.level].join(':') +
+              (settings.advanced ? ':advanced' : '')
+          ] ??= []),
           action === 'next' ? match?.history : [],
         )
         room.interrupted = false
