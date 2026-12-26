@@ -425,7 +425,57 @@
         "Who would move countries for love?",
         "Who would say I love you first?",
         "Who would write a song about a breakup?",
-        "Who would call off a dream date over one deal-breaker?"
+        "Who would call off a dream date over one deal-breaker?",
+        "Most likely to make out with someone from this group if they get the chance",
+        "Most likely to already have made out with someone here and is hiding it",
+        "Most likely to send a dirty text to the wrong person",
+        "Most likely to have a secret crush on someone in this group right now",
+        "Most likely to sleep with someone just because they’re horny, not because they like them",
+        "Most likely to have touched themselves thinking about someone in this group",
+        "Most likely to have a sex tape (or would make one)",
+        "Most likely to cheat if they got a really good opportunity",
+        "Most likely to have already cheated and never told anyone",
+        "Most likely to give oral on the first date",
+        "Most likely to ask for nudes first",
+        "Most likely to send nudes without being asked",
+        "Most likely to have sex in a public place",
+        "Most likely to have sex in a car",
+        "Most likely to have a one-night stand and then ghost",
+        "Most likely to catch feelings after a one-night stand",
+        "Most likely to still be talking to their ex for “benefits”",
+        "Most likely to have hooked up with more than one person from this friend circle",
+        "Most likely to have a body count higher than they admit",
+        "Most likely to lie about their body count",
+        "Most likely to get turned on during a normal conversation",
+        "Most likely to have a dirty mind 24/7",
+        "Most likely to watch porn the most",
+        "Most likely to have a weird fetish they’re hiding",
+        "Most likely to try something freaky in bed",
+        "Most likely to be dominant in bed",
+        "Most likely to be submissive in bed",
+        "Most likely to moan the loudest",
+        "Most likely to last the longest",
+        "Most likely to finish the fastest",
+        "Most likely to have sex while their parents are home",
+        "Most likely to get caught while doing something dirty",
+        "Most likely to have done it in the bathroom of a party",
+        "Most likely to flirt with someone even when their partner is in the same room",
+        "Most likely to have a secret situationship right now",
+        "Most likely to fall for someone just because the sex was good",
+        "Most likely to keep fucking someone they don’t even like as a person",
+        "Most likely to have used “I was drunk” as an excuse after making out/hooking up",
+        "Most likely to kiss two different people in the same night",
+        "Most likely to have a threesome if offered right now",
+        "Most likely to be down for a friends-with-benefits with someone here",
+        "Most likely to catch feelings in a friends-with-benefits situation",
+        "Most likely to still be in love with someone from the past and hiding it",
+        "Most likely to have cried after sex",
+        "Most likely to have faked an orgasm",
+        "Most likely to talk dirty the best",
+        "Most likely to send the dirtiest voice notes",
+        "Most likely to get hard/turned on at the wrong time",
+        "Most likely to have jerked off in a risky place",
+        "Most likely to have already thought about sleeping with someone in this group tonight"
       ],
       "rather": [
         [
@@ -467,6 +517,126 @@
         [
           "Have everyone know about your crush",
           "Have only your crush know"
+        ],
+        [
+          "Make out with _____ for 5 minutes in front of everyone",
+          "Let _____ sit on your lap for the rest of the game"
+        ],
+        [
+          "Send your last 10 photos to the group",
+          "Let the group read your last 15 chats with anyone"
+        ],
+        [
+          "Have sex with someone you find ugly but amazing in bed",
+          "Have sex with someone extremely hot but terrible in bed"
+        ],
+        [
+          "Get caught having sex by your parents",
+          "Get caught having sex by your entire friend group"
+        ],
+        [
+          "Only be allowed to have sex in public places for 1 year",
+          "Only be allowed to have sex in complete darkness forever"
+        ],
+        [
+          "Give oral to someone from this group right now (choose who)",
+          "Receive oral from someone from this group right now (choose who)"
+        ],
+        [
+          "Have a one-night stand with _____",
+          "Have a 3-month situationship with _____"
+        ],
+        [
+          "Have your ex release your nudes",
+          "Have your current crush find out your real body count"
+        ],
+        [
+          "Last only 30 seconds every time",
+          "Take 45 minutes to finish every time"
+        ],
+        [
+          "Be with someone who never initiates sex",
+          "Be with someone who only wants sex and nothing else"
+        ],
+        [
+          "Have sex while your best friend is in the same room (awake)",
+          "Have sex while your parents are in the next room"
+        ],
+        [
+          "Only be allowed to kiss with tongue for the rest of your life",
+          "Never be allowed to use tongue again"
+        ],
+        [
+          "Let _____ choose your next sexual partner",
+          "Let _____ watch you have sex once"
+        ],
+        [
+          "Have an extremely high body count that everyone knows about",
+          "Have a body count of 1 but people think you’re lying"
+        ],
+        [
+          "Get hard/turned on in public and not be able to hide it",
+          "Moan very loudly every time you get touched"
+        ],
+        [
+          "Only have sex in the morning",
+          "Only have sex after 2 AM"
+        ],
+        [
+          "Sleep with your friend’s ex",
+          "Let your friend sleep with your ex"
+        ],
+        [
+          "Have amazing sex but zero emotional connection forever",
+          "Have a deep emotional connection but average sex forever"
+        ],
+        [
+          "Be recorded during sex without knowing",
+          "Accidentally send the video to your family group chat"
+        ],
+        [
+          "Only be allowed to have sex with people from this group for the next year",
+          "Never be allowed to have sex with anyone from this group ever"
+        ],
+        [
+          "Give a lap dance to _____",
+          "Receive a lap dance from _____"
+        ],
+        [
+          "Have sex once a day with someone you don’t find attractive",
+          "Have sex once a month with someone you’re obsessed with"
+        ],
+        [
+          "Have a partner who’s amazing at oral but bad at everything else",
+          "Have a partner who’s amazing at sex but never gives oral"
+        ],
+        [
+          "Get caught masturbating by _____",
+          "Walk in on _____ masturbating"
+        ],
+        [
+          "Have a threesome with two people from this group",
+          "Never have a threesome in your life"
+        ],
+        [
+          "Only be allowed to dirty talk in your mother tongue",
+          "Only be allowed to stay completely silent during sex"
+        ],
+        [
+          "Have sex in a haunted house",
+          "Have sex in a moving car on a highway"
+        ],
+        [
+          "Have your biggest turn-on become public knowledge",
+          "Have your biggest insecurity become public knowledge"
+        ],
+        [
+          "Date someone who has slept with 3 of your friends",
+          "Date someone who is still in love with their ex"
+        ],
+        [
+          "Only finish from oral",
+          "Never receive oral again"
         ]
       ]
     }

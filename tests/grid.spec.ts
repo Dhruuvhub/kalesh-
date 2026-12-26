@@ -8,7 +8,18 @@ function place(g: GridState, index: number, letter: string) {
 }
 
 test('Level 80 words, crossing, extending, bridging and board-wide repeats', () => {
-  for (const word of ['AT', 'CAT', 'CAR', 'CATS', 'COLOR', 'COLOUR', 'QI', 'AX', 'ZEPHYR', 'PLAYING'])
+  for (const word of [
+    'AT',
+    'CAT',
+    'CAR',
+    'CATS',
+    'COLOR',
+    'COLOUR',
+    'QI',
+    'AX',
+    'ZEPHYR',
+    'PLAYING',
+  ])
     expect(isWord(word), word).toBe(true)
   for (const word of ['A', 'XQZT', 'ABCD', 'CEO', 'USA', 'ETC', 'KG'])
     expect(isWord(word), word).toBe(false)
@@ -87,7 +98,8 @@ test('a leading tile can complete a word, but unrelated tiles and gaps cannot sc
 test('equal-length matches score only one word and prefer a new spelling', () => {
   const g = beginGrid(seats, 8)
   for (const start of [0, 16]) {
-    for (const [i, letter] of [...'CA AX'].entries()) if (letter !== ' ') place(g, start + i, letter)
+    for (const [i, letter] of [...'CA AX'].entries())
+      if (letter !== ' ') place(g, start + i, letter)
     place(g, start + 2, 'T')
     expect(g.last?.scored).toEqual([start === 0 ? 'CAT' : 'TAX'])
   }
@@ -158,7 +170,8 @@ test('two live devices share the board, enforce turns and recover after refresh'
   for (const p of pages)
     p.on('websocket', (socket) =>
       socket.on('framereceived', ({ payload }) => {
-        if (typeof payload === 'string' && payload.startsWith('{')) frames.set(p, JSON.parse(payload))
+        if (typeof payload === 'string' && payload.startsWith('{'))
+          frames.set(p, JSON.parse(payload))
       }),
     )
   await host.goto('/create')
@@ -172,8 +185,8 @@ test('two live devices share the board, enforce turns and recover after refresh'
   await click(guest, 'Join room')
   await host.locator('.gridSizes button').first().click()
   await expect(guest.locator('.gridSizes button').first()).toHaveAttribute('aria-pressed', 'true')
-  await host.locator('.gridSizes button').last().click()
-  await expect(guest.locator('.gridSizes button').last()).toHaveAttribute('aria-pressed', 'true')
+  await host.locator('.gridSizes button').filter({ hasText: '16 × 16' }).click()
+  await expect(guest.locator('.gridSizes [aria-pressed=true]')).toContainText('16 × 16')
   await host.screenshot({ path: info.outputPath('setup.png') })
   await click(host, 'Start game')
   for (const p of pages) await expect(p.locator('.letterTile:empty')).toHaveCount(256)
@@ -186,7 +199,11 @@ test('two live devices share the board, enforce turns and recover after refresh'
         await fetch('/api/rooms/' + location.pathname.split('/').pop() + '/action', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'place', value: { index: 0, letter: 'a', move: 0 }, roundId }),
+          body: JSON.stringify({
+            action: 'place',
+            value: { index: 0, letter: 'a', move: 0 },
+            roundId,
+          }),
         })
       ).status,
     frames.get(second)!.grid!.id,
@@ -234,11 +251,99 @@ test('two live devices share the board, enforce turns and recover after refresh'
     .toBe(true)
   await click(host, 'End game')
   await click(host, 'Return to lobby')
-  await expect(guest.locator('.gameCard')).toHaveCount(7)
+  await expect(guest.locator('.gameCard')).toHaveCount(8)
   await guest.close()
 })
 
-test('a full live board awards the win and a replay starts clean', async ({ page: host, browser }) => {
+test('20×20 supports two-finger zoom, fit and touch placement at T20', async ({
+  page: host,
+  browser,
+}, info) => {
+  const phone = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  })
+  await host.goto('/create')
+  await host.getByLabel('Nickname').fill('Dhruv')
+  await click(host, 'Create room')
+  await host.locator('.gameCard').filter({ hasText: 'Word Grid' }).click()
+  await click(host, 'Pick for the room')
+  await phone.goto(host.url())
+  await phone.getByLabel('Nickname').fill('Mira')
+  await click(phone, 'Join room')
+  await expect(host.locator('.gridSizes [aria-pressed=true]')).toContainText('16 × 16')
+  await host.locator('.gridSizes button').filter({ hasText: '20 × 20' }).click()
+  await expect(phone.locator('.gridSizes [aria-pressed=true]')).toContainText('400 turns')
+  await phone.screenshot({ path: info.outputPath('sizes.png'), fullPage: true })
+  await click(host, 'Start game')
+  for (const p of [phone, host]) await expect(p.locator('.letterTile')).toHaveCount(400)
+  if ((await host.locator('.gridTurn').innerText()).includes('Your turn')) {
+    await host.locator('.letterTile').first().click()
+    await host.locator('#gridLetter').fill('X')
+    await click(host, 'Place letter')
+  }
+  await expect(phone.locator('.letterTile').last()).toBeEnabled()
+  const session = await phone.context().newCDPSession(phone)
+  const view = phone.locator('.gridScroll')
+  const board = phone.locator('.letterBoard')
+  const width = () => board.evaluate((el) => el.getBoundingClientRect().width)
+  const box = (await view.boundingBox())!
+  const x = Math.round(box.x + box.width / 2)
+  const y = Math.round(box.y + box.height / 2)
+  async function pinch(from: number, to: number) {
+    for (let i = 0; i <= 5; i++) {
+      const distance = from + ((to - from) * i) / 5
+      await session.send('Input.dispatchTouchEvent', {
+        type: i === 0 ? 'touchStart' : 'touchMove',
+        touchPoints: [
+          { x: x - distance, y, id: 1 },
+          { x: x + distance, y, id: 2 },
+        ],
+      })
+    }
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  }
+  await expect(phone.getByText('Pinch to zoom')).toHaveCount(0)
+  await expect(phone.getByRole('button', { name: /Zoom in|Zoom out|Fit board/ })).toHaveCount(0)
+  const initial = await width()
+  await pinch(120, 40)
+  await expect.poll(width).toBeLessThan(initial)
+  await expect.poll(width).toBeCloseTo(box.width, 0)
+  await phone.screenshot({ path: info.outputPath('fit.png') })
+  await pinch(45, 100)
+  await expect.poll(width).toBeGreaterThan(box.width * 2)
+  await expect(phone.getByRole('dialog')).toHaveCount(0)
+  expect(await phone.evaluate(() => visualViewport?.scale)).toBe(1)
+  await phone.screenshot({ path: info.outputPath('zoomed.png') })
+  const scrollX = () => view.evaluate((el) => el.scrollLeft)
+  const centered = await scrollX()
+  expect(centered).toBeGreaterThan(0)
+  for (let i = 0; i <= 5; i++) {
+    await session.send('Input.dispatchTouchEvent', {
+      type: i === 0 ? 'touchStart' : 'touchMove',
+      touchPoints: [{ x: x + 60 - i * 24, y }],
+    })
+  }
+  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await expect.poll(scrollX).toBeGreaterThan(centered)
+  await expect(phone.getByRole('dialog')).toHaveCount(0)
+  await pinch(120, 40)
+  await expect.poll(width).toBeCloseTo(box.width, 0)
+  await expect(phone.locator('.letterTile').last()).toBeInViewport({ ratio: 0.99 })
+  await phone.locator('.letterTile').last().tap()
+  await expect(phone.getByRole('dialog')).toHaveAccessibleName('Place at T20')
+  await phone.locator('#gridLetter').fill('Z')
+  await click(phone, 'Place letter')
+  await expect(host.locator('.letterTile').last()).toHaveText('Z')
+  expect(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await phone.close()
+})
+
+test('a full live board awards the win and a replay starts clean', async ({
+  page: host,
+  browser,
+}) => {
   test.setTimeout(60000)
   const guest = await browser.newPage()
   let latest: Lobby | undefined

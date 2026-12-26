@@ -1,15 +1,25 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ArrowRight, BookOpen, Check, Trophy, MousePointerSquareDashed, RotateCcw } from 'lucide-react'
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  Trophy,
+  MousePointerSquareDashed,
+  RotateCcw,
+} from 'lucide-react'
 import {
   claimWord,
   gridSizes,
   defaultGridSize,
   scoreRemoved,
+  wordWindows,
+  type GridClaim,
   type GridState,
   type Lobby,
   type Action,
 } from './shared'
 import { Disagree, GridReviews } from './GridReviews'
+import { BoardViewport } from './BoardViewport'
 import { Modal } from './Modal'
 import './word-grid.css'
 
@@ -105,6 +115,26 @@ export function GridSetup({ room, disabled, send }: Controls) {
 const squareName = (i: number, size: number) =>
   String.fromCharCode(65 + (i % size)) + (Math.floor(i / size) + 1)
 
+function hasCombination(grid: GridState, offer: GridClaim, unavailable: Set<string>) {
+  for (const line of offer.lines) {
+    for (const { word } of wordWindows(grid, line, offer.index)) {
+      if (!unavailable.has(word)) return true
+    }
+  }
+  return false
+}
+
+// A tap sets one end of the word. Keep the opposite end only on the same axis.
+function pickTiles(line: number[], anchor: number, selected: number[], tile: number) {
+  const pivot = line.indexOf(anchor)
+  const end = line.indexOf(tile)
+  const other = selected.filter((i) => line.includes(i) && (i - anchor) * (tile - anchor) < 0)
+  const trim = selected.includes(tile) ? 1 : 0
+  return end < pivot
+    ? [...line.slice(end + trim, pivot + 1), ...other]
+    : [...other, ...line.slice(pivot, end + 1 - trim)]
+}
+
 export function WordGrid({
   grid,
   room,
@@ -116,11 +146,9 @@ export function WordGrid({
   const [letter, setLetter] = useState('')
   const [history, setHistory] = useState(false)
   const [selection, setSelection] = useState<number[]>([])
-  const [placed, setPlaced] = useState<number>()
   const [later, setLater] = useState<string[]>([])
   const actionPanel = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
-  const scroll = useRef<HTMLDivElement>(null)
   const { cells, players, current, size, last, words, moves } = grid
   const host = room.me === room.host
   const player = players[current]
@@ -128,10 +156,6 @@ export function WordGrid({
   const controls = { grid, me, disabled, send }
   const offer = grid.claims?.find((c) => c.by === me)
   const selecting = !!offer && selection.includes(offer.index)
-  const startSelection = () => {
-    if (offer) setSelection([offer.index])
-    setPlaced(undefined)
-  }
   const appealable = words.filter(
     (w) => w.by === me && w.decision === 'removed' && !grid.reviews?.some((r) => r.word === w.word),
   )
@@ -141,15 +165,15 @@ export function WordGrid({
     setHistory(false)
   }
   const proposal = selecting ? claimWord(grid, offer, selection) : undefined
-  const unavailable =
-    proposal &&
-    (words.some((w) => w.word === proposal.word) || grid.reviews?.some((r) => r.word === proposal.word))
+  const used = new Set(words.map((w) => w.word))
+  for (const review of grid.reviews ?? []) used.add(review.word)
+  const unavailable = proposal && used.has(proposal.word)
+  const canAppeal = offer && !selecting && hasCombination(grid, offer, used)
   const voting = !!grid.reviews?.length
   const needsVote = grid.reviews?.find(
     (r) => r.voters.includes(me) && !r.yes.includes(me) && !r.no.includes(me),
   )
   const highlight = needsVote ?? grid.reviews?.[0]
-  const prompt = offer && placed === offer.index && !selecting && !needsVote && !history
   const mine = player?.id === room.me
   const present = players.filter((p) => room.players.some((s) => p.id === s.id))
   const online = present.filter((p) => room.players.some((s) => p.id === s.id && s.online))
@@ -167,19 +191,8 @@ export function WordGrid({
     setIndex(null)
   }, [moves, current])
   useEffect(() => {
-    if (appeal || selecting || needsVote) actionPanel.current?.scrollIntoView({ block: 'nearest' })
-  }, [appeal?.word, selecting, needsVote?.id])
-  useEffect(() => {
-    const viewport = scroll.current
-    if (viewport && last && viewport.scrollWidth > viewport.clientWidth) {
-      const tile = viewport
-        .querySelector(selecting || highlight ? '.marked' : '.latest')
-        ?.getBoundingClientRect()
-      const bounds = viewport.getBoundingClientRect()
-      if (tile && (tile.left < bounds.left || tile.right > bounds.right))
-        viewport.scrollLeft += tile.left - bounds.left - (bounds.width - tile.width) / 2
-    }
-  }, [moves, current, last?.index, selecting, highlight?.id])
+    if (selecting || needsVote) actionPanel.current?.scrollIntoView({ block: 'nearest' })
+  }, [selecting, needsVote?.id])
   const canPlay = mine && !waiting && !disabled && !selecting
   return (
     <section className="wordMatch">
@@ -213,9 +226,9 @@ export function WordGrid({
             )}
           </div>
           <Order players={present} me={room.me} current={player?.id} />
-          <p className="gridUpdate" aria-live="polite">
+          <div className="gridUpdate" aria-live="polite">
             {last && previous ? (
-              <>
+              <span>
                 <b style={{ color: gridColors[players[previous.by].color] }}>
                   {players[previous.by].name}
                 </b>{' '}
@@ -229,85 +242,79 @@ export function WordGrid({
                 ))}
                 {last.repeats.length > 0 && ' · ' + last.repeats.join(', ') + ' already scored'}
                 <b> · +{points}</b>
-              </>
+              </span>
             ) : (
               'Pick any empty square. Build words across or down.'
             )}
-          </p>
-          {grid.verdict && (
-            <p role="status" className="gridVerdict">
+            {canAppeal && (
+              <button
+                className="flat gridAppeal"
+                disabled={disabled}
+                onClick={() => setSelection([offer.index])}
+              >
+                <MousePointerSquareDashed size={16} /> Appeal
+                {offer.index !== last?.index && ' your move at ' + squareName(offer.index, size)}
+              </button>
+            )}
+          </div>
+          {(grid.verdict || appeal) && (
+            <div role="status" className="gridVerdict">
               {grid.verdict}
-            </p>
+              {appeal && !selecting && (
+                <>
+                  <button
+                    className="flat gridAppeal"
+                    disabled={disabled}
+                    onClick={() => requestAppeal(appeal.word)}
+                  >
+                    <RotateCcw size={16} /> Appeal {appeal.word}
+                  </button>
+                  <button
+                    className="flat"
+                    onClick={() => setLater((current) => [...current, appeal.word])}
+                  >
+                    Later
+                  </button>
+                </>
+              )}
+            </div>
           )}
         </div>
         <div ref={actionPanel} className="gridReviewPanel">
           {voting && <GridReviews {...controls} serverTime={room.reviewTime!} />}
-          {appeal && !selecting && (
-            <div className="gridClaim appealOffer" role="status">
-              <div>
-                <strong>
-                  {appeal.word} lost {appeal.word.length} points
-                </strong>
-                <p>Ask the others to restore them.</p>
-              </div>
+          {selecting && (
+            <div className="gridClaim picking">
+              <p aria-live="polite">
+                {proposal ? (
+                  <strong>
+                    {proposal.word} · +{proposal.word.length}
+                  </strong>
+                ) : (
+                  'Tap the ends of a word across or down through ' +
+                  squareName(offer.index, size) +
+                  '.'
+                )}
+              </p>
+              {unavailable && <p>Already scored or under review.</p>}
               <div className="row">
                 <button
                   className="primary"
-                  disabled={disabled}
-                  onClick={() => requestAppeal(appeal.word)}
+                  disabled={!proposal || disabled || !!unavailable}
+                  onClick={() => send('claimWord', { index: offer.index, tiles: selection })}
                 >
-                  <RotateCcw size={16} /> Appeal {appeal.word}
+                  Ask for approval
                 </button>
-                <button
-                  className="flat"
-                  onClick={() => setLater((current) => [...current, appeal.word])}
-                >
-                  Later
+                <button className="flat" onClick={() => setSelection([])}>
+                  Cancel
                 </button>
               </div>
             </div>
           )}
-          {offer &&
-            !prompt &&
-            (selecting ? (
-              <div className="gridClaim picking">
-                <p aria-live="polite">
-                  {proposal ? (
-                    <strong>
-                      {proposal.word} · +{proposal.word.length}
-                    </strong>
-                  ) : (
-                    'Tap the outlined tiles across or down from ' + squareName(offer.index, size) + '.'
-                  )}
-                </p>
-                {unavailable && <p>Already scored or under review.</p>}
-                <div className="row">
-                  <button
-                    className="primary"
-                    disabled={!proposal || disabled || !!unavailable}
-                    onClick={() => send('claimWord', { index: offer.index, tiles: selection })}
-                  >
-                    Ask for approval
-                  </button>
-                  <button className="flat" onClick={() => setSelection([])}>
-                    Cancel
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div className="gridClaim">
-                <strong>Missed a word at {squareName(offer.index, size)}?</strong>
-                <div className="row">
-                  <button className="primary" onClick={startSelection}>
-                    <MousePointerSquareDashed size={16} />
-                    Select tiles
-                  </button>
-                </div>
-              </div>
-            ))}
         </div>
-        <p className={'gridPan s' + size}>Swipe sideways to see all {size} columns</p>
-        <div className="gridScroll" ref={scroll}>
+        <BoardViewport
+          size={size}
+          focus={selecting ? offer.index : (highlight?.tiles[0] ?? last?.index)}
+        >
           <div
             className="letterBoard"
             style={{ '--side': size, '--turn': activeColor } as CSSProperties}
@@ -316,7 +323,8 @@ export function WordGrid({
           >
             {cells.map((cell, i) => {
               const owner = cell && players[cell.by]
-              const selectable = selecting && offer.lines.some((line) => line.includes(i))
+              const line = selecting && offer.lines.find((line) => line.includes(i))
+              const selectable = !!line
               const marked = selecting ? selection.includes(i) : highlight?.tiles.includes(i)
               const label =
                 squareName(i, size) +
@@ -337,10 +345,8 @@ export function WordGrid({
                   aria-pressed={selectable ? marked : undefined}
                   disabled={selecting ? !selectable || i === offer.index : !!cell || !canPlay}
                   onClick={() => {
-                    if (selecting) {
-                      setSelection((current) =>
-                        current.includes(i) ? current.filter((n) => n !== i) : [...current, i],
-                      )
+                    if (line) {
+                      setSelection((current) => pickTiles(line, offer.index, current, i))
                       return
                     }
                     setLetter('')
@@ -352,7 +358,7 @@ export function WordGrid({
               )
             })}
           </div>
-        </div>
+        </BoardViewport>
       </div>
       {host && (
         <div className="gridActions">
@@ -374,26 +380,6 @@ export function WordGrid({
           </button>
         </div>
       )}
-      {prompt && (
-        <Modal title="Did we miss a word?" close={() => setPlaced(undefined)}>
-          <div className="claimPrompt">
-            <img src="/game-8.svg" alt="" width="86" />
-            <p>
-              Your <b>{cells[offer.index]?.letter}</b> at <b>{squareName(offer.index, size)}</b> is
-              already selected. Tap the other letters in your word, then ask the group to approve it.
-            </p>
-            <div className="row">
-              <button className="primary" onClick={startSelection}>
-                <MousePointerSquareDashed size={18} />
-                Select tiles
-              </button>
-              <button className="flat" onClick={() => setPlaced(undefined)}>
-                Not now
-              </button>
-            </div>
-          </div>
-        </Modal>
-      )}
       {index !== null && mine && (
         <Modal title={'Place at ' + squareName(index, size)} close={() => setIndex(null)}>
           <form
@@ -401,7 +387,6 @@ export function WordGrid({
             onSubmit={(e) => {
               e.preventDefault()
               if (!canPlay || !letter) return
-              setPlaced(index)
               send('place', { index, letter, move: moves })
               setIndex(null)
             }}

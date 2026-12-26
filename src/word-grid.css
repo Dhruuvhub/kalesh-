@@ -8,7 +8,7 @@
 }
 .gridSizes {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin: 16px 0 28px;
 }
@@ -89,6 +89,7 @@
   min-height: 38px;
 }
 .gridFrame {
+  container-type: inline-size;
   overflow: clip;
   border-radius: 20px;
 }
@@ -109,44 +110,52 @@
 .gridBanner .gridOrder {
   margin: 6px 0;
 }
-.gridUpdate {
+.gridUpdate,
+.gridVerdict {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
   font-size: 14px;
   line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.gridAppeal.flat,
+.gridVerdict .flat {
+  min-height: 34px;
+  font-size: 14px;
+}
+.gridAppeal.flat {
+  padding: 5px 10px;
+  color: #5637a5;
+  background: #eae2ff;
+  border-radius: 10px;
+}
+.gridAppeal.flat:enabled:hover {
+  color: white;
+  background: var(--violet);
 }
 .gridScroll {
-  overflow-x: auto;
-  padding: 10px;
+  overflow: auto;
+  margin: 10px;
+  overflow-anchor: none;
+  touch-action: pan-x pan-y;
   scrollbar-color: #80738f #eee9e0;
-}
-.gridPan {
-  display: none;
-}
-@media (max-width: 630px) {
-  .gridPan.s16 {
-    display: block;
-  }
-}
-@media (max-width: 480px) {
-  .gridPan.s12 {
-    display: block;
-  }
-}
-.gridPan {
-  font-size: 13px;
-  color: #655e70;
-  text-align: center;
-  padding: 6px 0 0;
 }
 .letterBoard {
   display: grid;
+  container-type: inline-size;
   grid-template-columns: repeat(var(--side), minmax(0, 1fr));
-  min-width: calc(var(--side) * 29px);
+  grid-template-rows: repeat(var(--side), minmax(0, 1fr));
+  aspect-ratio: 1;
+  margin-inline: auto;
   gap: 2px;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .letterBoard .letterTile {
   min-width: 0;
   min-height: 0;
-  aspect-ratio: 1;
   padding: 0;
   border: 1px solid #dcd4cf;
   border-radius: 5px;
@@ -154,7 +163,7 @@
   opacity: 1;
   box-shadow: none;
   font:
-    clamp(18px, 2.2vw, 26px)/1 'Lilita One',
+    min(26px, 68cqw / var(--side))/1 'Lilita One',
     sans-serif;
   -webkit-text-fill-color: currentColor;
 }
@@ -215,17 +224,6 @@
   min-height: 38px;
   padding: 6px 10px;
 }
-.claimPrompt img {
-  display: block;
-  margin: auto;
-}
-.claimPrompt p {
-  max-width: 34ch;
-  margin: 12px auto 18px;
-}
-.claimPrompt .primary {
-  min-height: 48px;
-}
 .gridReviewPanel {
   scroll-margin: 12px;
 }
@@ -263,12 +261,6 @@
   padding: 10px 14px;
   font-size: 15px;
 }
-.gridClaim.appealOffer {
-  background: #ffe6d7;
-}
-.appealOffer p {
-  font-size: 14px;
-}
 .gridClaim.picking strong {
   font-size: 18px;
 }
@@ -292,7 +284,6 @@
 }
 .gridVerdict {
   margin-top: 5px;
-  font-size: 14px;
   color: #5637a5;
 }
 .gridBallots {
@@ -343,11 +334,18 @@
   .gridBanner {
     padding: 10px;
   }
+}
+@media (max-width: 830px), (any-pointer: coarse) {
+  .gridScroll {
+    --fit: min(100cqw - 20px, 68svh);
+    height: var(--fit);
+  }
   .letterBoard {
-    min-width: calc(var(--side) * 34px);
+    width: var(--board-width, max(var(--fit), var(--side) * 34px));
   }
   .letterBoard .letterTile {
-    font-size: 22px;
+    font-size: min(44px, 68cqw / var(--side));
+    border-radius: min(5px, 15cqw / var(--side));
   }
 }
 @media (max-width: 480px) {
@@ -362,6 +360,7 @@
     display: none;
   }
   .gridSizes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 7px;
   }
   .gridTitle h2 {

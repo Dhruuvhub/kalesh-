@@ -6,6 +6,10 @@ import {
   cardSeconds,
   never,
   truth,
+  twoTruths,
+  defaultGuessSeconds,
+  guessOptions,
+  guessLabel,
   rather,
   type Highlight,
   voteSeconds,
@@ -24,14 +28,52 @@ export function Setup({ room, disabled, send }: Controls) {
   const [rounds, setRounds] = useState(5)
   const online = room.players.filter((p) => p.online).length
   const host = room.me === room.host
+  const guessSeconds = room.guessSeconds ?? defaultGuessSeconds
   return (
     <div className="setup">
-      <SettingsPanel room={room} send={send} disabled={disabled} rounds={rounds} setRounds={setRounds} />
+      {room.game === twoTruths ? (
+        <div className="panel pack packOptions">
+          <div>
+            <h3>Guessing time</h3>
+            {host ? (
+              <div role="group" aria-label="Guessing time">
+                {guessOptions.map((seconds) => (
+                  <button
+                    key={seconds}
+                    aria-pressed={guessSeconds === seconds}
+                    disabled={disabled}
+                    onClick={() => send('guessSeconds', seconds)}
+                  >
+                    {guessLabel(seconds)}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <b>{guessLabel(guessSeconds)}</b>
+            )}
+          </div>
+          <ol className="truthSteps">
+            {games[twoTruths].rules.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </div>
+      ) : (
+        <SettingsPanel
+          room={room}
+          send={send}
+          disabled={disabled}
+          rounds={rounds}
+          setRounds={setRounds}
+        />
+      )}
       <div className="muted">
         {online < min ? (
           <b>
             Invite {min - online} more {min - online === 1 ? 'friend' : 'friends'} to start.
           </b>
+        ) : room.game === twoTruths ? (
+          <b>Everyone writes at the same time.</b>
         ) : (
           <b>
             {room.game === truth
@@ -54,7 +96,7 @@ export function Setup({ room, disabled, send }: Controls) {
             online < min ||
             (room.game === truth && !room.settings?.place)
           }
-          onClick={() => send('start', rounds)}
+          onClick={() => send('start', room.game === twoTruths ? undefined : rounds)}
         >
           Start game <ArrowRight size={18} />
         </button>
@@ -112,7 +154,12 @@ function Voting({ round, room, disabled, send }: Controls & { round: RoundView }
             {round.options ? (
               <>
                 <p>{privacyNotice(room.mode)}</p>
-                <Choices options={round.options} chosen={choice} choose={setChoice} disabled={frozen} />
+                <Choices
+                  options={round.options}
+                  chosen={choice}
+                  choose={setChoice}
+                  disabled={frozen}
+                />
               </>
             ) : (
               <>

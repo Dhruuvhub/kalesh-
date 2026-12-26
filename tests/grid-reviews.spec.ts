@@ -60,6 +60,50 @@ test('missed words are tied to the owner and original tiles, with one strict maj
   expect(g.players[1].score).toBe(2)
 })
 
+test('either axis can be appealed through a scoring tile, including shorter and longer words', () => {
+  for (const [tiles, word] of [
+    [[18, 19], 'AT'],
+    [[26, 18], 'AR'],
+    [[16, 17, 18, 19], 'XCAT'],
+    [[10, 18, 26, 34], 'CARZ'],
+  ] as const) {
+    const { g, put, claim, vote } = board(2)
+    // Place the A last to score CAT across and CAR down.
+    for (const [i, letter] of [...'XC TQ'].entries()) if (letter !== ' ') put(16 + i, letter)
+    for (const [i, letter] of [...'XC RZ'].entries()) if (letter !== ' ') put(2 + i * 8, letter)
+    put(18, 'A')
+    expect(g.last?.scored).toEqual(['CAT', 'CAR'])
+    const before = g.players[0].score
+    for (const invalid of [
+      [17, 18, 19],
+      [10, 18, 26],
+      [17, 18, 26],
+      [16, 18],
+      [16, 17],
+    ])
+      expect(claim(0, 18, invalid)).toBeTruthy()
+    expect(claim(0, 18, [...tiles])).toBeUndefined()
+    expect(g.reviews?.[0].word).toBe(word)
+    expect(vote(1)).toBeUndefined()
+    expect(g.players[0].score).toBe(before + word.length)
+    expect(g.last?.scored).toEqual(['CAT', 'CAR', word])
+    expect(claim(0, 18, [17, 18])).toBeTruthy()
+  }
+})
+
+test('repeating a word still allows a different combination on that line', () => {
+  const { g, put, claim } = board(2)
+  for (const start of [0, 8]) {
+    put(start, 'C')
+    put(start + 2, 'T')
+    put(start + 1, 'A')
+  }
+  expect(g.last?.repeats).toContain('CAT')
+  expect(claim(1, 9, [8, 9, 10])).toBeTruthy()
+  expect(claim(1, 9, [9, 10])).toBeUndefined()
+  expect(g.reviews?.[0].word).toBe('AT')
+})
+
 test('ties and expired votes leave scores unchanged, and a new move replaces the previous offer', () => {
   const { g, put, claim, vote, challenge, submit } = board(3)
   put(0, 'X')
@@ -209,7 +253,7 @@ test('live tile selection, approval across a reload and the red cross on a phone
   await click(phone, 'Join room')
   await click(host, 'Start game')
   for (const p of [host, phone]) await expect(p.locator('.letterTile')).toHaveCount(256)
-  const first = (await host.locator('.letterTile').first().isEnabled()) ? host : phone
+  const first = (await host.locator('.gridTurn').innerText()).includes('Your turn') ? host : phone
   const second = first === host ? phone : host
   async function move(p: Page, i: number, letter: string) {
     await p.locator('.letterTile').nth(i).click()
@@ -220,12 +264,14 @@ test('live tile selection, approval across a reload and the red cross on a phone
   }
   await move(first, 32, 'X')
   await move(second, 33, 'Q')
-  await expect(second.getByRole('dialog', { name: 'Did we miss a word?' })).toBeVisible()
-  await expect(first.getByRole('dialog')).toHaveCount(0)
-  await second.screenshot({ path: info.outputPath('prompt.png') })
-  await click(second, 'Not now')
-  await expect(second.getByRole('button', { name: 'Select tiles' })).toBeInViewport()
-  await click(second, 'Select tiles')
+  for (const p of [first, second]) await expect(p.getByRole('dialog')).toHaveCount(0)
+  await expect(first.locator('.gridUpdate button')).toHaveCount(0)
+  await expect(second.locator('.gridUpdate')).toContainText('+0')
+  await expect(
+    second.locator('.gridUpdate').getByRole('button', { name: 'Appeal' }),
+  ).toBeInViewport()
+  await second.screenshot({ path: info.outputPath('inline.png') })
+  await click(second, 'Appeal')
   await second.locator('.letterTile').nth(32).click()
   await expect(second.locator('.gridClaim')).toContainText('XQ · +2')
   await click(second, 'Ask for approval')
@@ -235,7 +281,8 @@ test('live tile selection, approval across a reload and the red cross on a phone
   await expect(first.locator('.marked')).toHaveCount(2)
   await phone.screenshot({ path: info.outputPath('review.png'), fullPage: true })
   await click(first, 'Approve')
-  for (const p of [host, phone]) await expect(p.locator('.gridVerdict')).toContainText('XQ approved')
+  for (const p of [host, phone])
+    await expect(p.locator('.gridVerdict')).toContainText('XQ approved')
   await move(first, 64, 'B')
   await move(second, 65, 'A')
   await expect(first.locator('.gridScore').first()).toHaveText('4')
@@ -269,7 +316,35 @@ test('live tile selection, approval across a reload and the red cross on a phone
     await expect(p.locator('.gridWord')).toHaveCount(2)
     await expect(p.locator('dialog s')).toHaveCount(0)
     await expect(p.getByRole('button', { name: 'Appeal BA' })).toHaveCount(0)
+    await click(p, 'Back to game')
   }
+  await move(first, 96, 'X')
+  await move(second, 97, 'C')
+  await move(first, 99, 'T')
+  await move(second, 82, 'C')
+  await move(first, 114, 'R')
+  await move(second, 98, 'A')
+  await expect(second.locator('.gridUpdate')).toContainText('CAT + CAR · +6')
+  await click(second, 'Appeal')
+  const tap = (i: number) => second.locator('.letterTile').nth(i).click()
+  await tap(96)
+  await tap(99)
+  await expect(second.locator('.gridClaim')).toContainText('XCAT · +4')
+  await tap(96)
+  await expect(second.locator('.gridClaim')).toContainText('Already scored')
+  await expect(second.getByRole('button', { name: 'Ask for approval' })).toBeDisabled()
+  await tap(114)
+  await expect(second.locator('.gridClaim')).toContainText('AR · +2')
+  await expect(second.locator('.marked')).toHaveCount(2)
+  await click(second, 'Cancel')
+  await move(first, 130, 'Z')
+  await click(second, 'Appeal your move at C7')
+  await expect(second.locator('.letterTile').nth(130)).toBeDisabled()
+  await tap(114)
+  await click(second, 'Ask for approval')
+  await expect(first.locator('.gridBallot')).toContainText('Count AR (+2)')
+  await click(first, 'Approve')
+  await expect(second.locator('.gridVerdict')).toContainText('AR approved')
   await phone.close()
 })
 
@@ -298,10 +373,8 @@ test('three devices require both peers, even if two red crosses arrive together'
   await click(host, 'Start game')
   for (const p of pages) await expect(p.locator('.letterTile')).toHaveCount(256)
   async function play(i: number, letter: string) {
-    const p =
-      pages[
-        (await Promise.all(pages.map((q) => q.locator('.letterTile').nth(i).isEnabled()))).indexOf(true)
-      ]
+    const turns = await Promise.all(pages.map((q) => q.locator('.gridTurn').innerText()))
+    const p = pages[turns.findIndex((turn) => turn.includes('Your turn'))]
     await p.locator('.letterTile').nth(i).click()
     await p.locator('#gridLetter').fill(letter)
     await click(p, 'Place letter')
@@ -310,7 +383,7 @@ test('three devices require both peers, even if two red crosses arrive together'
   }
   await play(0, 'X')
   const claimant = await play(1, 'Q')
-  await click(claimant, 'Select tiles')
+  await click(claimant, 'Appeal')
   await claimant.locator('.letterTile').first().click()
   await click(claimant, 'Ask for approval')
   const others = pages.filter((p) => p !== claimant)

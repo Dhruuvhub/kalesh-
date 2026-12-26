@@ -46,15 +46,24 @@ const describe = (d: Deck) =>
     .map((v) => names[v] || v)
     .join(' · ')
 const message = (e: unknown) => (e instanceof Error ? e.message : 'Reconnect to the dashboard.')
-if (location.hash) {
-  sessionStorage.setItem('key', location.hash.slice(1))
-  history.replaceState(null, '', '/')
+const storageKey = 'kalesh-admin-session'
+async function unlock() {
+  const code = location.hash.slice(1)
+  if (!code) return
+  history.replaceState(null, '', location.pathname)
+  const res = await fetch('/api/unlock', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + code },
+  })
+  const result = await res.json()
+  if (res.ok) localStorage.setItem(storageKey, result.key)
+  else if (!localStorage.getItem(storageKey)) throw new Error(result.error)
 }
 async function request(body?: unknown): Promise<Deck[]> {
   const res = await fetch('/api/questions', {
     method: body ? 'POST' : 'GET',
     headers: {
-      Authorization: 'Bearer ' + (sessionStorage.getItem('key') ?? ''),
+      Authorization: 'Bearer ' + (localStorage.getItem(storageKey) ?? ''),
       'Content-Type': 'application/json',
     },
     body: body ? JSON.stringify(body) : undefined,
@@ -355,7 +364,9 @@ const size = 12
 function Library() {
   const [data, setData] = useState<Deck[]>([])
   const [error, setError] = useState('')
-  const [section, setSection] = useState<(typeof sections)[number]>('Standard')
+  const [section, setSection] = useState<(typeof sections)[number]>(
+    location.pathname === '/custom' ? 'Custom' : 'Standard',
+  )
   const draft = section === 'Group packs'
   const custom = section === 'Custom'
   const [game, setGame] = useState(0)
@@ -364,7 +375,8 @@ function Library() {
   const [notice, setNotice] = useState('')
   const [dialog, setDialog] = useState<Dialog>()
   useEffect(() => {
-    request()
+    unlock()
+      .then(() => request())
       .then(setData)
       .catch((e) => setError(message(e)))
   }, [])

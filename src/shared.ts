@@ -81,13 +81,24 @@ export const games = [
       'Each word scores once, one point per letter. Highest score wins when the board fills.',
     ],
   },
+  {
+    name: 'Two Truths and a Lie',
+    min: 2,
+    color: '#8ecfff',
+    rules: [
+      'Everyone has two minutes to write two true things about themselves and one lie.',
+      'We shuffle each person’s statements. Everyone else picks the lie before the timer runs out.',
+      'Each correct guess earns one point. See the answers together, then move to the next player.',
+    ],
+  },
 ] as const
 
 export const wordGrid = 8
+export const twoTruths = 9
 export function liveGame(i: number | null) {
-  return i === truth || playable(i) || cardGame(i) || i === wordGrid
+  return i === truth || playable(i) || cardGame(i) || i === wordGrid || i === twoTruths
 }
-export const gridSizes = [8, 12, 16]
+export const gridSizes = [8, 12, 16, 20]
 export const defaultGridSize = 16
 export interface GridPlayer {
   id: string
@@ -119,6 +130,20 @@ export interface GridWord {
 }
 export const scoreRemoved = (entry: GridWord) =>
   entry.decision === 'removed' || entry.decision === 'denied'
+
+// Longest first, then left to right or top to bottom, always through the new tile.
+export function* wordWindows(grid: GridState, tiles: number[], index: number) {
+  const line = tiles.map((i) => grid.cells[i]!.letter).join('')
+  const pivot = tiles.indexOf(index)
+  for (let length = line.length; length >= 2; length--) {
+    const left = Math.max(0, pivot - length + 1)
+    const right = Math.min(pivot, line.length - length)
+    for (let from = left; from <= right; from++) {
+      yield { word: line.slice(from, from + length), tiles: tiles.slice(from, from + length) }
+    }
+  }
+}
+
 export function claimWord(grid: GridState, claim: GridClaim, selected: number[]) {
   if (selected.length < 2 || selected.length > grid.size || !selected.includes(claim.index)) return
   const tiles = [...selected].sort((a, b) => a - b)
@@ -170,6 +195,8 @@ export interface Lobby {
     waiting: number
   }
   cards?: CardView
+  truths?: TruthsView
+  guessSeconds?: number
   gridSize?: number
   grid?: GridState
   reviewTime?: number
@@ -266,6 +293,29 @@ export type Side = (typeof sides)[number]
 export const roundOptions = [3, 5, 10]
 export const voteSeconds = 30
 export type Nominee = Pick<Player, 'id' | 'name' | 'avatar'>
+export const writingSeconds = 120
+export const guessOptions = [30, 60, 120]
+export const defaultGuessSeconds = guessOptions[0]
+export const guessLabel = (seconds: number) =>
+  seconds < 60 ? seconds + ' sec' : seconds / 60 + ' min'
+export const statementLimit = 100
+export interface TruthsView {
+  id: string
+  phase: 'write' | 'guess' | 'reveal' | 'done'
+  now: number
+  deadline: number
+  players: string[]
+  number: number
+  total: number
+  submitted: boolean
+  responses: number
+  author?: string
+  statements?: string[]
+  guess?: number
+  lie?: number
+  counts?: number[]
+  scores?: { id: string; score: number }[]
+}
 export interface Highlight {
   number: number
   prompt: string
@@ -289,6 +339,9 @@ export interface RoundView {
   highlights?: Highlight[]
 }
 export type Action =
+  | 'guessSeconds'
+  | 'submitStatements'
+  | 'guessLie'
   | 'approvePrompt'
   | 'rejectPrompt'
   | 'preferences'

@@ -134,7 +134,7 @@ test('phone hosts can preview games, adjust a pick and go back to the game list'
   await click(page, 'Toggle players')
   await expect(page.getByText('Dhruv (you)')).toBeVisible()
   await click(page, 'Toggle players')
-  await expect(page.locator('.gameCard')).toHaveCount(7)
+  await expect(page.locator('.gameCard')).toHaveCount(8)
   await expect(page.getByText('Parallel Minds')).toHaveCount(0)
   for (const card of await page.locator('.gameCard').all()) {
     const name = await card.locator('.title').innerText()
@@ -158,6 +158,6 @@ test('phone hosts can preview games, adjust a pick and go back to the game list'
   await click(page, 'Back to lobby')
   await expect(page.getByRole('button', { name: 'Hard' })).toHaveAttribute('aria-pressed', 'true')
   await click(page, 'Change game')
-  await expect(page.locator('.gameCard')).toHaveCount(7)
+  await expect(page.locator('.gameCard')).toHaveCount(8)
   await expect(page.locator('.setup')).not.toBeVisible()
 })

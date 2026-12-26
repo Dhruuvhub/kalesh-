@@ -1,10 +1,22 @@
 # Kalesh
 
-A laptop-first private lobby for 2–12 friends with seven playable games.
+A laptop-first private lobby for 2–12 friends with eight playable games.
+
+## Two Truths and a Lie
+
+Start with 2–12 players. Everyone has two minutes to write two truths and one lie about themselves, up to 100 characters each. Pick **Lock statements** to submit. Guessing starts as soon as everyone submits or the timer expires. Unsubmitted drafts are skipped, and those players can still guess.
+
+Before starting, the host chooses **Guessing time** for each player’s turn. The options are **30 seconds** (default), **1 minute** and **2 minutes**. Replays keep this setting. Writing time stays at two minutes.
+
+The room sees one person’s three shuffled statements at a time. Everyone except the author picks the lie and locks their guess. Once everyone guesses or time runs out, the game labels both truths and the lie and shows vote totals. Each correct guess earns one point. The host advances to the next player and opens the final scores after the last reveal.
+
+Players joining mid-game can watch and join the next game. A refresh keeps locked submissions and guesses, but clears unsent drafts. Each set leaves the live game when the host moves past its reveal.
 
 ## Word Grid
 
-Choose an 8×8, 12×12 or 16×16 board. The host starts with at least two connected players. A random player goes first, then play follows the displayed order. Place one A–Z letter in any empty square and confirm. Each move is permanent, even when it scores zero.
+Choose an 8×8, 12×12, 16×16 or 20×20 board. The host starts with at least two connected players. A random player goes first, then play follows the displayed order. Place one A–Z letter in any empty square and confirm. Each move is permanent, even when it scores zero.
+
+On a phone, spread two fingers to zoom in and pinch them together to see the whole board. Drag with one finger to move around.
 
 The room finds the longest dictionary word of at least two letters through the new tile in each direction, left to right and top to bottom. Words cannot cross empty squares. Adding L to TAPEDA scores five for PEDAL. Completing CAT and CAR together earns six points. Extending CAT to CATS earns four more.
 
@@ -14,7 +26,7 @@ Late arrivals watch until the next game. A disconnected player keeps their turn 
 
 ### Group votes
 
-When you place a letter next to others and the app finds no word in that direction, a prompt opens. Choose **Select tiles** now or return to the button above the board before your next placement. Your tile is preselected. Pick the other letters in a continuous line across or down, then press **Ask for approval**. Only letters on the board when you moved qualify. You can submit one claim per move.
+Choose **Appeal** beside your points to propose an unscored word, even if the move already scored or repeated a word. Your letter is selected. Tap either or both ends of a continuous word across or down through it, then press **Ask for approval**. Only letters on the board when you moved qualify. You can submit one claim per move until you place your next letter.
 
 Use the red × beside an automatic score or in **Words** to vote for removal. Only other connected players on the board vote. The player who earned the score cannot vote, and spectators cannot vote. The first × counts as a removal vote. With two players, the other player decides.
 
@@ -68,7 +80,9 @@ The host can choose **Standard** (default) or **Advanced** for Truth or Dare, Ne
 
 ## Manage questions on your computer
 
-Double-click **Kalesh Admin.cmd** on Windows or run `npm run admin` from the project directory. The dashboard opens automatically in your default browser. Keep the terminal open while editing. If the tab doesn't appear, copy the entire private link from the terminal into a browser on the same computer. Press Ctrl+C when finished. Each launch uses a new port and key, so reopen the launcher instead of using a bookmark. Keep the link private. Anyone with write access to the project files can also edit the packs directly.
+Double-click **Kalesh Admin.cmd** on Windows or run `npm run admin` from the project directory. Bookmark [Custom questions](http://127.0.0.1:5178/custom) in the browser that opens. You can close the tab and use the same bookmark while the launcher is running. Press Ctrl+C in the launcher to stop the editor. After a restart, run the launcher again to reconnect your browser. Windows does not start the editor automatically.
+
+The launcher connects your browser using a private single-use link that expires after two minutes. If the tab doesn't appear, copy that link from the terminal to a browser on this computer. Only bookmark the clean address above. The editor listens on this PC alone and rotates its access key each time the server starts. Anyone with write access to the project files can also edit the packs directly.
 
 Choose **Standard** and a game. Search within the game, filter by genre and difficulty, or narrow Truth or Dare by type and setting. Click **Add question**, the pencil to edit, or the bin to review and confirm removal. Each voting pack needs ten entries for a full match. Each Truth or Dare list and each writing suggestion list needs two for another suggestion. At the minimum, edit in place or add a replacement first.
 
@@ -83,7 +97,7 @@ Restart `npm run dev` for a local game preview. Review and commit your changes, 
 
 ## Never Have I Ever and Would You Rather
 
-Invite at least one friend. The host picks a game for the room, chooses 3, 5 or 10 rounds, then starts. Each voting game has 100 built-in prompts. Pick an answer and press **Lock answer** or pass. Nobody loses a life, earns points or gets eliminated.
+Invite at least one friend. The host picks a game for the room, chooses 3, 5 or 10 rounds, then starts. Never Have I Ever has 100 standard prompts and Would You Rather has 130. Pick an answer and press **Lock answer** or pass. Nobody loses a life, earns points or gets eliminated.
 
 - **Never Have I Ever** offers “I have” and “I haven’t”.
 - **Would You Rather** reveals animated percentages and counts on each side. Only submitted choices count toward the percentages. If everyone passes or times out, there is no split.
@@ -117,7 +131,8 @@ The local server listens on this computer only. For remote friends, a public HTT
 ## Project guide
 
 - `src/main.tsx` renders the React screens and manages the live connection. `src/style.css` and `public/` provide the typography, layout and original artwork.
-- `src/shared.ts` describes the seven games, player capacity and the public lobby snapshot.
+- `src/shared.ts` describes the eight games, player capacity and the public lobby snapshot.
+- `worker/two-truths.ts` manages private statements, timed guesses and scores. `src/TwoTruths.tsx` renders the writing form, guessing rounds and reveals.
 - `worker/cards.ts` handles collection, private review, sharing, expiry and turn rotation. `src/AnonymousGame.tsx` contains the writing suggestions and card screens.
 - `worker/rounds.ts` owns per-game question bags, eligibility, response handling and per-player views. `worker/choices.ts` holds the two-choice prompt packs. `src/Game.tsx` and `src/Choices.tsx` display the synchronized timer, answer forms, reveals and recap. The room schedules its earliest pending deadline, including the response cutoff.
 - `worker/index.ts` serves room requests and real-time updates. Each room has one Durable Object with a small SQLite-backed record. Validated HTTP commands change the room. WebSockets distribute player-specific snapshots.

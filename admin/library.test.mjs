@@ -81,7 +81,17 @@ test('server requires the local key, serves only bundled assets and rejects fore
   t.after(() => server.close())
   const { origin, hash } = new URL(link)
   const url = origin + '/api/questions'
-  const headers = { Authorization: 'Bearer ' + hash.slice(1), 'Content-Type': 'application/json' }
+  const unlock = (from) =>
+    fetch(origin + '/api/unlock', {
+      method: 'POST',
+      headers: { Origin: from, Authorization: 'Bearer ' + hash.slice(1) },
+    })
+  assert.equal((await unlock('https://example.org')).status, 403)
+  const response = await unlock(origin)
+  assert.equal(response.status, 200)
+  assert.equal((await unlock(origin)).status, 403)
+  const { key } = await response.json()
+  const headers = { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }
   assert.equal(server.address().address, '127.0.0.1')
   assert.equal((await fetch(url)).status, 403)
   assert.equal((await fetch(url, { headers })).status, 200)
@@ -99,7 +109,8 @@ test('developer can manage questions privately on desktop and mobile', async (t)
   t.after(() => server.close())
   const browser = await chromium.launch({ channel: process.platform === 'win32' ? 'msedge' : undefined })
   t.after(() => browser.close())
-  const page = await browser.newPage({ viewport: { width: 1366, height: 768 } })
+  const context = await browser.newContext({ viewport: { width: 1366, height: 768 } })
+  const page = await context.newPage()
   page.setDefaultTimeout(4000)
   const button = (name, container = page) =>
     container.getByRole('button', { name, exact: typeof name === 'string' })
@@ -109,6 +120,14 @@ test('developer can manage questions privately on desktop and mobile', async (t)
   await page.getByText(/Open the private link/).waitFor()
   await page.goto('about:blank')
   await page.goto(link)
+  await page.getByRole('button', { name: /Custom/, pressed: true }).waitFor()
+  const bookmark = new URL(link).origin + '/custom'
+  assert.equal(page.url(), bookmark)
+  const reopened = await context.newPage()
+  await reopened.goto(bookmark)
+  await reopened.getByRole('button', { name: /Custom/, pressed: true }).waitFor({ timeout: 4000 })
+  await reopened.close()
+  await button(/Standard/).click()
   await button(/Would You Rather/).click()
   assert.equal(new URL(page.url()).hash, '')
   await button('Add question').click()
@@ -117,6 +136,7 @@ test('developer can manage questions privately on desktop and mobile', async (t)
   await button('Add question', dialog).click()
   await page.getByText('Do a local test or Do two local tests?').waitFor()
   await page.reload()
+  await button(/Standard/).click()
   await button(/Would You Rather/).click()
   await page.getByRole('searchbox').fill('two local tests')
   await button('Edit question').click()

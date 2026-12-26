@@ -9,6 +9,9 @@ import {
   rather,
   truth,
   wordGrid,
+  twoTruths,
+  guessOptions,
+  defaultGuessSeconds,
   liveGame,
   defaultGridSize,
   gridSizes,
@@ -26,6 +29,14 @@ import {
 import { begin, vote, reconcile, roundView, type Match } from './rounds'
 import { personalView, setPreferences, decline, withdraw } from './matching'
 import { beginGrid, placeLetter, reconcileGrid, reviewAction, settleReviews } from './grid'
+import {
+  beginTruths,
+  nextTruths,
+  settleTruths,
+  truthsAction,
+  truthsView,
+  type TruthsGame,
+} from './two-truths'
 
 import {
   type Turn,
@@ -61,6 +72,8 @@ interface State {
   game: number | null
   gridSize?: number
   grid?: GridState
+  truths?: TruthsGame
+  guessSeconds?: number
   cards?: CardRound
   match?: Match
   interrupted?: boolean
@@ -158,6 +171,8 @@ export class Room extends DurableObject<Env> {
       game: room.game,
       gridSize: room.gridSize,
       grid: room.grid,
+      truths: room.truths && truthsView(room.truths, me, Date.now()),
+      guessSeconds: room.guessSeconds,
       reviewTime: room.grid?.reviews?.length ? Date.now() : undefined,
       cards: room.cards && cardView(room.cards, this.queue, me),
       mode: playable(room.game)
@@ -211,6 +226,10 @@ export class Room extends DurableObject<Env> {
       } else reconcileTurn(room.turn, room.seats, Date.now(), room.settings)
     }
     if (room.cards) settleCards(room.cards, this.queue, room.seats, Date.now())
+    if (room.truths && !settleTruths(room.truths, room.seats, Date.now())) {
+      room.truths = undefined
+      room.interrupted = true
+    }
     if (room.grid && !reconcileGrid(room.grid, room.seats)) {
       room.grid = undefined
       room.interrupted = true
@@ -221,6 +240,7 @@ export class Room extends DurableObject<Env> {
       for (const review of room.grid.reviews) due = Math.min(due, review.deadline)
     }
     if (room.cards?.deadline) due = Math.min(due, room.cards.deadline)
+    if (room.truths?.deadline) due = Math.min(due, room.truths.deadline)
     if (room.turn?.nextSpinAt) due = Math.min(due, room.turn.nextSpinAt)
     if (room.turn?.phase === 'spinning') due = Math.min(due, room.turn.stopsAt)
     for (const seat of room.seats) {
@@ -251,6 +271,7 @@ export class Room extends DurableObject<Env> {
       alarm ||
       room.grid?.reviews?.some((r) => r.deadline <= now) ||
       (room.cards?.deadline && room.cards.deadline <= now) ||
+      (room.truths?.deadline && room.truths.deadline <= now) ||
       (room.turn?.phase === 'spinning' && room.turn.stopsAt <= now) ||
       (room.turn?.nextSpinAt && room.turn.nextSpinAt <= now) ||
       (room.match?.phase === 'voting' && room.match.deadline <= now) ||
@@ -335,6 +356,9 @@ export class Room extends DurableObject<Env> {
     const turn = room.turn
     const cards = room.cards
     const grid = room.grid
+    const truths = room.truths
+    const active = match ?? turn ?? cards ?? grid ?? truths
+    const personalAction = action === 'submitStatements' || action === 'guessLie'
     const reviewing =
       action === 'claimWord' ||
       action === 'challengeWord' ||
@@ -347,16 +371,18 @@ export class Room extends DurableObject<Env> {
       action === 'discardCard'
     if (
       (action === 'settings' ||
+        action === 'guessSeconds' ||
         action === 'gridSize' ||
         action === 'select' ||
         action === 'mode' ||
         action === 'ready' ||
         action === 'start') &&
-      (match || turn || cards || grid)
+      active
     )
       return fail('A game is already running.', 409)
     if (
       cardAction ||
+      personalAction ||
       reviewing ||
       action === 'place' ||
       action === 'vote' ||
@@ -372,10 +398,7 @@ export class Room extends DurableObject<Env> {
       action === 'finish' ||
       action === 'pass'
     ) {
-      if (
-        !(match || turn || cards || grid) ||
-        roundId !== (match?.id ?? turn?.id ?? cards?.id ?? grid?.id)
-      )
+      if (!active || roundId !== active.id)
         return fail('That round is over.', 409)
     }
     if (
@@ -401,6 +424,10 @@ export class Room extends DurableObject<Env> {
             : decline(room.seats, me, value)
         if (problem) return fail(problem, 400)
       }
+    } else if (personalAction) {
+      if (!truths || !me.connection) return fail('Join an active game first.', 409)
+      const problem = truthsAction(truths, me.id, action, value, now)
+      if (problem) return fail(problem, 409)
     } else if (reviewing) {
       if (!grid) return fail('No active word board.', 409)
       const online = room.seats.filter((s) => s.connection).map((s) => s.id)
@@ -454,6 +481,8 @@ export class Room extends DurableObject<Env> {
       if (action === 'end') {
         if (cards) this.queue.clear()
         room.grid = undefined
+        room.truths = undefined
+        room.guessSeconds = undefined
         room.gridSize = undefined
         room.cards = undefined
         room.match = undefined
@@ -461,6 +490,23 @@ export class Room extends DurableObject<Env> {
         room.settings = undefined
         room.game = null
         room.mode = undefined
+      } else if (room.game === twoTruths && action === 'guessSeconds') {
+        if (typeof value !== 'number' || !guessOptions.includes(value))
+          return fail('Choose 30 seconds, 1 minute or 2 minutes.')
+        if (room.guessSeconds !== value) {
+          room.guessSeconds = value
+          room.seats.forEach((s) => (s.ready = false))
+        }
+      } else if (truths && action === 'next') {
+        const problem = nextTruths(truths, now)
+        if (problem) return fail(problem, 409)
+      } else if (room.game === twoTruths && (action === 'start' || action === 'replay')) {
+        if (action === 'replay' && truths?.phase !== 'done') return fail('Finish this game first.', 409)
+        const players = room.seats.filter((s) => s.connection).map((s) => s.id)
+        if (players.length < 2) return fail('Two connected players are needed.')
+        room.truths = beginTruths(players, now, room.guessSeconds)
+        room.interrupted = false
+        room.seats.forEach((s) => (s.ready = false))
       } else if (room.game === wordGrid && action === 'gridSize') {
         if (typeof value !== 'number' || !gridSizes.includes(value)) return fail('Choose a board size.')
         room.gridSize = value
@@ -584,6 +630,7 @@ export class Room extends DurableObject<Env> {
       ) {
         room.game = value
         room.gridSize = value === wordGrid ? defaultGridSize : undefined
+        room.guessSeconds = value === twoTruths ? defaultGuessSeconds : undefined
         room.settings = { ...defaults }
         room.mode = playable(value) ? (value === rather ? 'classic' : 'anonymous') : undefined
         room.interrupted = false

@@ -390,7 +390,7 @@ fieldset {
 }
 .tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
 }
 .gameCard {
@@ -414,25 +414,6 @@ fieldset {
   font-size: clamp(20px, 1.7vw, 24px);
   overflow-wrap: anywhere;
   margin-top: 4px;
-}
-/* A single remaining game spans the last row in both two and three columns. */
-.gameCard:last-child:nth-child(6n + 1) {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  gap: clamp(9px, 2.5vw, 14px);
-  padding: 6px 10px;
-  min-height: 76px;
-}
-.gameCard:last-child:nth-child(6n + 1) .picture {
-  height: 60px;
-  width: 74px;
-  margin: 0;
-}
-.gameCard:last-child:nth-child(6n + 1) .title {
-  margin: 0;
-}
-.gameCard:last-child:nth-child(6n + 1):enabled:hover {
-  transform: translateY(-3px);
 }
 .minimum {
   font-size: 14px;
@@ -646,6 +627,7 @@ dialog::backdrop {
   }
   .tiles {
     gap: 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hero {
     gap: 32px;

@@ -358,7 +358,7 @@ test('two devices privately confirm a partner and approve or decline custom prom
   await expect(asker.getByText('Turn passed!')).toBeVisible()
   await click(page, 'End game')
   await click(page, 'Return to lobby')
-  await expect(page.locator('.gameCard')).toHaveCount(7)
+  await expect(page.locator('.gameCard')).toHaveCount(8)
   expect(states.get(page)!.personal).toBeUndefined()
   await other.close()
 })

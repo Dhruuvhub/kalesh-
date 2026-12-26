@@ -27,6 +27,8 @@ import {
   cardSeconds,
   liveGame,
   wordGrid,
+  twoTruths,
+  guessLabel,
   voteSeconds,
   type Lobby,
   type Action,
@@ -36,6 +38,7 @@ import { AnonymousGame } from './AnonymousGame'
 import { Modal } from './Modal'
 import { GridSetup, WordGrid, gridColors } from './WordGrid'
 import { TruthGame } from './TruthGame'
+import { TwoTruths } from './TwoTruths'
 import '@fontsource/lilita-one'
 import '@fontsource-variable/nunito'
 import './style.css'
@@ -100,8 +103,8 @@ function Header({ children }: { children?: ReactNode }) {
               <li>Tap a game to read the rules. Once the host picks a game, mark yourself ready.</li>
             </ol>
             <p className="muted">
-              Truth or Dare, Never Have I Ever and Would You Rather start with two players. Most Likely
-              To, Anonymous Confessions and The Hot Seat need three.
+              Most Likely To, Anonymous Confessions and The Hot Seat need three players. The other
+              games start with two.
             </p>
             <button className="primary" onClick={() => setHelp(false)}>
               Got it
@@ -124,7 +127,7 @@ function Home() {
             <br />
             <span>kalesh?</span>
           </h1>
-          <p>Seven party games. One private room.</p>
+          <p>Eight party games. One private room.</p>
           <div className="row">
             <a className="button primary big" href="/create">
               <Plus />
@@ -302,7 +305,7 @@ function Board({
 }) {
   const [modal, setModal] = useState<'invite' | 'leave' | 'manage' | 'game' | 'end' | null>(null)
   const grid = room.grid
-  const active = room.turn ?? room.round ?? room.cards ?? grid
+  const active = room.turn ?? room.round ?? room.cards ?? room.truths ?? grid
   const scores = new Map(grid?.players.map((p) => [p.id, p]))
   const roster = grid
     ? [...room.players].sort((a, b) => (scores.get(b.id)?.score ?? -1) - (scores.get(a.id)?.score ?? -1))
@@ -436,9 +439,13 @@ function Board({
                                 ? room.round.nominees.some((p) => p.id === s.id)
                                   ? 'Playing'
                                   : 'Waiting'
-                                : s.ready
-                                  ? 'Ready'
-                                  : 'In lobby'}
+                                : room.truths
+                                  ? room.truths.players.includes(s.id)
+                                    ? 'In game'
+                                    : 'Watching'
+                                  : s.ready
+                                    ? 'Ready'
+                                    : 'In lobby'}
                     </small>
                   </div>
                   {room.host === s.id && (
@@ -513,6 +520,14 @@ function Board({
               key={grid.id}
               room={room}
               grid={grid}
+              disabled={disabled}
+              send={send}
+              confirmEnd={() => setModal('end')}
+            />
+          ) : room.truths ? (
+            <TwoTruths
+              key={room.truths.id}
+              room={room}
               disabled={disabled}
               send={send}
               confirmEnd={() => setModal('end')}
@@ -670,6 +685,8 @@ function Board({
               <div>
                 {game.min}–{capacity} players
                 {cardGame(preview) && ` · ${cardSeconds}s to write`}
+                {preview === twoTruths && ' · 2 min to write'}
+                {preview === twoTruths && room.guessSeconds && ' · ' + guessLabel(room.guessSeconds) + ' to guess'}
                 {playable(preview) && ` · ${voteSeconds}s to vote`}
               </div>
             </div>
@@ -684,8 +701,9 @@ function Board({
           )}
           {preview === wordGrid && (
             <p className="muted">
-              Select tiles to claim a missed word. Tap × to dispute a score. If your points are removed,
-              you can appeal once. A majority of the other players decides.
+              Tap Appeal beside your points to select another word across or down through your letter.
+              Tap × to dispute a score. You can appeal a removed word once. A majority of the other
+              players decides.
             </p>
           )}
           {!active && online < game.min && (
@@ -789,7 +807,7 @@ function Live({ code }: { code: string }) {
       await post(api(code) + '/action', {
         action,
         value,
-        roundId: room?.round?.id ?? room?.turn?.id ?? room?.cards?.id ?? room?.grid?.id,
+        roundId: room?.round?.id ?? room?.turn?.id ?? room?.cards?.id ?? room?.grid?.id ?? room?.truths?.id,
       })
       if (leaving.current) location.replace('/')
     } catch (err) {

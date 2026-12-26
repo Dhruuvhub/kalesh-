@@ -1,4 +1,11 @@
-import { claimWord, votesNeeded, type GridReview, type GridState, type Nominee } from '../src/shared'
+import {
+  claimWord,
+  votesNeeded,
+  wordWindows,
+  type GridReview,
+  type GridState,
+  type Nominee,
+} from '../src/shared'
 import dictionary from './words.json' with { type: 'json' }
 
 const words: Record<string, string> = dictionary.words
@@ -44,24 +51,15 @@ function occupiedLine({ size, cells }: GridState, index: number, vertical: boole
 }
 
 function longestWord(grid: GridState, tiles: number[], index: number, used: Set<string>) {
-  const line = tiles.map((i) => grid.cells[i]!.letter).join('')
-
-  // Only windows containing the new tile can score. Stop at the first valid length,
-  // even when every word of that length has already scored.
-  const pivot = tiles.indexOf(index)
-  for (let length = line.length; length >= 2; length--) {
-    const left = Math.max(0, pivot - length + 1)
-    const right = Math.min(pivot, line.length - length)
-    let repeat: { word: string; tiles: number[] } | undefined
-    for (let from = left; from <= right; from++) {
-      const word = line.slice(from, from + length)
-      if (!isWord(word)) continue
-      const match = { word, tiles: tiles.slice(from, from + length) }
-      if (!used.has(word)) return match
-      repeat ??= match
-    }
-    if (repeat) return repeat
+  let repeat: { word: string; tiles: number[] } | undefined
+  for (const match of wordWindows(grid, tiles, index)) {
+    // A repeated longest word still blocks shorter automatic scores.
+    if (repeat && match.word.length < repeat.word.length) break
+    if (!isWord(match.word)) continue
+    if (!used.has(match.word)) return match
+    repeat ??= match
   }
+  return repeat
 }
 
 export function placeLetter(
@@ -77,7 +75,8 @@ export function placeLetter(
   if (move !== grid.moves) return 'The board changed. Pick a square again.'
   if (typeof index !== 'number' || !Number.isInteger(index) || grid.cells[index] !== null)
     return 'Choose an empty square.'
-  if (typeof letter !== 'string' || !/^[a-zA-Z]$/.test(letter)) return 'Enter one letter from A to Z.'
+  if (typeof letter !== 'string' || !/^[a-zA-Z]$/.test(letter))
+    return 'Enter one letter from A to Z.'
   grid.cells[index] = { letter: letter.toUpperCase(), by }
   const scored: string[] = []
   const repeats: string[] = []
@@ -86,11 +85,10 @@ export function placeLetter(
   for (const vertical of [false, true]) {
     const line = occupiedLine(grid, index, vertical)
     if (line.length < 2) continue
+    // An automatic score or repeat can still leave other combinations on this line.
+    lines.push(line)
     const match = longestWord(grid, line, index, used)
-    if (!match) {
-      lines.push(line)
-      continue
-    }
+    if (!match) continue
     const { word, tiles } = match
     if (scored.includes(word) || repeats.includes(word)) continue
     if (used.has(word)) {
